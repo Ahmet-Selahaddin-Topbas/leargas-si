@@ -205,6 +205,22 @@
   <span class="series-item active">003 · The €700M Paradox · This document</span>
 </div>
 
+<!-- ── CORRECTION NOTE (December 2026) ── -->
+<div class="correction-note" style="border:1px solid #c9a227;border-left:4px solid #c9a227;background:#fbf6e6;padding:1.25rem 1.5rem;margin:0 0 2rem;font-family:var(--ui, sans-serif);font-size:14px;line-height:1.6;color:#2b2b2b">
+  <div style="font-family:var(--mono, monospace);font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#7a5c00;margin-bottom:0.5rem">Correction note · December 2026</div>
+  <p style="margin:0 0 0.6rem">This paper was first published in May 2026 and checked again in December 2026. The text is kept as published; the corrections are listed here, and the model has been corrected. The May 2026 version is kept in the <a href="https://github.com/Ahmet-Selahaddin-Topbas/leargas-si/tree/main/archive/2026-05-published">repository archive</a>, and the method is explained in the <a href="https://github.com/Ahmet-Selahaddin-Topbas/leargas-si/blob/main/METHOD.md">method note</a>.</p>
+  <ol style="margin:0;padding-left:1.25rem">
+    <li style="margin-bottom:0.35rem"><strong>What €700M measures.</strong> The headline figure is cited from a market analysis (Modo Energy, 2026) and refers to curtailment-related system costs, which are broader than the value of the wind energy itself. Official Single Electricity Market figures for network constraint costs ("network imperfections") were €592M for 2024/25 and €790M approved for 2025/26. This paper's model values only the wind energy dispatched down: at €60/MWh that is about €120–130M a year. The model's labels now say so.</li>
+    <li style="margin-bottom:0.35rem"><strong>Wind volumes.</strong> In 2025, 13.7 TWh of wind was generated across the island and 2.1 TWh was dispatched down (13.4%; 11.4% in the Republic of Ireland), per EirGrid's 2025 constraint and curtailment report. The model's default changed from "18.5 TWh generated" to 15.8 TWh of available wind and a 13% dispatch-down rate.</li>
+    <li style="margin-bottom:0.35rem"><strong>Chart.</strong> The 2024–2029 values in the chart were typed in, not computed. The chart now computes 2025–2030 from the paper's own scenarios: wind grows to 30 TWh by 2030, and dispatch-down rises to 20% (business as usual) or falls to 5% by 2028 (GFM accelerated).</li>
+    <li style="margin-bottom:0.35rem"><strong>Earlier-year cost.</strong> The paper uses both €450M and €567M for the earlier year; the cited source gives €567M for 2024/25.</li>
+    <li style="margin-bottom:0.35rem"><strong>Minimum units.</strong> The text mixes eight, seven and five units. EirGrid reduced the minimum number of large conventional units required to run in Ireland from five to four at the end of 2024.</li>
+    <li style="margin-bottom:0.35rem"><strong>SNSP and the 96%.</strong> The paper's own finding is that 96% of curtailment in the Republic in 2024 came from the minimum-units requirement, not from the SNSP limit itself. Read "the SNSP cap" in the title and text as the set of operating rules around it.</li>
+    <li style="margin-bottom:0.35rem"><strong>Levers.</strong> Section 4 is headed "Three Levers" and lists four.</li>
+    <li style="margin-bottom:0.35rem"><strong>Source label.</strong> The statistic card citing "EirGrid Annual Report 2025 [2]" points to a secondary summary; the primary source is EirGrid's Annual Renewable Energy Constraint and Curtailment Report 2025.</li>
+  </ol>
+</div>
+
 <!-- METHOD BOX -->
 <div class="method-box">
   <h3>About Léargas SI — methodological note</h3>
@@ -354,12 +370,12 @@
   <div class="model-section">
     <div class="model-eyebrow">Interactive simulation · adjust parameters to test sensitivity</div>
     <div class="model-title">SNSP Curtailment Cost Model — Ireland (All-Island)</div>
-    <div class="model-sub">Léargas SI · Section 3b · TOPBASCH-BA-003 · May 2026</div>
+    <div class="model-sub">Léargas SI · Section 3b · TOPBASCH-BA-003 · May 2026 · corrected December 2026</div>
 
     <div class="badge-row">
-      <span class="badge badge-v">✓ 11.3% wind DD rate 2025 · EirGrid</span>
-      <span class="badge badge-v">✓ ~18.5 TWh wind generated 2025 · EirGrid</span>
-      <span class="badge badge-v">✓ €60/MWh curtailment cost · Modo Energy</span>
+      <span class="badge badge-v">✓ 13.4% all-island wind dispatch-down 2025 · EirGrid</span>
+      <span class="badge badge-v">✓ 15.8 TWh available wind 2025 · EirGrid</span>
+      <span class="badge badge-v">~ €60/MWh value reference · adjustable</span>
       <span class="badge badge-a">~ Curtailment rate · adjustable</span>
       <span class="badge badge-a">~ Wind generation · adjustable</span>
       <span class="badge badge-a">~ Cost per MWh · adjustable</span>
@@ -368,18 +384,18 @@
     <div class="controls-grid">
       <div>
         <div class="ctrl-label">Wind dispatch-down rate</div>
-        <div class="ctrl-val" id="dd-display">11%</div>
-        <input type="range" min="5" max="30" value="11" step="1" id="dd-slider" aria-label="Dispatch down rate slider">
+        <div class="ctrl-val" id="dd-display">13%</div>
+        <input type="range" min="5" max="30" value="13" step="1" id="dd-slider" aria-label="Dispatch down rate slider">
         <div class="ctrl-range-labels"><span>5% low</span><span>30% high (NI 2025)</span></div>
       </div>
       <div>
-        <div class="ctrl-label">Annual wind generation (TWh)</div>
-        <div class="ctrl-val" id="gen-display">18.5 TWh</div>
-        <input type="range" min="100" max="400" value="185" step="5" id="gen-slider" aria-label="Wind generation slider">
+        <div class="ctrl-label">Available wind energy (TWh / year)</div>
+        <div class="ctrl-val" id="gen-display">15.8 TWh</div>
+        <input type="range" min="100" max="400" value="158" step="1" id="gen-slider" aria-label="Wind generation slider">
         <div class="ctrl-range-labels"><span>10 TWh now</span><span>40 TWh 2030 target</span></div>
       </div>
       <div>
-        <div class="ctrl-label">Curtailment cost (€/MWh)</div>
+        <div class="ctrl-label">Value per MWh dispatched down (€/MWh)</div>
         <div class="ctrl-val" id="cost-display">€60</div>
         <input type="range" min="40" max="120" value="60" step="5" id="cost-slider" aria-label="Cost per MWh slider">
         <div class="ctrl-range-labels"><span>€40 low</span><span>€120 high</span></div>
@@ -393,7 +409,7 @@
         <div class="metric-unit">TWh / year</div>
       </div>
       <div class="metric danger">
-        <div class="metric-label">Annual cost</div>
+        <div class="metric-label">Value of wind dispatched down</div>
         <div class="metric-val red" id="m-annual">—</div>
         <div class="metric-unit">€ million / year</div>
       </div>
@@ -422,9 +438,9 @@
     </div>
 
     <div class="chart-section">
-      <div class="chart-title">Annual curtailment cost trajectory — current rate vs. 2030 wind target (€M/yr)</div>
+      <div class="chart-title">Value of wind dispatched down, 2025–2030 — two paths (€M/yr)</div>
       <div class="chart-wrap">
-        <canvas id="traj-chart" role="img" aria-label="Bar chart showing curtailment cost trajectory from 2024 to 2030">Curtailment cost trajectory rises from approximately €450M in 2024 to over €1 billion by 2030 at current dispatch-down rates with growing wind capacity.</canvas>
+        <canvas id="traj-chart" role="img" aria-label="Bar chart showing curtailment cost trajectory from 2024 to 2030">Computed from the paper's scenarios: wind grows to 30 TWh by 2030; dispatch-down rises to 20% (business as usual) or falls to 5% by 2028 (GFM accelerated).</canvas>
       </div>
     </div>
 
@@ -449,8 +465,8 @@
 
     <div class="assumptions">
       <div class="assumptions-header">Assumption transparency — all sources cited</div>
-      <div class="assumption-row"><span class="assumption-key">Wind dispatch-down rate baseline</span><span class="assumption-src">11.3% ROI 2025 · EirGrid Annual Curtailment Report [2]</span></div>
-      <div class="assumption-row"><span class="assumption-key">All-island wind generation 2025</span><span class="assumption-src">~18.5 TWh estimated · EirGrid Wind Stats [3]</span></div>
+      <div class="assumption-row"><span class="assumption-key">Wind dispatch-down rate baseline</span><span class="assumption-src">13.4% all-island 2025 (Republic of Ireland 11.4%) · EirGrid Annual Renewable Energy Constraint and Curtailment Report 2025</span></div>
+      <div class="assumption-row"><span class="assumption-key">All-island available wind 2025</span><span class="assumption-src">15.8 TWh (13.7 TWh generated + 2.1 TWh dispatched down) · EirGrid 2025 report</span></div>
       <div class="assumption-row"><span class="assumption-key">Curtailment cost reference</span><span class="assumption-src">€567M actual 2024/25 → €700M projected 2025/26 · Modo Energy [1]</span></div>
       <div class="assumption-row"><span class="assumption-key">Electricity demand per household</span><span class="assumption-src">4,200 kWh/yr electrical only · SEAI Residential Stats</span></div>
       <div class="assumption-row"><span class="assumption-key">Gas replacement emissions factor</span><span class="assumption-src">400 g CO₂/kWh · CCGT average · SEAI [4]</span></div>
@@ -569,7 +585,7 @@ function initChart() {
   chart = new Chart(document.getElementById('traj-chart'), {
     type: 'bar',
     data: {
-      labels: ['2024', '2025', '2026', '2027', '2028', '2029', '2030'],
+      labels: ['2025', '2026', '2027', '2028', '2029', '2030'],
       datasets: [
         {
           label: 'Business as usual',
@@ -633,8 +649,13 @@ function calc() {
   document.getElementById('s-full').textContent = '€' + fullCost5 + 'B over 5 years';
 
   // Chart trajectory
-  const bauTraj = [450, 700, 820, 960, 1100, 1250, Math.round(30 * 0.20 * costMWh)];
-  const gfmTraj = [450, 700, 650, 400, 200, 160, Math.round(30 * 0.05 * costMWh)];
+  // Corrected Dec 2026: computed from the paper's scenarios instead of typed-in values.
+  // Wind grows linearly from the slider value (2025) to 30 TWh (2030).
+  // BAU: dispatch-down rises linearly to 20% by 2030. GFM: falls linearly to 5% by 2028, then holds.
+  const yrs = [0, 1, 2, 3, 4, 5];
+  const windAt = i => gen + (30 - gen) * i / 5;
+  const bauTraj = yrs.map(i => Math.round(windAt(i) * (dd + (0.20 - dd) * i / 5) * costMWh));
+  const gfmTraj = yrs.map(i => Math.round(windAt(i) * (i >= 3 ? 0.05 : dd + (0.05 - dd) * i / 3) * costMWh));
   chart.data.datasets[0].data = bauTraj;
   chart.data.datasets[1].data = gfmTraj;
   chart.update('none');

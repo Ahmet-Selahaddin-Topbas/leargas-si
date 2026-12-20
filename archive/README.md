@@ -4,6 +4,7 @@ Léargas SI was explored in several directions before and around the three publi
 
 | When | Work | State today |
 |---|---|---|
+| May 2026 | **The three papers as published** ([folder](2026-05-published/)), before the December 2026 corrections | Kept unchanged for the record. The live papers carry a dated correction note. |
 | April 2026 | **DEA + Malmquist pilot**: 8 North Seas countries, 2019 and 2022 ([folder](2026-04-dea-malmquist-pilot/)) | Code recovered and re-run. A one-off pilot, not developed further. |
 | May 2026 | **Léargas SI Micro-Lab**: a browser tool that read live ENTSO-E generation data for six countries and wrote a six-lens reading with a language model | Retired. It depended on a language-model call from the browser and on a data feed that proved unreliable. Not published here. |
 | May–Dec 2026 | **Data feed**: a separate repository fetched ENTSO-E generation data every six hours for the Micro-Lab | Stopped. It sometimes recorded empty results as valid data. |

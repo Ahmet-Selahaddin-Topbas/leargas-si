@@ -31,8 +31,8 @@ The framework has been applied in three policy analyses of the Irish and British
 | # | Analysis | Case | Where the value breaks | Interactive model |
 |---|---|---|---|---|
 | **001** | [Thermal Infrastructure as Settlement Policy](https://ahmet-selahaddin-topbas.github.io/leargas-si/) | Ireland: data-centre waste heat, grid stability and housing | **Value not captured.** Waste heat is released into the air at the right place and temperature to heat homes | Recoverable heat and homes heated, by cooling efficiency, recovery share and distance |
-| **002** | [Stranded Watts](https://ahmet-selahaddin-topbas.github.io/leargas-si/TOPBASCH_Lab002_Hornsea3_BA_Enhanced.html) | UK: the Hornsea 3 offshore wind farm and its delayed grid connection | **Value can't enter.** The wind farm is ready; the onshore connection is not | Lost revenue and carbon, by delay, capacity factor and price |
-| **003** | [The €700M Paradox](https://ahmet-selahaddin-topbas.github.io/leargas-si/TOPBASCH_Lab003_SNSP_Paradox.html) | Ireland: the SNSP operating limit and wind curtailment | **Value destroyed by design.** Wind is switched off while gas keeps running, under the system's own rules | Annual curtailment cost, by dispatch-down rate, generation and price |
+| **002** | [Stranded Watts](https://ahmet-selahaddin-topbas.github.io/leargas-si/TOPBASCH_Lab002_Hornsea3_BA_Enhanced.html) | UK: the Hornsea 3 offshore wind farm and its delayed grid connection | **Value can't enter.** The wind farm is built to schedule; its onshore grid connection is late | Lost revenue and carbon, by delay, capacity factor and price |
+| **003** | [The €700M Paradox](https://ahmet-selahaddin-topbas.github.io/leargas-si/TOPBASCH_Lab003_SNSP_Paradox.html) | Ireland: the SNSP operating limit and wind curtailment | **Value destroyed by design.** Wind is switched off while gas keeps running, under the system's own rules | Value of wind dispatched down, by dispatch-down rate, available wind and price |
 
 Each paper follows the same structure: the structural tension, the mechanism of failure, a six-lens assessment, a live model, the policy levers that already exist, a *what this paper claims and does not claim* section, and a recommended next step.
 
@@ -48,7 +48,9 @@ The triangle is the series' main finding: a diagnostic frame for asking, in a ne
 
 ## Status and scope
 
-> **Published policy analyses, written in May 2026 from public sources.** Figures are as cited in each paper at that date and have not been updated since. The papers have not been peer reviewed.
+> **Published policy analyses, written in May 2026 from public sources.** Figures are as cited in each paper at that date. The papers have not been peer reviewed.
+>
+> **Checked again in December 2026.** Errors in the interactive models were fixed, and every correction is listed in a dated note at the top of each paper; the text itself is kept as published. The May 2026 versions are kept in [`archive/2026-05-published/`](archive/2026-05-published/).
 
 | It does | It does not |
 |---|---|

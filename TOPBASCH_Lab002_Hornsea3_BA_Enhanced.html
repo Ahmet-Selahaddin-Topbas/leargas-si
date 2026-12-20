@@ -497,6 +497,20 @@
   </div>
 </div>
 
+<!-- ── CORRECTION NOTE (December 2026) ── -->
+<div class="correction-note" style="border:1px solid #c9a227;border-left:4px solid #c9a227;background:#fbf6e6;padding:1.25rem 1.5rem;margin:0 0 2rem;font-family:var(--ui, sans-serif);font-size:14px;line-height:1.6;color:#2b2b2b">
+  <div style="font-family:var(--mono, monospace);font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#7a5c00;margin-bottom:0.5rem">Correction note · December 2026</div>
+  <p style="margin:0 0 0.6rem">This paper was first published in May 2026 and checked again in December 2026. The text is kept as published; the corrections are listed here, and the model has been corrected. The May 2026 version is kept in the <a href="https://github.com/Ahmet-Selahaddin-Topbas/leargas-si/tree/main/archive/2026-05-published">repository archive</a>, and the method is explained in the <a href="https://github.com/Ahmet-Selahaddin-Topbas/leargas-si/blob/main/METHOD.md">method note</a>.</p>
+  <ol style="margin:0;padding-left:1.25rem">
+    <li style="margin-bottom:0.35rem"><strong>Revenue in the summary.</strong> The Business Case Summary said "approximately £93M revenue foregone" for the confirmed two-month delay. With the paper's own central parameters (42% capacity factor, ~£70/MWh) the figure is about £124M, as in Section 3 and the model. Corrected in the summary.</li>
+    <li style="margin-bottom:0.35rem"><strong>Home-months.</strong> The model used 11,000 kWh a year per home, which is total household energy (mostly gas), not electricity. Corrected to 2,700 kWh, Ofgem's typical domestic electricity consumption value in force in May 2026 (2,500 kWh from July 2026). Home-month figures are therefore about four times higher than first shown.</li>
+    <li style="margin-bottom:0.35rem"><strong>Label.</strong> The assumption labelled "IT capacity" was a copy error; it is the wind farm's capacity.</li>
+    <li style="margin-bottom:0.35rem"><strong>Homes.</strong> 3.3 million homes is the supply once Hornsea 3 is fully operating, not the number of homes affected by the delay ("3.3M homes unserved" in the summary).</li>
+    <li style="margin-bottom:0.35rem"><strong>Construction status.</strong> In May 2026 Hornsea 3 was under construction, not complete as the series panel says.</li>
+    <li style="margin-bottom:0.35rem"><strong>Since publication.</strong> Ørsted's expected commercial operation date moved to late 2027 or early 2028, and Hornsea 3 fed its first power into the grid on 17 December 2026.</li>
+  </ol>
+</div>
+
 <!-- ── METHODOLOGY NOTE ── -->
 <div class="method-box">
   <h3>About Léargas SI — methodological note</h3>
@@ -515,7 +529,7 @@
     </div>
     <div class="bc-field">
       <strong>Business Impact</strong>
-      <p>Confirmed 2-month delay: approximately £93M revenue foregone, 712,000 tonnes CO₂ avoidance lost, 3.3M homes unserved. Hornsea 4 cancellation: permanent loss of ~8.4 TWh/yr zero-carbon generation. Systemic risk: investor confidence in the UK offshore pipeline materially impaired, with cascading implications for the 50 GW by 2030 target.</p>
+      <p>Confirmed 2-month delay: approximately £124M revenue foregone, 712,000 tonnes CO₂ avoidance lost, 3.3M homes unserved. Hornsea 4 cancellation: permanent loss of ~8.4 TWh/yr zero-carbon generation. Systemic risk: investor confidence in the UK offshore pipeline materially impaired, with cascading implications for the 50 GW by 2030 target.</p>
     </div>
     <div class="bc-field">
       <strong>Recommended Action</strong>
@@ -658,12 +672,12 @@
   <div class="model-section">
     <div class="model-eyebrow">Interactive simulation · adjust parameters to test sensitivity</div>
     <div class="model-title">Grid Connection Delay Impact — Hornsea 3 (2.9 GW offshore wind)</div>
-    <div class="model-sub">Léargas SI · Section 3b · Quantitative model v1.0 · May 2026</div>
+    <div class="model-sub">Léargas SI · Section 3b · Quantitative model v1.0 · May 2026 · corrected December 2026</div>
 
     <div class="badge-row">
       <span class="badge badge-v">✓ 2.9 GW capacity · Ørsted, 2026</span>
       <span class="badge badge-v">✓ AR4: £37.35/MWh · AR6: £54.23/MWh · 2012 prices · Ørsted/DESNZ</span>
-      <span class="badge badge-v">✓ 11,000 kWh/yr/home · BEIS</span>
+      <span class="badge badge-v">✓ 2,700 kWh/yr/home · Ofgem TDCV</span>
       <span class="badge badge-v">✓ 0.4 t CO₂/MWh · UK gas backup · DESNZ</span>
       <span class="badge badge-a">~ Weighted nominal 2026 strike ~£70/MWh · CPI-indexed estimate</span>
       <span class="badge badge-a">~ Capacity factor · adjustable</span>
@@ -712,8 +726,8 @@
 
     <div class="assumptions">
       <div class="assumptions-header">Assumption transparency — all sources cited</div>
-      <div class="assumption-row"><span class="assumption-key">IT capacity — Hornsea 3</span><span class="assumption-src">2,900 MW · Ørsted, 2026 [1]</span></div>
-      <div class="assumption-row"><span class="assumption-key">Residential electricity demand</span><span class="assumption-src">11,000 kWh/yr · BEIS Household Energy Statistics [5]</span></div>
+      <div class="assumption-row"><span class="assumption-key">Capacity — Hornsea 3</span><span class="assumption-src">2,900 MW · Ørsted, 2026 [1]</span></div>
+      <div class="assumption-row"><span class="assumption-key">Residential electricity demand</span><span class="assumption-src">2,700 kWh/yr · Ofgem typical domestic consumption value, medium, in force May 2026 (corrected December 2026)</span></div>
       <div class="assumption-row"><span class="assumption-key">UK gas backup carbon factor</span><span class="assumption-src">0.4 t CO₂/MWh · DESNZ Grid Carbon Intensity [7]</span></div>
       <div class="assumption-row"><span class="assumption-key">CfD strike price — AR4 tranche (1,820 MW)</span><span class="assumption-src">£37.35/MWh · 2012 prices · Ørsted/DESNZ, July 2022 [10]</span></div>
       <div class="assumption-row"><span class="assumption-key">CfD strike price — AR6 tranche (1,080 MW)</span><span class="assumption-src">£54.23/MWh · 2012 prices · Ørsted/DESNZ, September 2024 [10]</span></div>
@@ -992,7 +1006,7 @@
 <script>
 const CAP_GW = 2.9;
 const CARBON = 0.4;
-const HOME_KWH_MONTH = 11000 / 12;
+const HOME_KWH_MONTH = 2700 / 12; // corrected Dec 2026: Ofgem TDCV electricity, medium, in force May 2026
 
 function calcRevenue(delay, cf, price) {
   const hours = delay * 730;

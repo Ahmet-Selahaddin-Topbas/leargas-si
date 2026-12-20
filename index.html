@@ -414,6 +414,20 @@
   </div>
 </div>
 
+<!-- ── CORRECTION NOTE (December 2026) ── -->
+<div class="correction-note" style="border:1px solid #c9a227;border-left:4px solid #c9a227;background:#fbf6e6;padding:1.25rem 1.5rem;margin:0 0 2rem;font-family:var(--ui, sans-serif);font-size:14px;line-height:1.6;color:#2b2b2b">
+  <div style="font-family:var(--mono, monospace);font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#7a5c00;margin-bottom:0.5rem">Correction note · December 2026</div>
+  <p style="margin:0 0 0.6rem">This paper was first published in May 2026 and checked again in December 2026. The text is kept as published; the corrections are listed here, and the model has been fixed. The May 2026 version is kept in the <a href="https://github.com/Ahmet-Selahaddin-Topbas/leargas-si/tree/main/archive/2026-05-published">repository archive</a>, and the method is explained in the <a href="https://github.com/Ahmet-Selahaddin-Topbas/leargas-si/blob/main/METHOD.md">method note</a>.</p>
+  <ol style="margin:0;padding-left:1.25rem">
+    <li style="margin-bottom:0.35rem"><strong>Model fix.</strong> The three scenario cards and the sensitivity chart showed homes heated 1,000 times too low (a unit error: MWh divided by kWh). Fixed. At the central settings (PUE 1.30, 40% recovery) the model gives about 107,500 homes as an annual ceiling, before network losses (~10%) and seasonal use.</li>
+    <li style="margin-bottom:0.35rem"><strong>Homes in the Recommended Next Step.</strong> The section gives 40,000–70,000 homes for the central scenario. That range does not match the model, whose central output is about 107,500 homes as an annual ceiling. The model figure is the one derived in this paper.</li>
+    <li style="margin-bottom:0.35rem"><strong>Payback.</strong> The model's "simple payback" compares the primary pipeline cost with the gross annual heat value only, so it shows less than one year. It is not comparable with the 4–12 year range in the Financial lens, which the model does not reproduce.</li>
+    <li style="margin-bottom:0.35rem"><strong>Waste heat share.</strong> Section 1 says data centres with a PUE of 1.2–1.5 "convert 17–33% of consumed electrical energy into waste heat". The correct reading: almost all electricity a data centre uses ends as heat; 17–33% is the share used outside the IT equipment (cooling, power losses) at those PUE values. The model already assumes that all facility power becomes heat.</li>
+    <li style="margin-bottom:0.35rem"><strong>Data-centre share.</strong> The official figure is 21% of metered electricity in 2023 (Central Statistics Office; 22% in 2024), not 20.1%.</li>
+    <li style="margin-bottom:0.35rem"><strong>Reference.</strong> The District Heating Steering Group report is reference [9], not [6].</li>
+  </ol>
+</div>
+
 <!-- ── METHODOLOGY NOTE ── -->
 <div class="method-box">
   <h3>About Léargas SI — methodological note</h3>
@@ -539,7 +553,7 @@
   <div class="model-section">
     <div class="model-eyebrow">Interactive simulation · adjust parameters to test sensitivity</div>
     <div class="model-title">Waste Heat Recovery — Meta Clonee, Co. Meath (288 MW IT)</div>
-    <div class="model-sub">Léargas SI · Section 3b · Quantitative model v2.0 · May 2026</div>
+    <div class="model-sub">Léargas SI · Section 3b · Quantitative model v2.0 · May 2026 · corrected December 2026</div>
 
     <div class="badge-row">
       <span class="badge badge-v">✓ 288 MW IT capacity · AI Data Center Index, 2026</span>
@@ -585,7 +599,7 @@
     <div class="chart-section">
       <div class="chart-title">Homes heated vs. heat recovery rate (at current PUE)</div>
       <div class="chart-wrap">
-        <canvas id="sens-chart" role="img" aria-label="Line chart showing homes heated at different recovery rates from 20 to 65 percent">Homes heated increases from approximately 30,000 at 20% recovery to over 90,000 at 65% recovery.</canvas>
+        <canvas id="sens-chart" role="img" aria-label="Line chart showing homes heated at different recovery rates from 20 to 65 percent">At PUE 1.30, homes heated rise from about 54,000 at 20% recovery to about 174,000 at 65% recovery (annual ceiling).</canvas>
       </div>
     </div>
 
@@ -736,7 +750,7 @@
 const IT_MW = 288, AVAIL = 0.90, HD = 11000, PIPE = 2, TAR = 60;
 
 function homes(pue, rec) {
-  return Math.round(IT_MW * pue * rec * 8760 * AVAIL / HD);
+  return Math.round(IT_MW * pue * rec * 8760 * AVAIL * 1000 / HD); // corrected Dec 2026: MWh to kWh
 }
 
 function fmt(n) { return Math.round(n).toLocaleString('en-IE'); }
@@ -806,7 +820,7 @@ function calc() {
   document.getElementById('m-payback').textContent = pb;
 
   const rates = [20,25,30,35,40,45,50,55,60,65];
-  chart.data.datasets[0].data = rates.map(r => Math.round(totalMW * (r/100) * 8760 * AVAIL / HD));
+  chart.data.datasets[0].data = rates.map(r => Math.round(totalMW * (r/100) * 8760 * AVAIL * 1000 / HD)); // corrected Dec 2026: MWh to kWh
   chart.update('none');
 }
 
