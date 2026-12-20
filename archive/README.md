@@ -1,0 +1,12 @@
+# Early work
+
+Léargas SI was explored in several directions before and around the three published papers. This folder records that work honestly, so it stays visible without being presented as a working tool. None of it is used in the three papers.
+
+| When | Work | State today |
+|---|---|---|
+| April 2026 | **DEA + Malmquist pilot**: 8 North Seas countries, 2019 and 2022 ([folder](2026-04-dea-malmquist-pilot/)) | Code recovered and re-run. A one-off pilot, not developed further. |
+| May 2026 | **Léargas SI Micro-Lab**: a browser tool that read live ENTSO-E generation data for six countries and wrote a six-lens reading with a language model | Retired. It depended on a language-model call from the browser and on a data feed that proved unreliable. Not published here. |
+| May–Dec 2026 | **Data feed**: a separate repository fetched ENTSO-E generation data every six hours for the Micro-Lab | Stopped. It sometimes recorded empty results as valid data. |
+| July 2026 | **Product and method blueprint**: a design document for a decision-support platform built on the lenses | A design text, not an implementation. Not published here. |
+
+Related but separate: the electricity and hydrogen decision engines built in summer 2026 belong to a different line of work (decision-support prototypes that later fed into [AQUA-GRID](https://github.com/Ahmet-Selahaddin-Topbas/aqua-grid)), not to Léargas SI.
