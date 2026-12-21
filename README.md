@@ -4,7 +4,12 @@
 <p align="center">Find the broken link, not the symptom.</p>
 
 <p align="center">
-  <a href="https://ahmet-selahaddin-topbas.github.io/leargas-si/"><b>001 · Thermal Infrastructure</b></a> &nbsp;·&nbsp;
+  <a href="https://ahmet-selahaddin-topbas.github.io/leargas-si/"><img src="docs/img/hero.png" alt="Léargas SI series overview page" width="820"></a>
+</p>
+
+<p align="center">
+  <a href="https://ahmet-selahaddin-topbas.github.io/leargas-si/"><b>Series overview</b></a> &nbsp;·&nbsp;
+  <a href="https://ahmet-selahaddin-topbas.github.io/leargas-si/TOPBASCH_Lab001_Thermal_Infrastructure.html"><b>001 · Thermal Infrastructure</b></a> &nbsp;·&nbsp;
   <a href="https://ahmet-selahaddin-topbas.github.io/leargas-si/TOPBASCH_Lab002_Hornsea3_BA_Enhanced.html"><b>002 · Stranded Watts</b></a> &nbsp;·&nbsp;
   <a href="https://ahmet-selahaddin-topbas.github.io/leargas-si/TOPBASCH_Lab003_SNSP_Paradox.html"><b>003 · The €700M Paradox</b></a> &nbsp;·&nbsp;
   <a href="METHOD.md"><b>Method note</b></a>
@@ -30,7 +35,7 @@ The framework has been applied in three policy analyses of the Irish and British
 
 | # | Analysis | Case | Where the value breaks | Interactive model |
 |---|---|---|---|---|
-| **001** | [Thermal Infrastructure as Settlement Policy](https://ahmet-selahaddin-topbas.github.io/leargas-si/) | Ireland: data-centre waste heat, grid stability and housing | **Value not captured.** Waste heat is released into the air at the right place and temperature to heat homes | Recoverable heat and homes heated, by cooling efficiency, recovery share and distance |
+| **001** | [Thermal Infrastructure as Settlement Policy](https://ahmet-selahaddin-topbas.github.io/leargas-si/TOPBASCH_Lab001_Thermal_Infrastructure.html) | Ireland: data-centre waste heat, grid stability and housing | **Value not captured.** Waste heat is released into the air at the right place and temperature to heat homes | Recoverable heat and homes heated, by cooling efficiency, recovery share and distance |
 | **002** | [Stranded Watts](https://ahmet-selahaddin-topbas.github.io/leargas-si/TOPBASCH_Lab002_Hornsea3_BA_Enhanced.html) | UK: the Hornsea 3 offshore wind farm and its delayed grid connection | **Value can't enter.** The wind farm is built to schedule; its onshore grid connection is late | Lost revenue and carbon, by delay, capacity factor and price |
 | **003** | [The €700M Paradox](https://ahmet-selahaddin-topbas.github.io/leargas-si/TOPBASCH_Lab003_SNSP_Paradox.html) | Ireland: the SNSP operating limit and wind curtailment | **Value destroyed by design.** Wind is switched off while gas keeps running, under the system's own rules | Value of wind dispatched down, by dispatch-down rate, available wind and price |
 
