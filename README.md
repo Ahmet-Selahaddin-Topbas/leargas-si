@@ -54,7 +54,7 @@ Earlier experiments under the Léargas name (a DEA + Malmquist pilot, a live-dat
 | `TOPBASCH_Lab00*.html` | The three papers, each with its interactive model |
 | `METHOD.md` | Approach note: steps, lenses, history, open questions |
 | `archive/` | May 2026 versions and earlier experiments |
-| `assets/` | Self-hosted fonts (SIL OFL 1.1) and the TOPBASCH wordmark |
+| `assets/` | Self-hosted fonts (SIL OFL 1.1), the Léargas SI mark (shamrock) and the TOPBASCH wordmark |
 
 ## Cite
 
