@@ -3,260 +3,390 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Léargas SI · Three analyses of how energy systems lose value · TOPBASCH TB-R01</title>
-<meta name="description" content="Léargas SI reads energy-infrastructure problems through six lenses to find the link where the system breaks. Three analyses of Ireland and Britain, May 2026, corrected December 2026. TOPBASCH Systems Lab, TB-R01.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<title>Léargas SI · TB-R01 · TOPBASCH Systems Lab</title>
+<meta name="description" content="Three analyses of how energy systems lose value they already have, read through six lenses to find the link where the system breaks. Ireland and Britain, May 2026, corrected December 2026. TOPBASCH Systems Lab, TB-R01.">
+<link rel="preload" href="assets/fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+  /* TOPBASCH Design System v0.3 — fonts self-hosted (SIL OFL 1.1, see assets/fonts) */
+  @font-face { font-family: 'Source Serif 4'; font-style: normal; font-display: swap; font-weight: 200 900; src: url(assets/fonts/source-serif-4-latin-opsz-normal.woff2) format('woff2-variations'); }
+  @font-face { font-family: 'Source Serif 4'; font-style: italic; font-display: swap; font-weight: 200 900; src: url(assets/fonts/source-serif-4-latin-opsz-italic.woff2) format('woff2-variations'); }
+  @font-face { font-family: 'Manrope'; font-style: normal; font-display: swap; font-weight: 200 800; src: url(assets/fonts/manrope-latin-wght-normal.woff2) format('woff2-variations'); }
+
   :root {
-    --bg: #fbfcfd; --panel: #ffffff; --soft: #f3f5f8;
-    --ink: #15202b; --ink-2: #33414f; --mute: #586573;
-    --line: #dce2e9; --accent: #b98900; --accent-soft: #fcecc4;
-    --v1: #1f9d61; --v2: #c27400; --v3: #c8323c;
-    --font-head: 'Space Grotesk', 'Inter', system-ui, sans-serif;
-    --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-    --mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+    /* primitives */
+    --obsidian: #0B100E; --verdant: #245B46; --ivory: #F4F0E6; --verdant-light: #6FA98A;
+    --serif: 'Source Serif 4', Georgia, serif;
+    --sans: 'Manrope', system-ui, sans-serif;
+    --gutter: 20px;
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #0e151c; --panel: #17202a; --soft: #1e2833;
-      --ink: #e7edf3; --ink-2: #c9d0d8; --mute: #9aa8b6;
-      --line: #2a3541; --accent: #f2b705; --accent-soft: #4a3a14;
-      --v1: #43d391; --v2: #f0a43a; --v3: #ff6b75;
-    }
+  @media (min-width: 768px)  { :root { --gutter: 32px; } }
+  @media (min-width: 1024px) { :root { --gutter: 48px; } }
+  @media (min-width: 1536px) { :root { --gutter: 80px; } }
+
+  /* semantic tokens per surface */
+  [data-surface="dark"] {
+    --surface-base: #0B100E; --surface-raised: #191D1B;
+    --text-primary: #F4F0E6; --text-secondary: #B3B1AA; --text-muted: #8D8D87;
+    --accent: #6FA98A; --action-bg: #245B46; --action-text: #F4F0E6;
+    --line-subtle: rgba(244,240,230,0.14); --line-strong: rgba(244,240,230,0.24); --focus-ring: #6FA98A;
   }
+  [data-surface="ivory"] {
+    --surface-base: #F4F0E6; --surface-raised: #DBDED3;
+    --text-primary: #0B100E; --text-secondary: #4C4F4A; --text-muted: #5F615C;
+    --accent: #245B46; --action-bg: #245B46; --action-text: #F4F0E6;
+    --line-subtle: rgba(11,16,14,0.14); --line-strong: rgba(11,16,14,0.24); --focus-ring: #245B46;
+  }
+  [data-surface] { background: var(--surface-base); color: var(--text-primary); }
+
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 17px; line-height: 1.7; }
-  a { color: inherit; text-decoration-color: var(--accent); text-underline-offset: 3px; }
-  a:hover { color: var(--accent); }
-  .wrap { max-width: 760px; margin: 0 auto; padding: 0 1.5rem; }
-  .wide { max-width: 1040px; margin: 0 auto; padding: 0 1.5rem; }
+  body { margin: 0; font-family: var(--serif); font-optical-sizing: auto; }
+  a { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; transition: text-decoration-thickness 160ms ease-out, background-color 160ms ease-out; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
-  .topbar { border-bottom: 1px solid var(--line); }
-  .topbar .wide { display: flex; justify-content: space-between; align-items: center; height: 52px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; color: var(--mute); }
-  .topbar b { color: var(--ink); font-weight: 500; letter-spacing: 0.12em; }
-  .topbar a { text-decoration: none; }
+  .skip { position: absolute; left: -9999px; top: 0; font-family: var(--sans); }
+  .skip:focus { left: var(--gutter); top: 12px; z-index: 10; background: var(--ivory); color: var(--obsidian); padding: 12px 16px; }
 
-  .kicker { font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mute); }
-  .kicker .dot { color: var(--accent); }
+  .wide    { max-width: 85rem; margin: 0 auto; padding: 0 var(--gutter); }
+  .content { max-width: 72rem; margin: 0 auto; padding: 0 var(--gutter); }
+  .reading { max-width: 42rem; }
 
-  header.hero { padding: 4.5rem 0 3rem; }
-  header.hero h1 { font-family: var(--font-head); font-weight: 700; font-size: clamp(44px, 8vw, 76px); line-height: 1.02; letter-spacing: -0.02em; margin: 0.75rem 0 1rem; }
-  header.hero h1 em { font-style: normal; color: var(--accent); }
-  .dek { font-family: var(--font-head); font-weight: 500; font-size: clamp(21px, 3vw, 27px); line-height: 1.35; max-width: 680px; margin: 0 0 1.75rem; color: var(--ink-2); }
-  .byline { font-family: var(--mono); font-size: 12px; color: var(--mute); display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; }
-  .byline span b { color: var(--ink); font-weight: 500; }
+  /* header */
+  .site-header .wide { display: flex; justify-content: space-between; align-items: center; min-height: 88px; }
+  .wordmark { display: inline-flex; color: var(--text-primary); text-decoration: none; min-height: 44px; align-items: center; }
+  .wordmark svg { display: block; width: auto; }
+  .wm-full svg { height: 40px; } .wm-compact svg { height: 18px; }
+  .wm-full { display: none; }
+  @media (min-width: 1024px) { .wm-full { display: inline-flex; } .wm-compact { display: none; } }
+  .site-nav { display: flex; gap: 24px; }
+  .site-nav a { font-family: var(--serif); font-size: 1.0625rem; color: var(--text-primary); text-decoration: none; padding: 12px 0; }
+  .site-nav a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+  .site-nav .hide-sm { display: none; }
+  @media (min-width: 768px) { .site-nav .hide-sm { display: inline; } }
 
-  .quote { border-left: 3px solid var(--accent); padding: 0.2rem 0 0.2rem 1.25rem; margin: 2.5rem 0; font-family: var(--font-head); font-weight: 500; font-size: 24px; line-height: 1.35; }
+  /* kicker: uppercase label with a leading rule */
+  .kicker { display: flex; align-items: center; gap: 16px; font-family: var(--sans); font-weight: 600; text-transform: uppercase; font-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem); letter-spacing: 0.18em; line-height: 1.4; color: var(--accent); margin: 0 0 24px; }
+  .kicker::before { content: ""; width: 28px; height: 1px; background: currentColor; flex: none; }
+  @media (min-width: 1024px) { .kicker::before { width: 56px; } }
 
-  section { padding: 3.25rem 0; border-top: 1px solid var(--line); }
-  h2 { font-family: var(--font-head); font-weight: 700; font-size: 32px; line-height: 1.15; letter-spacing: -0.01em; margin: 0.5rem 0 1.25rem; }
-  h3 { font-family: var(--font-head); font-weight: 700; font-size: 22px; line-height: 1.25; margin: 0 0 0.5rem; }
-  p { margin: 0 0 1.1rem; }
-  .lead { font-size: 19px; color: var(--ink-2); }
+  /* hero */
+  .hero { padding: 64px 0 96px; }
+  @media (min-width: 1024px) { .hero { padding: 96px 0 160px; } }
+  .hero h1 { font-weight: 400; font-size: clamp(3rem, 1.7rem + 5.333vw, 6.5rem); line-height: 0.98; letter-spacing: -0.022em; margin: 0 0 32px; max-width: 15ch; }
+  .hero h1 em { font-style: italic; }
+  .hero .desc { font-size: clamp(1.1875rem, 1.09rem + 0.39vw, 1.5rem); line-height: 1.5; color: var(--text-secondary); max-width: 40rem; margin: 0 0 48px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; }
+  .button { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; background: var(--action-bg); color: var(--action-text); font-family: var(--sans); font-weight: 600; font-size: 0.9375rem; letter-spacing: 0.01em; text-decoration: none; border-radius: 2px; }
+  .button:hover { background: #2C6B53; text-decoration: none; }
+  .textlink { font-family: var(--sans); font-weight: 600; font-size: 0.9375rem; min-height: 44px; display: inline-flex; align-items: center; }
+  .meta-line { display: flex; flex-wrap: wrap; gap: 8px 32px; margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--line-subtle); font-family: var(--sans); }
+  .meta-line div { display: flex; flex-direction: column; gap: 4px; }
 
-  /* Triangle */
-  .triangle { display: grid; grid-template-columns: 1fr; gap: 2rem; align-items: center; margin-top: 1.5rem; }
-  @media (min-width: 860px) { .triangle { grid-template-columns: 420px 1fr; } }
-  .triangle svg { width: 100%; height: auto; max-width: 460px; margin: 0 auto; display: block; }
-  .tri-list { list-style: none; padding: 0; margin: 0; }
-  .tri-list li { padding: 0.9rem 0 0.9rem 1rem; border-left: 3px solid var(--line); margin-bottom: 0.6rem; }
-  .tri-list li.v1 { border-color: var(--v1); } .tri-list li.v2 { border-color: var(--v2); } .tri-list li.v3 { border-color: var(--v3); }
-  .tri-list .mode { font-family: var(--font-head); font-weight: 700; font-size: 19px; }
-  .tri-list .case { font-family: var(--mono); font-size: 12px; color: var(--mute); }
+  .mlabel { font-family: var(--sans); font-weight: 600; font-size: 0.6875rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-muted); line-height: 1.4; }
+  .mvalue { font-family: var(--sans); font-weight: 500; font-size: 0.9375rem; line-height: 1.45; color: var(--text-primary); }
 
-  /* Papers */
-  .papers { display: grid; grid-template-columns: 1fr; gap: 1.25rem; margin-top: 1.5rem; }
-  @media (min-width: 900px) { .papers { grid-template-columns: repeat(3, 1fr); } }
-  .paper { background: var(--panel); border: 1px solid var(--line); border-top: 4px solid var(--line); padding: 1.5rem; display: flex; flex-direction: column; }
-  .paper.v1 { border-top-color: var(--v1); } .paper.v2 { border-top-color: var(--v2); } .paper.v3 { border-top-color: var(--v3); }
-  .paper .num { font-family: var(--mono); font-size: 12px; color: var(--mute); letter-spacing: 0.08em; }
-  .paper h3 { margin-top: 0.5rem; }
-  .paper .case { font-size: 15px; color: var(--ink-2); margin-bottom: 1rem; }
-  .paper .figure { background: var(--soft); padding: 0.9rem 1rem; margin: 0 0 1rem; }
-  .paper .figure b { display: block; font-family: var(--font-head); font-size: 26px; line-height: 1.1; }
-  .paper .figure span { font-size: 13px; color: var(--mute); line-height: 1.45; display: block; margin-top: 0.3rem; }
-  .paper p { font-size: 15px; line-height: 1.6; }
-  .paper .read { margin-top: auto; font-family: var(--mono); font-size: 13px; font-weight: 500; text-decoration: none; padding-top: 0.5rem; }
-  .paper .read::after { content: " →"; color: var(--accent); }
-  .paper .stamp { font-family: var(--mono); font-size: 11px; color: var(--mute); margin-top: 0.4rem; }
+  /* sections */
+  .section { padding: 64px 0; }
+  @media (min-width: 768px)  { .section { padding: 96px 0; } }
+  @media (min-width: 1024px) { .section { padding: 128px 0; } }
+  .section + .section[data-surface="ivory"] { border-top: 1px solid var(--line-subtle); }
+  h2 { font-weight: 400; font-size: clamp(1.75rem, 1.5rem + 1vw, 2.5rem); line-height: 1.15; letter-spacing: -0.005em; margin: 0 0 32px; max-width: 24ch; }
+  h3 { font-weight: 500; font-size: clamp(1.375rem, 1.27rem + 0.43vw, 1.75rem); line-height: 1.25; margin: 0 0 12px; }
+  .prose p { font-size: clamp(1.0625rem, 1.03rem + 0.12vw, 1.1875rem); line-height: 1.65; color: var(--text-primary); margin: 0 0 24px; }
+  .prose p.lead { font-size: clamp(1.1875rem, 1.09rem + 0.39vw, 1.5rem); line-height: 1.5; color: var(--text-secondary); }
+  blockquote.pull { margin: 48px 0; padding: 0 0 0 24px; border-left: 1px solid var(--accent); font-size: clamp(1.5rem, 1.3rem + 0.8vw, 2.125rem); line-height: 1.25; font-style: italic; }
 
-  /* Lenses */
-  .lenses { display: grid; grid-template-columns: 1fr; gap: 0; border: 1px solid var(--line); margin: 1.5rem 0; }
-  @media (min-width: 700px) { .lenses { grid-template-columns: 1fr 1fr; } }
-  .lens { padding: 1rem 1.25rem; border-bottom: 1px solid var(--line); background: var(--panel); }
-  @media (min-width: 700px) { .lens:nth-child(odd) { border-right: 1px solid var(--line); } .lens:nth-last-child(-n+2) { border-bottom: 0; } }
-  .lens .name { font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mute); }
-  .lens.ex { background: var(--accent-soft); }
-  .lens.ex .name { color: var(--ink); }
-  .lens p { margin: 0.25rem 0 0; font-size: 15px; line-height: 1.55; }
+  /* triangle figure: 7/5 split */
+  .split { display: grid; grid-template-columns: 1fr; gap: 48px; align-items: center; }
+  @media (min-width: 1024px) { .split { grid-template-columns: 7fr 5fr; gap: 64px; } }
+  figure { margin: 0; }
+  figure svg { width: 100%; height: auto; max-width: 560px; display: block; color: var(--text-primary); }
+  figcaption { font-family: var(--sans); font-size: 0.875rem; line-height: 1.5; color: var(--text-muted); margin-top: 16px; max-width: 36rem; }
+  .modes { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-strong); }
+  .modes li { padding: 24px 0; border-bottom: 1px solid var(--line-subtle); }
+  .modes .num { font-family: var(--sans); font-weight: 600; font-size: 0.6875rem; letter-spacing: 0.16em; color: var(--accent); }
+  .modes h3 { margin: 8px 0 4px; }
+  .modes p { margin: 0; font-size: 1.0625rem; line-height: 1.6; color: var(--text-secondary); }
 
-  .note { background: var(--soft); border-left: 3px solid var(--accent); padding: 1.25rem 1.5rem; margin: 1.5rem 0; }
-  .note ul { margin: 0.5rem 0 0; padding-left: 1.2rem; }
-  .note li { margin-bottom: 0.4rem; }
+  /* paper list: row with metadata column behind a vertical hairline */
+  .papers { list-style: none; margin: 48px 0 0; padding: 0; border-top: 1px solid var(--line-strong); }
+  .paper { display: grid; grid-template-columns: 1fr; gap: 24px; padding: 48px 0; border-bottom: 1px solid var(--line-subtle); }
+  @media (min-width: 1024px) { .paper { grid-template-columns: 8fr 4fr; gap: 48px; } }
+  .paper .type { font-family: var(--sans); font-weight: 600; font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin: 0 0 12px; }
+  .paper h3 { font-weight: 400; font-size: clamp(1.75rem, 1.5rem + 1vw, 2.5rem); line-height: 1.12; letter-spacing: -0.01em; margin: 0 0 16px; }
+  .paper h3 a { color: var(--text-primary); text-decoration: none; }
+  .paper h3 a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+  .paper .standfirst { font-size: 1.1875rem; line-height: 1.55; color: var(--text-secondary); margin: 0 0 16px; max-width: 40rem; }
+  .paper .finding { font-size: 1.0625rem; line-height: 1.6; margin: 0 0 20px; max-width: 40rem; }
+  .figure-line { font-family: var(--serif); font-size: clamp(1.375rem, 1.27rem + 0.43vw, 1.75rem); font-weight: 500; }
+  .paper .side { display: flex; flex-direction: column; gap: 16px; }
+  @media (min-width: 1024px) { .paper .side { border-left: 1px solid var(--line-subtle); padding-left: 32px; } }
+  .side .pair { display: flex; flex-direction: column; gap: 4px; }
+  .status { display: inline-block; align-self: flex-start; font-family: var(--sans); font-weight: 600; font-size: 0.75rem; letter-spacing: 0.04em; color: var(--accent); border: 1px solid var(--accent); border-radius: 2px; padding: 4px 8px; }
 
-  table.scope { width: 100%; border-collapse: collapse; font-size: 15px; margin: 1rem 0; }
-  table.scope th { text-align: left; font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mute); font-weight: 500; padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--ink); }
-  table.scope td { padding: 0.65rem 0.75rem; border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.5; }
+  /* lenses */
+  .lenses { list-style: none; padding: 0; margin: 48px 0; display: grid; grid-template-columns: 1fr; border-top: 1px solid var(--line-strong); }
+  @media (min-width: 768px) { .lenses { grid-template-columns: 1fr 1fr; column-gap: 48px; } }
+  .lenses li { padding: 24px 0; border-bottom: 1px solid var(--line-subtle); }
+  .lenses h3 { font-size: 1.375rem; margin: 0 0 6px; }
+  .lenses p { margin: 0; font-size: 1.0625rem; line-height: 1.6; color: var(--text-secondary); }
+  .lenses .tag { font-family: var(--sans); font-weight: 600; font-size: 0.6875rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); margin-left: 8px; vertical-align: middle; }
 
-  footer { border-top: 1px solid var(--ink); padding: 2rem 0 3rem; font-family: var(--mono); font-size: 12px; color: var(--mute); line-height: 1.8; }
-  footer .wide { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
-  footer b { color: var(--ink); font-weight: 500; }
+  /* changelog */
+  .changelog { list-style: none; padding: 0; margin: 32px 0; border-top: 1px solid var(--line-strong); }
+  .changelog > li { display: grid; grid-template-columns: 1fr; gap: 8px; padding: 24px 0; border-bottom: 1px solid var(--line-subtle); }
+  @media (min-width: 768px) { .changelog > li { grid-template-columns: 10rem 1fr; gap: 32px; } }
+  .changelog .when { font-family: var(--sans); }
+  .changelog p, .changelog li li { font-size: 1.0625rem; line-height: 1.6; }
+  .changelog p { margin: 0 0 12px; }
+  .changelog ul { margin: 0; padding-left: 20px; }
+  .changelog li li { margin-bottom: 8px; color: var(--text-secondary); }
+  .changelog b { color: var(--text-primary); font-weight: 600; }
+
+  /* scope table */
+  .table-wrap { overflow-x: auto; margin: 32px 0; }
+  table { width: 100%; min-width: 520px; border-collapse: collapse; }
+  th { text-align: left; font-family: var(--sans); font-weight: 600; font-size: 0.6875rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-muted); padding: 12px 16px 12px 0; border-bottom: 1px solid var(--line-strong); }
+  td { padding: 16px 16px 16px 0; border-bottom: 1px solid var(--line-subtle); font-size: 1.0625rem; line-height: 1.55; vertical-align: top; }
+
+  /* footer */
+  .site-footer { padding: 64px 0 48px; }
+  .site-footer .wide { display: grid; grid-template-columns: 1fr; gap: 32px; }
+  @media (min-width: 1024px) { .site-footer .wide { grid-template-columns: 7fr 5fr; } }
+  .site-footer p { font-family: var(--sans); font-size: 0.875rem; line-height: 1.6; color: var(--text-secondary); margin: 16px 0 0; max-width: 34rem; }
+  .site-footer ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 4px; }
+  .site-footer li a { font-family: var(--serif); font-size: 1.0625rem; color: var(--text-primary); text-decoration: none; display: inline-flex; min-height: 44px; align-items: center; }
+  .site-footer li a:hover { text-decoration: underline; }
+  .legal { grid-column: 1 / -1; border-top: 1px solid var(--line-subtle); padding-top: 24px; font-family: var(--sans); font-size: 0.875rem; color: var(--text-muted); }
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<div class="topbar"><div class="wide">
-  <span><b>TOPBASCH</b> &nbsp;Systems Lab</span>
-  <span>TB-R01 · <a href="https://github.com/Ahmet-Selahaddin-Topbas/leargas-si">GitHub</a></span>
-</div></div>
+<div data-surface="dark">
+  <header class="site-header">
+    <div class="wide">
+      <a class="wordmark wm-full" href="./" aria-label="TOPBASCH Systems Lab, Léargas SI home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="3.42 -91.65 1016.07 112.8" fill="currentColor" aria-hidden="true" focusable="false"><path d="M19.65 0V-4.86L27.15 -5.85Q29.11 -6.11 29.79 -7.28Q30.48 -8.44 30.48 -10.9V-64.87H25.43Q21.97 -64.87 19.57 -64.2Q17.18 -63.52 15.42 -61.76Q13.66 -60 12.25 -56.87Q10.84 -53.75 9.25 -48.82L3.42 -50.13L6.99 -70.5H66.12L69.5 -50.12L63.6 -48.82Q62.09 -53.75 60.68 -56.88Q59.26 -60.01 57.54 -61.77Q55.83 -63.53 53.45 -64.2Q51.08 -64.87 47.72 -64.87H42.55V-10.55Q42.55 -8.18 43.19 -7.16Q43.83 -6.14 45.98 -5.85L53.38 -4.86V0Z M117.23 1.4Q107.02 1.4 99.57 -3.04Q92.12 -7.49 88.11 -15.42Q84.1 -23.36 84.1 -33.91Q84.1 -45.74 88.31 -54.23Q92.53 -62.73 100.21 -67.31Q107.9 -71.9 118.36 -71.9Q128.17 -71.9 135.48 -67.65Q142.78 -63.39 146.85 -55.57Q150.92 -47.74 150.92 -37.03Q150.92 -28.54 148.57 -21.47Q146.22 -14.4 141.82 -9.29Q137.42 -4.17 131.19 -1.39Q124.96 1.4 117.23 1.4ZM118.47 -5.35Q123.28 -5.35 126.91 -7.14Q130.54 -8.92 132.96 -12.57Q135.39 -16.22 136.61 -21.85Q137.84 -27.48 137.84 -35.1Q137.84 -42.51 136.43 -48.16Q135.02 -53.8 132.36 -57.65Q129.7 -61.49 125.82 -63.45Q121.94 -65.42 116.93 -65.42Q112.11 -65.42 108.39 -63.59Q104.67 -61.76 102.1 -58.1Q99.54 -54.44 98.23 -48.92Q96.92 -43.4 96.92 -36.01Q96.92 -28.68 98.37 -22.98Q99.82 -17.29 102.64 -13.34Q105.47 -9.39 109.44 -7.37Q113.42 -5.35 118.47 -5.35Z M170.11 0V-4.86L175.45 -5.64Q177.35 -5.93 177.95 -6.92Q178.55 -7.92 178.55 -10.76V-60.21Q178.55 -62.68 177.91 -63.66Q177.26 -64.64 175.23 -64.92L170.11 -65.64V-70.5H196.46Q201.75 -70.5 206.05 -69.74Q210.36 -68.99 213.67 -67.43Q216.99 -65.87 219.23 -63.51Q221.47 -61.15 222.59 -57.91Q223.72 -54.67 223.72 -50.47Q223.72 -46.08 222.43 -42.5Q221.14 -38.93 218.82 -36.18Q216.5 -33.42 213.36 -31.59Q210.21 -29.77 206.44 -28.83Q202.67 -27.89 198.62 -27.89Q195.94 -27.89 193.71 -28.04Q191.47 -28.18 190.62 -28.38V-10.62Q190.62 -8 191.33 -6.89Q192.05 -5.79 194.38 -5.58L201.32 -4.86V0ZM195.98 -33.63Q203.39 -33.63 207.19 -37.79Q210.98 -41.95 210.98 -50.16Q210.98 -55.37 209.31 -58.63Q207.65 -61.89 204.24 -63.42Q200.84 -64.94 195.43 -64.94H190.62V-34.08Q191.42 -33.89 192.87 -33.76Q194.32 -33.63 195.98 -33.63Z M240.21 0V-4.86L245.54 -5.63Q247.44 -5.93 248.04 -6.94Q248.64 -7.95 248.64 -10.83V-60.21Q248.64 -62.72 247.99 -63.69Q247.33 -64.65 245.34 -64.92L240.21 -65.64V-70.5H267.2Q276.28 -70.5 282.01 -68.65Q287.74 -66.79 290.49 -63.14Q293.24 -59.48 293.24 -53.98Q293.24 -49.95 291.36 -46.66Q289.47 -43.38 286.19 -41.1Q282.91 -38.82 278.65 -37.8V-37.32Q287.64 -36.47 292.45 -32.16Q297.25 -27.84 297.25 -20.19Q297.25 -13.78 293.86 -9.27Q290.47 -4.75 283.98 -2.37Q277.49 0 268 0ZM267.28 -5.67Q272.91 -5.67 276.7 -7.35Q280.48 -9.04 282.44 -12.3Q284.41 -15.55 284.41 -20.38Q284.41 -25.08 282.46 -28.06Q280.51 -31.04 276.78 -32.47Q273.05 -33.9 267.53 -33.9Q263.09 -33.9 260.72 -33.51V-6.17Q261.83 -5.95 263.57 -5.81Q265.3 -5.67 267.28 -5.67ZM265.78 -39.27Q270.42 -39.27 273.71 -40.85Q277 -42.43 278.79 -45.56Q280.57 -48.69 280.57 -53.14Q280.57 -57.41 279.07 -60.01Q277.57 -62.61 274.39 -63.78Q271.21 -64.96 266.01 -64.96H260.72V-39.46Q261.68 -39.36 262.88 -39.32Q264.08 -39.27 265.78 -39.27Z M309.92 0V-4.9L314.34 -5.68Q316.16 -6.09 317.07 -7.09Q317.98 -8.09 319.05 -11.1L340.04 -70.5H351.76L372.65 -10.92Q373.64 -8.31 374.36 -7.3Q375.08 -6.3 377.16 -5.84L381 -5.03V0H352.59V-4.9L357.96 -5.58Q359.91 -5.87 360.34 -6.99Q360.78 -8.12 359.95 -10.59L355.86 -22.84H330.16L326.16 -11.01Q325.45 -8.92 325.69 -7.45Q325.92 -5.98 328.53 -5.6L333.89 -4.79V0ZM332.15 -28.58H354.02L343.46 -60.86H343.1Z M420.86 1.4Q415.57 1.4 410.72 -0.4Q405.87 -2.19 402.5 -5.17L400.98 0.63H396.39L394.52 -21.29L400.09 -21.94Q401.46 -17.83 403.46 -14.66Q405.45 -11.49 408.02 -9.36Q410.59 -7.23 413.63 -6.13Q416.67 -5.02 420.05 -5.02Q424.15 -5.02 426.96 -6.35Q429.77 -7.68 431.23 -10.18Q432.69 -12.67 432.69 -16.05Q432.69 -19.77 431.13 -22.37Q429.58 -24.98 426.14 -26.95Q422.71 -28.93 417.1 -30.66Q411.8 -32.33 407.94 -34.28Q404.09 -36.23 401.56 -38.7Q399.03 -41.16 397.79 -44.41Q396.55 -47.67 396.55 -51.9Q396.55 -55.25 397.53 -58.23Q398.52 -61.21 400.39 -63.69Q402.25 -66.17 404.99 -68.02Q407.72 -69.87 411.24 -70.89Q414.76 -71.9 418.95 -71.9Q423.4 -71.9 427.34 -70.47Q431.28 -69.03 434.19 -66.62L435.47 -71.9H440.07L442.34 -50.95L436.8 -50.08Q435.2 -55.68 432.66 -59.2Q430.13 -62.72 426.83 -64.42Q423.54 -66.11 419.45 -66.11Q414.2 -66.11 411.03 -63.21Q407.85 -60.32 407.85 -55.52Q407.85 -52.16 409.39 -49.8Q410.93 -47.44 414.28 -45.6Q417.64 -43.76 423.05 -41.92Q428.47 -40.14 432.49 -38.1Q436.51 -36.06 439.09 -33.57Q441.68 -31.07 442.95 -27.89Q444.22 -24.72 444.22 -20.49Q444.22 -15.56 442.41 -11.55Q440.6 -7.53 437.39 -4.61Q434.19 -1.68 429.96 -0.14Q425.72 1.4 420.86 1.4Z M498.3 1.4Q487.97 1.4 480.36 -3.1Q472.75 -7.6 468.62 -15.84Q464.48 -24.08 464.48 -35.36Q464.48 -43.46 466.81 -50.19Q469.14 -56.91 473.43 -61.76Q477.72 -66.62 483.69 -69.26Q489.66 -71.9 496.93 -71.9Q502.34 -71.9 506.56 -70.22Q510.79 -68.54 513.83 -65.63L514.88 -72.07H519.66L523.56 -48.42L518.04 -47.24Q515.95 -53.58 513.07 -57.59Q510.18 -61.6 506.34 -63.54Q502.49 -65.49 497.41 -65.49Q490.76 -65.49 486.29 -62.07Q481.83 -58.65 479.59 -52.06Q477.35 -45.47 477.35 -35.91Q477.35 -29.01 479 -23.49Q480.65 -17.96 483.69 -14.06Q486.73 -10.16 490.94 -8.09Q495.15 -6.02 500.21 -6.02Q504.6 -6.02 508.25 -7.24Q511.89 -8.45 514.95 -10.89Q518.02 -13.34 520.52 -16.93L524.87 -13.13Q522.95 -9.98 520.2 -7.34Q517.46 -4.69 514.05 -2.71Q510.64 -0.73 506.66 0.33Q502.69 1.4 498.3 1.4Z M543.04 0V-4.86L548.38 -5.63Q550.27 -5.93 550.87 -6.92Q551.48 -7.92 551.48 -10.75V-60.18Q551.48 -62.72 550.83 -63.69Q550.18 -64.65 548.17 -64.92L543.04 -65.64V-70.5H571.88V-65.64L566.56 -64.89Q564.77 -64.61 564.16 -63.59Q563.55 -62.58 563.55 -59.79V-39.35H594.92V-60.2Q594.92 -62.69 594.28 -63.65Q593.64 -64.61 591.62 -64.89L586.59 -65.64V-70.5H615.33V-65.64L610.09 -64.92Q608.2 -64.65 607.6 -63.63Q606.99 -62.61 606.99 -59.82V-10.35Q606.99 -7.82 607.64 -6.88Q608.29 -5.94 610.29 -5.63L615.33 -4.86V0H586.59V-4.86L591.82 -5.63Q593.7 -5.93 594.31 -6.92Q594.92 -7.92 594.92 -10.75V-32.9H563.55V-10.35Q563.55 -7.79 564.21 -6.87Q564.86 -5.94 566.76 -5.63L571.88 -4.86V0Z"/><rect x="676.1" y="-91.65" width="1.4" height="112.8" opacity=".45"/><g transform="translate(732.5 -24.45)"><path d="M9.93 0.45Q7.6 0.45 5.73 -0.35Q3.87 -1.16 2.66 -2.65Q1.45 -4.14 1.1 -6.19L4.36 -6.69Q4.86 -4.71 6.43 -3.61Q8.01 -2.51 10.11 -2.51Q11.41 -2.51 12.51 -2.92Q13.61 -3.33 14.27 -4.1Q14.94 -4.88 14.94 -5.96Q14.94 -6.54 14.74 -6.99Q14.54 -7.44 14.18 -7.78Q13.83 -8.11 13.33 -8.36Q12.83 -8.61 12.23 -8.79L6.69 -10.43Q5.88 -10.66 5.04 -11.05Q4.21 -11.43 3.51 -12.05Q2.81 -12.67 2.37 -13.6Q1.94 -14.52 1.94 -15.84Q1.94 -17.84 2.97 -19.23Q4 -20.62 5.75 -21.33Q7.5 -22.04 9.67 -22.03Q11.87 -22.01 13.6 -21.26Q15.33 -20.51 16.47 -19.1Q17.62 -17.7 18.06 -15.71L14.7 -15.13Q14.47 -16.35 13.74 -17.23Q13.01 -18.11 11.94 -18.58Q10.87 -19.05 9.63 -19.07Q8.43 -19.09 7.43 -18.7Q6.44 -18.31 5.85 -17.61Q5.25 -16.91 5.25 -15.99Q5.25 -15.09 5.77 -14.54Q6.3 -13.99 7.07 -13.66Q7.85 -13.34 8.61 -13.13L12.6 -12Q13.35 -11.8 14.31 -11.44Q15.26 -11.09 16.15 -10.46Q17.05 -9.82 17.63 -8.78Q18.21 -7.75 18.21 -6.16Q18.21 -4.54 17.55 -3.3Q16.89 -2.06 15.74 -1.23Q14.59 -0.39 13.1 0.03Q11.6 0.45 9.93 0.45Z M35.62 0V-8.92L28.3 -21.6H31.97L37.21 -12.52L42.44 -21.6H46.1L38.8 -8.92V0Z M65.03 0.45Q62.7 0.45 60.83 -0.35Q58.96 -1.16 57.75 -2.65Q56.55 -4.14 56.2 -6.19L59.46 -6.69Q59.95 -4.71 61.53 -3.61Q63.1 -2.51 65.21 -2.51Q66.51 -2.51 67.6 -2.92Q68.7 -3.33 69.37 -4.1Q70.03 -4.88 70.03 -5.96Q70.03 -6.54 69.83 -6.99Q69.63 -7.44 69.28 -7.78Q68.92 -8.11 68.42 -8.36Q67.92 -8.61 67.33 -8.79L61.79 -10.43Q60.98 -10.66 60.14 -11.05Q59.3 -11.43 58.6 -12.05Q57.9 -12.67 57.47 -13.6Q57.04 -14.52 57.04 -15.84Q57.04 -17.84 58.06 -19.23Q59.09 -20.62 60.84 -21.33Q62.59 -22.04 64.77 -22.03Q66.96 -22.01 68.69 -21.26Q70.42 -20.51 71.57 -19.1Q72.72 -17.7 73.16 -15.71L69.79 -15.13Q69.56 -16.35 68.83 -17.23Q68.1 -18.11 67.03 -18.58Q65.97 -19.05 64.73 -19.07Q63.52 -19.09 62.53 -18.7Q61.54 -18.31 60.94 -17.61Q60.35 -16.91 60.35 -15.99Q60.35 -15.09 60.87 -14.54Q61.39 -13.99 62.17 -13.66Q62.94 -13.34 63.71 -13.13L67.7 -12Q68.45 -11.8 69.4 -11.44Q70.36 -11.09 71.25 -10.46Q72.14 -9.82 72.72 -8.78Q73.31 -7.75 73.31 -6.16Q73.31 -4.54 72.65 -3.3Q71.99 -2.06 70.84 -1.23Q69.69 -0.39 68.19 0.03Q66.7 0.45 65.03 0.45Z M90.88 0V-18.64H83.7V-21.6H101.2V-18.64H94.02V0Z M112.61 0V-21.6H126.41V-18.64H115.75V-12.59H124.61V-9.63H115.75V-2.96H126.41V0Z M139 0V-21.6H141.85L149.67 -5.35L157.45 -21.6H160.32V-0.01H157.35V-14.79L150.38 0H148.95L141.97 -14.79V0Z M181.35 0.45Q179.02 0.45 177.15 -0.35Q175.29 -1.16 174.08 -2.65Q172.87 -4.14 172.52 -6.19L175.78 -6.69Q176.28 -4.71 177.85 -3.61Q179.43 -2.51 181.53 -2.51Q182.83 -2.51 183.93 -2.92Q185.03 -3.33 185.69 -4.1Q186.36 -4.88 186.36 -5.96Q186.36 -6.54 186.16 -6.99Q185.96 -7.44 185.6 -7.78Q185.25 -8.11 184.75 -8.36Q184.25 -8.61 183.65 -8.79L178.11 -10.43Q177.3 -10.66 176.46 -11.05Q175.63 -11.43 174.93 -12.05Q174.23 -12.67 173.79 -13.6Q173.36 -14.52 173.36 -15.84Q173.36 -17.84 174.39 -19.23Q175.42 -20.62 177.17 -21.33Q178.92 -22.04 181.09 -22.03Q183.29 -22.01 185.02 -21.26Q186.75 -20.51 187.89 -19.1Q189.04 -17.7 189.48 -15.71L186.12 -15.13Q185.89 -16.35 185.16 -17.23Q184.43 -18.11 183.36 -18.58Q182.29 -19.05 181.05 -19.07Q179.85 -19.09 178.85 -18.7Q177.86 -18.31 177.27 -17.61Q176.67 -16.91 176.67 -15.99Q176.67 -15.09 177.19 -14.54Q177.72 -13.99 178.49 -13.66Q179.27 -13.34 180.03 -13.13L184.02 -12Q184.77 -11.8 185.73 -11.44Q186.68 -11.09 187.57 -10.46Q188.47 -9.82 189.05 -8.78Q189.63 -7.75 189.63 -6.16Q189.63 -4.54 188.97 -3.3Q188.31 -2.06 187.16 -1.23Q186.01 -0.39 184.52 0.03Q183.02 0.45 181.35 0.45Z M217.13 0V-21.6H220.27V-2.96H230.05V0Z M240.09 0 247.11 -21.6H251.62L258.64 0H255.39L248.92 -19.71H249.74L243.34 0ZM243.73 -4.87V-7.81H255.01V-4.87Z M270.35 0V-21.6H278.84Q280.9 -21.6 282.29 -20.76Q283.68 -19.92 284.38 -18.59Q285.09 -17.26 285.09 -15.79Q285.09 -14.01 284.21 -12.73Q283.34 -11.45 281.85 -10.99L281.83 -11.73Q283.89 -11.22 285 -9.74Q286.11 -8.27 286.11 -6.3Q286.11 -4.4 285.35 -2.98Q284.6 -1.57 283.15 -0.79Q281.7 0 279.65 0ZM273.53 -2.98H279.17Q280.24 -2.98 281.08 -3.39Q281.93 -3.8 282.42 -4.56Q282.9 -5.31 282.9 -6.36Q282.9 -7.34 282.47 -8.12Q282.04 -8.9 281.24 -9.37Q280.44 -9.83 279.37 -9.83H273.53ZM273.53 -12.78H278.8Q279.66 -12.78 280.36 -13.14Q281.05 -13.49 281.46 -14.15Q281.87 -14.82 281.87 -15.76Q281.87 -17.02 281.04 -17.83Q280.2 -18.65 278.8 -18.65H273.53Z"/></g></svg></a>
+      <a class="wordmark wm-compact" href="./" aria-label="TOPBASCH Systems Lab, Léargas SI home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="3.42 -72.07 611.91 73.47" fill="currentColor" aria-hidden="true" focusable="false"><path d="M19.65 0V-4.86L27.15 -5.85Q29.11 -6.11 29.79 -7.28Q30.48 -8.44 30.48 -10.9V-64.87H25.43Q21.97 -64.87 19.57 -64.2Q17.18 -63.52 15.42 -61.76Q13.66 -60 12.25 -56.87Q10.84 -53.75 9.25 -48.82L3.42 -50.13L6.99 -70.5H66.12L69.5 -50.12L63.6 -48.82Q62.09 -53.75 60.68 -56.88Q59.26 -60.01 57.54 -61.77Q55.83 -63.53 53.45 -64.2Q51.08 -64.87 47.72 -64.87H42.55V-10.55Q42.55 -8.18 43.19 -7.16Q43.83 -6.14 45.98 -5.85L53.38 -4.86V0Z M117.23 1.4Q107.02 1.4 99.57 -3.04Q92.12 -7.49 88.11 -15.42Q84.1 -23.36 84.1 -33.91Q84.1 -45.74 88.31 -54.23Q92.53 -62.73 100.21 -67.31Q107.9 -71.9 118.36 -71.9Q128.17 -71.9 135.48 -67.65Q142.78 -63.39 146.85 -55.57Q150.92 -47.74 150.92 -37.03Q150.92 -28.54 148.57 -21.47Q146.22 -14.4 141.82 -9.29Q137.42 -4.17 131.19 -1.39Q124.96 1.4 117.23 1.4ZM118.47 -5.35Q123.28 -5.35 126.91 -7.14Q130.54 -8.92 132.96 -12.57Q135.39 -16.22 136.61 -21.85Q137.84 -27.48 137.84 -35.1Q137.84 -42.51 136.43 -48.16Q135.02 -53.8 132.36 -57.65Q129.7 -61.49 125.82 -63.45Q121.94 -65.42 116.93 -65.42Q112.11 -65.42 108.39 -63.59Q104.67 -61.76 102.1 -58.1Q99.54 -54.44 98.23 -48.92Q96.92 -43.4 96.92 -36.01Q96.92 -28.68 98.37 -22.98Q99.82 -17.29 102.64 -13.34Q105.47 -9.39 109.44 -7.37Q113.42 -5.35 118.47 -5.35Z M170.11 0V-4.86L175.45 -5.64Q177.35 -5.93 177.95 -6.92Q178.55 -7.92 178.55 -10.76V-60.21Q178.55 -62.68 177.91 -63.66Q177.26 -64.64 175.23 -64.92L170.11 -65.64V-70.5H196.46Q201.75 -70.5 206.05 -69.74Q210.36 -68.99 213.67 -67.43Q216.99 -65.87 219.23 -63.51Q221.47 -61.15 222.59 -57.91Q223.72 -54.67 223.72 -50.47Q223.72 -46.08 222.43 -42.5Q221.14 -38.93 218.82 -36.18Q216.5 -33.42 213.36 -31.59Q210.21 -29.77 206.44 -28.83Q202.67 -27.89 198.62 -27.89Q195.94 -27.89 193.71 -28.04Q191.47 -28.18 190.62 -28.38V-10.62Q190.62 -8 191.33 -6.89Q192.05 -5.79 194.38 -5.58L201.32 -4.86V0ZM195.98 -33.63Q203.39 -33.63 207.19 -37.79Q210.98 -41.95 210.98 -50.16Q210.98 -55.37 209.31 -58.63Q207.65 -61.89 204.24 -63.42Q200.84 -64.94 195.43 -64.94H190.62V-34.08Q191.42 -33.89 192.87 -33.76Q194.32 -33.63 195.98 -33.63Z M240.21 0V-4.86L245.54 -5.63Q247.44 -5.93 248.04 -6.94Q248.64 -7.95 248.64 -10.83V-60.21Q248.64 -62.72 247.99 -63.69Q247.33 -64.65 245.34 -64.92L240.21 -65.64V-70.5H267.2Q276.28 -70.5 282.01 -68.65Q287.74 -66.79 290.49 -63.14Q293.24 -59.48 293.24 -53.98Q293.24 -49.95 291.36 -46.66Q289.47 -43.38 286.19 -41.1Q282.91 -38.82 278.65 -37.8V-37.32Q287.64 -36.47 292.45 -32.16Q297.25 -27.84 297.25 -20.19Q297.25 -13.78 293.86 -9.27Q290.47 -4.75 283.98 -2.37Q277.49 0 268 0ZM267.28 -5.67Q272.91 -5.67 276.7 -7.35Q280.48 -9.04 282.44 -12.3Q284.41 -15.55 284.41 -20.38Q284.41 -25.08 282.46 -28.06Q280.51 -31.04 276.78 -32.47Q273.05 -33.9 267.53 -33.9Q263.09 -33.9 260.72 -33.51V-6.17Q261.83 -5.95 263.57 -5.81Q265.3 -5.67 267.28 -5.67ZM265.78 -39.27Q270.42 -39.27 273.71 -40.85Q277 -42.43 278.79 -45.56Q280.57 -48.69 280.57 -53.14Q280.57 -57.41 279.07 -60.01Q277.57 -62.61 274.39 -63.78Q271.21 -64.96 266.01 -64.96H260.72V-39.46Q261.68 -39.36 262.88 -39.32Q264.08 -39.27 265.78 -39.27Z M309.92 0V-4.9L314.34 -5.68Q316.16 -6.09 317.07 -7.09Q317.98 -8.09 319.05 -11.1L340.04 -70.5H351.76L372.65 -10.92Q373.64 -8.31 374.36 -7.3Q375.08 -6.3 377.16 -5.84L381 -5.03V0H352.59V-4.9L357.96 -5.58Q359.91 -5.87 360.34 -6.99Q360.78 -8.12 359.95 -10.59L355.86 -22.84H330.16L326.16 -11.01Q325.45 -8.92 325.69 -7.45Q325.92 -5.98 328.53 -5.6L333.89 -4.79V0ZM332.15 -28.58H354.02L343.46 -60.86H343.1Z M420.86 1.4Q415.57 1.4 410.72 -0.4Q405.87 -2.19 402.5 -5.17L400.98 0.63H396.39L394.52 -21.29L400.09 -21.94Q401.46 -17.83 403.46 -14.66Q405.45 -11.49 408.02 -9.36Q410.59 -7.23 413.63 -6.13Q416.67 -5.02 420.05 -5.02Q424.15 -5.02 426.96 -6.35Q429.77 -7.68 431.23 -10.18Q432.69 -12.67 432.69 -16.05Q432.69 -19.77 431.13 -22.37Q429.58 -24.98 426.14 -26.95Q422.71 -28.93 417.1 -30.66Q411.8 -32.33 407.94 -34.28Q404.09 -36.23 401.56 -38.7Q399.03 -41.16 397.79 -44.41Q396.55 -47.67 396.55 -51.9Q396.55 -55.25 397.53 -58.23Q398.52 -61.21 400.39 -63.69Q402.25 -66.17 404.99 -68.02Q407.72 -69.87 411.24 -70.89Q414.76 -71.9 418.95 -71.9Q423.4 -71.9 427.34 -70.47Q431.28 -69.03 434.19 -66.62L435.47 -71.9H440.07L442.34 -50.95L436.8 -50.08Q435.2 -55.68 432.66 -59.2Q430.13 -62.72 426.83 -64.42Q423.54 -66.11 419.45 -66.11Q414.2 -66.11 411.03 -63.21Q407.85 -60.32 407.85 -55.52Q407.85 -52.16 409.39 -49.8Q410.93 -47.44 414.28 -45.6Q417.64 -43.76 423.05 -41.92Q428.47 -40.14 432.49 -38.1Q436.51 -36.06 439.09 -33.57Q441.68 -31.07 442.95 -27.89Q444.22 -24.72 444.22 -20.49Q444.22 -15.56 442.41 -11.55Q440.6 -7.53 437.39 -4.61Q434.19 -1.68 429.96 -0.14Q425.72 1.4 420.86 1.4Z M498.3 1.4Q487.97 1.4 480.36 -3.1Q472.75 -7.6 468.62 -15.84Q464.48 -24.08 464.48 -35.36Q464.48 -43.46 466.81 -50.19Q469.14 -56.91 473.43 -61.76Q477.72 -66.62 483.69 -69.26Q489.66 -71.9 496.93 -71.9Q502.34 -71.9 506.56 -70.22Q510.79 -68.54 513.83 -65.63L514.88 -72.07H519.66L523.56 -48.42L518.04 -47.24Q515.95 -53.58 513.07 -57.59Q510.18 -61.6 506.34 -63.54Q502.49 -65.49 497.41 -65.49Q490.76 -65.49 486.29 -62.07Q481.83 -58.65 479.59 -52.06Q477.35 -45.47 477.35 -35.91Q477.35 -29.01 479 -23.49Q480.65 -17.96 483.69 -14.06Q486.73 -10.16 490.94 -8.09Q495.15 -6.02 500.21 -6.02Q504.6 -6.02 508.25 -7.24Q511.89 -8.45 514.95 -10.89Q518.02 -13.34 520.52 -16.93L524.87 -13.13Q522.95 -9.98 520.2 -7.34Q517.46 -4.69 514.05 -2.71Q510.64 -0.73 506.66 0.33Q502.69 1.4 498.3 1.4Z M543.04 0V-4.86L548.38 -5.63Q550.27 -5.93 550.87 -6.92Q551.48 -7.92 551.48 -10.75V-60.18Q551.48 -62.72 550.83 -63.69Q550.18 -64.65 548.17 -64.92L543.04 -65.64V-70.5H571.88V-65.64L566.56 -64.89Q564.77 -64.61 564.16 -63.59Q563.55 -62.58 563.55 -59.79V-39.35H594.92V-60.2Q594.92 -62.69 594.28 -63.65Q593.64 -64.61 591.62 -64.89L586.59 -65.64V-70.5H615.33V-65.64L610.09 -64.92Q608.2 -64.65 607.6 -63.63Q606.99 -62.61 606.99 -59.82V-10.35Q606.99 -7.82 607.64 -6.88Q608.29 -5.94 610.29 -5.63L615.33 -4.86V0H586.59V-4.86L591.82 -5.63Q593.7 -5.93 594.31 -6.92Q594.92 -7.92 594.92 -10.75V-32.9H563.55V-10.35Q563.55 -7.79 564.21 -6.87Q564.86 -5.94 566.76 -5.63L571.88 -4.86V0Z"/></svg></a>
+      <nav class="site-nav" aria-label="Series">
+        <a href="#papers">Papers</a>
+        <a class="hide-sm" href="https://github.com/Ahmet-Selahaddin-Topbas/leargas-si/blob/main/METHOD.md">Method</a>
+        <a href="https://github.com/Ahmet-Selahaddin-Topbas/leargas-si">GitHub</a>
+      </nav>
+    </div>
+  </header>
 
-<header class="hero"><div class="wrap">
-  <div class="kicker">TB-R01 <span class="dot">·</span> Policy analysis series <span class="dot">·</span> Ireland &amp; Britain</div>
-  <h1>Léargas <em>SI</em></h1>
-  <p class="dek">Three analyses of how energy systems lose value they already have, and where exactly the chain breaks.</p>
-  <div class="byline">
-    <span><b>Ahmet Selahaddin Topbaş</b></span>
-    <span>Written May 2026</span>
-    <span>Reviewed and corrected December 2026</span>
+  <section class="hero" aria-labelledby="title">
+    <div class="wide">
+      <p class="kicker">TB-R01 · Independent policy analysis</p>
+      <h1 id="title">Léargas SI. Where energy systems <em>lose what they already have.</em></h1>
+      <p class="desc">Three analyses from Ireland and Britain, each read through six lenses to find the one link where the chain breaks.</p>
+      <div class="actions">
+        <a class="button" href="#papers">Read the papers</a>
+        <a class="textlink" href="https://github.com/Ahmet-Selahaddin-Topbas/leargas-si/blob/main/METHOD.md">How the method works →</a>
+      </div>
+      <div class="meta-line">
+        <div><span class="mlabel">Author</span><span class="mvalue">Ahmet Selahaddin Topbaş</span></div>
+        <div><span class="mlabel">Type</span><span class="mvalue">Whitepaper series · 3 papers</span></div>
+        <div><span class="mlabel">Status</span><span class="mvalue">Published May 2026 · corrected December 2026</span></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<main id="main">
+
+<section class="section" data-surface="ivory" aria-labelledby="q">
+  <div class="content">
+    <p class="kicker">The question</p>
+    <div class="reading prose">
+      <h2 id="q">The energy is there. The value never arrives.</h2>
+      <p class="lead">Most debate about the energy transition is about building more: more wind, more solar, more grid. These analyses start somewhere else. Each looks at value an energy system already has, and asks why it never reaches the people or the system that could use it.</p>
+      <p>In Dublin, data centres release heat into the air beside a city that cannot build enough homes. In the North Sea, the world's largest offshore wind farm under construction waits for a grid connection that is late. In Ireland, wind turbines that are already built are switched off while gas plants keep running. Three places, three technologies, and the same shape underneath: the value exists, and the system loses it.</p>
+      <p>The usual answer to each case is a symptom. Data centres use too much power. Offshore wind is delayed. Curtailment is high. All true, and none of it says where to act.</p>
+      <blockquote class="pull">Find the broken link, not the symptom.</blockquote>
+      <p><em>Léargas</em> is Irish for “insight”. The method reads one problem through six lenses and follows the chain from the symptom back to the single link where the system fails. Then it asks two practical questions: why does that link stay broken, and which lever already exists to fix it?</p>
+    </div>
   </div>
-</div></header>
+</section>
 
-<main>
-
-<section><div class="wrap">
-  <div class="kicker">The question</div>
-  <h2>The energy is there. The value never arrives.</h2>
-  <p class="lead">Most debate about the energy transition is about building more: more wind, more solar, more grid. These three analyses start somewhere else. Each looks at value an energy system already has, and asks why it never reaches the people or the system that could use it.</p>
-  <p>In Dublin, data centres pour heat into the air beside a city that cannot build enough homes. In the North Sea, the world's largest offshore wind farm under construction waits for a grid connection that is late. In Ireland, wind turbines that are already built are switched off while gas plants keep running. Three different places, three different technologies. The same shape underneath: the value exists, and the system loses it.</p>
-  <p>The usual answer to each case is a symptom. <em>Data centres use too much power. Offshore wind is delayed. Curtailment is high.</em> All true, and none of it says where to act. Léargas SI was built to go one step further.</p>
-  <div class="quote">Find the broken link, not the symptom.</div>
-  <p><em>Léargas</em> is Irish for "insight". The method reads one problem through six lenses — technical, financial, political, ecological, social and exergetic — and follows the chain from the symptom back to the one link where the system fails. Then it asks two practical questions: why does that link stay broken, and which lever already exists to fix it?</p>
-</div></section>
-
-<section><div class="wide">
-  <div class="wrap" style="padding:0">
-    <div class="kicker">The main finding</div>
-    <h2>The Léargas SI Triangle</h2>
-    <p>Read together, the three cases are not three separate stories. They are three different ways an energy system destroys value it already has. That is the series' main finding, and the most useful thing it leaves behind: a question to bring to any new case — <strong>which of the three failures is this?</strong></p>
+<section class="section" data-surface="ivory" aria-labelledby="tri">
+  <div class="content">
+    <p class="kicker">The main finding</p>
+    <h2 id="tri">Three ways a system loses value it already has</h2>
+    <div class="reading prose"><p>Read together, the three cases are not three separate stories. They are three distinct failures, and naming them is the most useful thing the series leaves behind: a first question to bring to any new case. <em>Which of the three is this?</em></p></div>
+    <div class="split">
+      <figure>
+        <svg viewBox="0 0 560 470" role="img" aria-labelledby="tri-t tri-d">
+          <title id="tri-t">The Léargas SI Triangle</title>
+          <desc id="tri-d">A triangle whose three corners name the three failures: not captured (paper 001), can't enter (paper 002) and destroyed by design (paper 003). The centre reads: value the system already has.</desc>
+          <polygon points="280,52 500,410 60,410" fill="none" stroke="currentColor" stroke-opacity="0.24" stroke-width="1"/>
+          <text x="280" y="268" text-anchor="middle" font-family="Source Serif 4, Georgia, serif" font-style="italic" font-size="22" fill="currentColor">value the system</text>
+          <text x="280" y="296" text-anchor="middle" font-family="Source Serif 4, Georgia, serif" font-style="italic" font-size="22" fill="currentColor">already has</text>
+          <g font-family="Manrope, system-ui, sans-serif" font-weight="600" font-size="11" letter-spacing="1.8">
+            <rect x="262" y="34" width="36" height="36" fill="#245B46"/><text x="280" y="56" text-anchor="middle" fill="#F4F0E6">001</text>
+            <rect x="482" y="392" width="36" height="36" fill="#245B46"/><text x="500" y="414" text-anchor="middle" fill="#F4F0E6">002</text>
+            <rect x="42" y="392" width="36" height="36" fill="#245B46"/><text x="60" y="414" text-anchor="middle" fill="#F4F0E6">003</text>
+          </g>
+          <g font-family="Source Serif 4, Georgia, serif" font-size="20" fill="currentColor">
+            <text x="312" y="24">Not captured</text>
+            <text x="518" y="458" text-anchor="end">Can’t enter</text>
+            <text x="42" y="458">Destroyed by design</text>
+          </g>
+        </svg>
+        <figcaption>Figure 1. The Léargas SI Triangle. Each corner is one way an energy system loses value it already has; each paper is one case.</figcaption>
+      </figure>
+      <ol class="modes">
+        <li><span class="num">001 · DATA-CENTRE WASTE HEAT, IRELAND</span><h3>Not captured</h3><p>The value exists, but no one opens the chain to use it. Nothing is broken; the connection was simply never made.</p></li>
+        <li><span class="num">002 · HORNSEA 3 OFFSHORE WIND, BRITAIN</span><h3>Can’t enter</h3><p>The value is ready, but a physical bottleneck keeps it out. The failure sits at the border between two systems built on different clocks.</p></li>
+        <li><span class="num">003 · WIND CURTAILMENT, IRELAND</span><h3>Destroyed by design</h3><p>The value reaches the system, and the system’s own operating rules throw it away. No one decides to waste it; the rules do it every day.</p></li>
+      </ol>
+    </div>
   </div>
-  <div class="triangle">
-    <svg viewBox="-30 0 500 400" role="img" aria-label="A triangle with three corners: value not captured, value can't enter, value destroyed by design">
-      <title>The Léargas SI Triangle</title>
-      <polygon points="220,40 400,340 40,340" fill="none" stroke="currentColor" stroke-opacity="0.25" stroke-width="2"/>
-      <text x="220" y="228" text-anchor="middle" font-family="Space Grotesk, Inter, sans-serif" font-size="19" font-weight="700" fill="currentColor">value lost</text>
-      <text x="220" y="252" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="currentColor" fill-opacity="0.6">that the system</text>
-      <text x="220" y="268" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="currentColor" fill-opacity="0.6">already has</text>
-      <circle cx="220" cy="40" r="15" fill="var(--v1)"/>
-      <text x="220" y="45" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="500" fill="#fff">001</text>
-      <circle cx="400" cy="340" r="15" fill="var(--v2)"/>
-      <text x="400" y="345" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="500" fill="#fff">002</text>
-      <circle cx="40" cy="340" r="15" fill="var(--v3)"/>
-      <text x="40" y="345" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="500" fill="#fff">003</text>
-      <text x="246" y="30" font-family="Space Grotesk, Inter, sans-serif" font-size="16" font-weight="700" fill="currentColor">Not captured</text>
-      <text x="430" y="378" text-anchor="end" font-family="Space Grotesk, Inter, sans-serif" font-size="16" font-weight="700" fill="currentColor">Can't enter</text>
-      <text x="10" y="378" text-anchor="start" font-family="Space Grotesk, Inter, sans-serif" font-size="16" font-weight="700" fill="currentColor">Destroyed by design</text>
-    </svg>
-    <ul class="tri-list">
-      <li class="v1"><div class="mode">Not captured</div><div class="case">001 · Data-centre waste heat, Ireland</div>The value exists, but no one opens the chain to use it. Nothing is broken; the connection was simply never made.</li>
-      <li class="v2"><div class="mode">Can't enter</div><div class="case">002 · Hornsea 3 offshore wind, Britain</div>The value is ready, but a physical bottleneck keeps it out. The failure sits at the border between two systems built on different timetables.</li>
-      <li class="v3"><div class="mode">Destroyed by design</div><div class="case">003 · Wind curtailment, Ireland</div>The value reaches the system, and the system's own rules throw it away. No one decides to waste it; the rules do it every day.</li>
+</section>
+
+<section class="section" id="papers" data-surface="ivory" aria-labelledby="pp">
+  <div class="content">
+    <p class="kicker">The three papers</p>
+    <h2 id="pp">Read the analyses</h2>
+    <div class="reading prose"><p>Each paper follows the same path: the structural tension, the mechanism of failure, a six-lens reading, a live model whose parameters you can change, the policy levers that already exist, and a plain statement of what the paper claims and does not claim.</p></div>
+    <ol class="papers">
+      <li class="paper">
+        <div>
+          <p class="type">Whitepaper 001 · Not captured</p>
+          <h3><a href="TOPBASCH_Lab001_Thermal_Infrastructure.html">Thermal Infrastructure as Settlement Policy</a></h3>
+          <p class="standfirst">Data-centre waste heat as an answer to two Irish crises at once: grid stability and housing.</p>
+          <p class="finding"><span class="figure-line">About 107,000 homes.</span> The annual heating ceiling from one large data-centre campus at central settings, before network losses and seasonal demand. The heat is in the right place at a usable temperature; what is missing is a chain of ownership. No one is required, or paid, to connect it.</p>
+          <a class="textlink" href="TOPBASCH_Lab001_Thermal_Infrastructure.html">Read paper 001 →</a>
+        </div>
+        <div class="side">
+          <div class="pair"><span class="mlabel">Case</span><span class="mvalue">Dublin data-centre cluster</span></div>
+          <div class="pair"><span class="mlabel">Model</span><span class="mvalue">Recoverable heat and homes heated, by cooling efficiency, recovery share and distance</span></div>
+          <div class="pair"><span class="mlabel">Version</span><span class="mvalue">May 2026 · corrected Dec 2026</span></div>
+          <span class="status">Published · Updated</span>
+        </div>
+      </li>
+      <li class="paper">
+        <div>
+          <p class="type">Whitepaper 002 · Can’t enter</p>
+          <h3><a href="TOPBASCH_Lab002_Hornsea3_BA_Enhanced.html">Stranded Watts</a></h3>
+          <p class="standfirst">The Hornsea 3 offshore wind farm and its late onshore grid connection.</p>
+          <p class="finding"><span class="figure-line">About £62M a month.</span> Revenue foregone for each month the 2.9&nbsp;GW farm cannot export, at a 42% capacity factor and about £70/MWh. The turbines and the grid are planned by different bodies on different timetables, and the loss lands at the seam between them, where no one carries it.</p>
+          <a class="textlink" href="TOPBASCH_Lab002_Hornsea3_BA_Enhanced.html">Read paper 002 →</a>
+        </div>
+        <div class="side">
+          <div class="pair"><span class="mlabel">Case</span><span class="mvalue">Hornsea 3, North Sea, UK</span></div>
+          <div class="pair"><span class="mlabel">Model</span><span class="mvalue">Lost revenue and carbon, by delay, capacity factor and price</span></div>
+          <div class="pair"><span class="mlabel">Version</span><span class="mvalue">May 2026 · corrected Dec 2026</span></div>
+          <span class="status">Published · Updated</span>
+        </div>
+      </li>
+      <li class="paper">
+        <div>
+          <p class="type">Whitepaper 003 · Destroyed by design</p>
+          <h3><a href="TOPBASCH_Lab003_SNSP_Paradox.html">The €700M Paradox</a></h3>
+          <p class="standfirst">Why Ireland switches off wind it has already built while gas keeps running.</p>
+          <p class="finding"><span class="figure-line">2.1 TWh of wind dispatched down.</span> Across the island in 2025, 13.4% of available wind (EirGrid), worth roughly €120–130M a year at €60/MWh. In 2024, 96% of the Republic’s curtailment came from the rule that keeps a minimum number of conventional units running, not from a lack of wires.</p>
+          <a class="textlink" href="TOPBASCH_Lab003_SNSP_Paradox.html">Read paper 003 →</a>
+        </div>
+        <div class="side">
+          <div class="pair"><span class="mlabel">Case</span><span class="mvalue">All-island grid, Ireland</span></div>
+          <div class="pair"><span class="mlabel">Model</span><span class="mvalue">Value of wind dispatched down, by dispatch-down rate, available wind and price</span></div>
+          <div class="pair"><span class="mlabel">Version</span><span class="mvalue">May 2026 · corrected Dec 2026</span></div>
+          <span class="status">Published · Updated</span>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" data-surface="ivory" aria-labelledby="ln">
+  <div class="content">
+    <p class="kicker">How the reading works</p>
+    <h2 id="ln">Six lenses, one broken link</h2>
+    <div class="reading prose"><p>The lenses are not a scoring system. Each is a question asked of the same problem, so that a failure invisible from one side becomes visible from another. Five will be familiar from any strategy checklist. The sixth is what makes Léargas SI specific to energy.</p></div>
+    <ul class="lenses">
+      <li><h3>Technical</h3><p>Does the infrastructure physically work, and what is the binding constraint?</p></li>
+      <li><h3>Financial</h3><p>Who pays, who earns, and what does the delay or the loss cost?</p></li>
+      <li><h3>Political</h3><p>Which institutions, rules and regulators shape the outcome? Legal questions are read here.</p></li>
+      <li><h3>Ecological</h3><p>What happens to emissions and the natural system?</p></li>
+      <li><h3>Social</h3><p>Who is affected, and how are costs and benefits shared?</p></li>
+      <li><h3>Exergetic<span class="tag">Specific to energy</span></h3><p>Not only how much energy, but what quality of energy is lost, stranded or recoverable.</p></li>
     </ul>
+    <div class="reading prose">
+      <p>The exergetic lens changes what counts as a loss. Heat at 60–80&nbsp;°C beside a town, a finished wind farm with no connection, wind switched off while gas runs: these are not only lost money. They are lost <em>work</em>, energy of a quality the system needed and did not keep.</p>
+      <p>The numbers in each paper do not come from the lenses. They come from a separate model with every parameter visible and adjustable, so a reader can test the argument instead of trusting it. The <a href="https://github.com/Ahmet-Selahaddin-Topbas/leargas-si/blob/main/METHOD.md">method note</a> records where the lenses came from, how they relate to PESTLE, and what is still open.</p>
+    </div>
   </div>
-</div></section>
+</section>
 
-<section><div class="wide">
-  <div class="wrap" style="padding:0">
-    <div class="kicker">The three analyses</div>
-    <h2>Read the papers</h2>
-    <p>Each paper follows the same path: the structural tension, the mechanism of failure, a six-lens reading, a live model whose numbers you can change, the policy levers that already exist, and a plain statement of what the paper claims and does not claim.</p>
+<section class="section" data-surface="ivory" aria-labelledby="cl">
+  <div class="content">
+    <p class="kicker">Changelog</p>
+    <h2 id="cl">What the review found, and what was fixed</h2>
+    <div class="reading prose"><p>In December 2026 the series was read again from start to finish: every model recomputed, every key figure compared with its source. The central arguments remained supported after review, although the review identified and corrected several material errors. Publishing them is part of the work.</p></div>
+    <ol class="changelog" reversed>
+      <li>
+        <div class="when"><span class="mlabel">Corrected</span><br><span class="mvalue">December 2026</span></div>
+        <div>
+          <p>All three papers carry a dated correction note at the top listing every change; the text is otherwise kept as published.</p>
+          <ul>
+            <li><b>001.</b> A unit error made the scenario cards and the chart show homes heated a thousand times too low.</li>
+            <li><b>002.</b> Homes were counted with total household energy instead of electricity, and the summary’s revenue figure did not match the body.</li>
+            <li><b>003.</b> The headline €700M measures curtailment-related system costs, which are broader than what the paper’s own model values. The model now says what it measures, starts from EirGrid’s 2025 figures, and computes its chart.</li>
+          </ul>
+        </div>
+      </li>
+      <li>
+        <div class="when"><span class="mlabel">Published</span><br><span class="mvalue">May 2026</span></div>
+        <div><p>First publication of the three papers. The original versions are preserved in the <a href="https://github.com/Ahmet-Selahaddin-Topbas/leargas-si/tree/main/archive/2026-05-published">archive</a>.</p></div>
+      </li>
+    </ol>
   </div>
-  <div class="papers">
-    <article class="paper v1">
-      <div class="num">001 · NOT CAPTURED</div>
-      <h3>Thermal Infrastructure as Settlement Policy</h3>
-      <div class="case">Data-centre waste heat as an answer to two Irish crises at once: grid stability and housing.</div>
-      <div class="figure"><b>~107,000 homes</b><span>Annual heating ceiling from one large data-centre campus at central settings, before network losses and seasonal use.</span></div>
-      <p>The heat is at the right place and close to the right temperature. What is missing is a chain of ownership: no one is required, or paid, to connect it.</p>
-      <a class="read" href="TOPBASCH_Lab001_Thermal_Infrastructure.html">Read 001</a>
-      <div class="stamp">May 2026 · corrected Dec 2026</div>
-    </article>
-    <article class="paper v2">
-      <div class="num">002 · CAN'T ENTER</div>
-      <h3>Stranded Watts</h3>
-      <div class="case">The Hornsea 3 offshore wind farm and its late onshore grid connection.</div>
-      <div class="figure"><b>~£62M a month</b><span>Revenue foregone for each month the 2.9 GW farm cannot export, at a 42% capacity factor and ~£70/MWh.</span></div>
-      <p>The turbines and the grid are planned by different bodies on different clocks. The loss lands at the seam between them, where no one carries it.</p>
-      <a class="read" href="TOPBASCH_Lab002_Hornsea3_BA_Enhanced.html">Read 002</a>
-      <div class="stamp">May 2026 · corrected Dec 2026</div>
-    </article>
-    <article class="paper v3">
-      <div class="num">003 · DESTROYED BY DESIGN</div>
-      <h3>The €700M Paradox</h3>
-      <div class="case">Why Ireland switches off wind it has already built, while gas keeps running.</div>
-      <div class="figure"><b>2.1 TWh</b><span>Wind energy dispatched down across the island in 2025, 13.4% of available wind (EirGrid). Worth ~€120–130M a year at €60/MWh.</span></div>
-      <p>In 2024, 96% of the Republic's curtailment came from the rule that keeps a minimum number of conventional units running, not from a lack of wires.</p>
-      <a class="read" href="TOPBASCH_Lab003_SNSP_Paradox.html">Read 003</a>
-      <div class="stamp">May 2026 · corrected Dec 2026</div>
-    </article>
-  </div>
-</div></section>
+</section>
 
-<section><div class="wrap">
-  <div class="kicker">How the reading works</div>
-  <h2>Six lenses, one broken link</h2>
-  <p>The lenses are not a scoring system. Each is a question, asked of the same problem, so that a failure invisible from one side becomes visible from another. Most of them will be familiar from any strategy checklist. The sixth is what makes Léargas SI specific to energy.</p>
-  <div class="lenses">
-    <div class="lens"><div class="name">Technical</div><p>Does the infrastructure physically work, and what is the binding constraint?</p></div>
-    <div class="lens"><div class="name">Financial</div><p>Who pays, who earns, and what does the delay or the loss cost?</p></div>
-    <div class="lens"><div class="name">Political</div><p>Which institutions, rules and regulators shape the outcome? Legal questions are read here.</p></div>
-    <div class="lens"><div class="name">Ecological</div><p>What happens to emissions and the natural system?</p></div>
-    <div class="lens"><div class="name">Social</div><p>Who is affected, and how are the costs and benefits shared?</p></div>
-    <div class="lens ex"><div class="name">Exergetic</div><p>Not only how much energy, but what quality of energy is lost, stranded or recoverable.</p></div>
+<section class="section" data-surface="ivory" aria-labelledby="sc">
+  <div class="content">
+    <p class="kicker">Scope</p>
+    <h2 id="sc">What this is, and what it is not</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">It is</th><th scope="col">It is not</th></tr></thead>
+        <tbody>
+          <tr><td>Three desk analyses from public sources, with figures as of May 2026</td><td>Peer-reviewed research, or updated with every new figure since</td></tr>
+          <tr><td>A structured way of reading a system to find its failing link</td><td>A scoring model or a validated method</td></tr>
+          <tr><td>Scenario models with open, adjustable parameters</td><td>Engineering design, hourly simulation or full project finance</td></tr>
+          <tr><td>A pointer to policy levers that already exist</td><td>A claim that those levers have been tested or adopted</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="reading prose">
+      <p>Léargas SI was also explored in other directions: a small benchmarking pilot, a live-data browser tool, a platform design. None became part of the series. They are recorded as <a href="https://github.com/Ahmet-Selahaddin-Topbas/leargas-si/tree/main/archive">early work</a>, not presented as working tools.</p>
+      <p>The papers were produced with substantial help from an AI assistant; the questions, the cases and the judgement are the author’s. See <a href="https://github.com/Ahmet-Selahaddin-Topbas/leargas-si/blob/main/AI_USE.md">how AI was used</a>.</p>
+    </div>
   </div>
-  <p>The exergetic lens changes what counts as a loss. Waste heat at 60–80&nbsp;°C beside a town, a finished wind farm with no connection and wind switched off while gas runs are not only lost money. They are lost <em>work</em>: energy of a quality the system needed and did not keep.</p>
-  <p>The numbers in each paper do not come from the lenses. They come from a separate model with every parameter visible and adjustable, so a reader can test the argument instead of trusting it. The <a href="https://github.com/Ahmet-Selahaddin-Topbas/leargas-si/blob/main/METHOD.md">method note</a> explains where the lenses came from, how they relate to PESTLE, and what is still open.</p>
-</div></section>
-
-<section><div class="wrap">
-  <div class="kicker">December 2026</div>
-  <h2>What the review found, and what we fixed</h2>
-  <p>In December 2026 the series was read again from start to finish: every model recomputed, every key figure compared with its source. The central arguments remained supported after review, although the review identified and corrected several material errors. Publishing them is part of the work.</p>
-  <div class="note">
-    <strong>The main corrections</strong>
-    <ul>
-      <li><b>001</b> — A unit error made the scenario cards and chart show homes heated a thousand times too low. Fixed.</li>
-      <li><b>002</b> — Homes were counted with total household energy instead of electricity, and the summary's revenue figure did not match the body. Both corrected.</li>
-      <li><b>003</b> — The headline €700M measures curtailment-related system costs, which are broader than what the paper's own model values. The model now says what it measures and starts from EirGrid's 2025 figures; its chart is computed, not typed in.</li>
-    </ul>
-  </div>
-  <p>Each paper carries a dated correction note at the top listing every change. The text is otherwise kept as published, and the May 2026 versions are preserved in the <a href="https://github.com/Ahmet-Selahaddin-Topbas/leargas-si/tree/main/archive/2026-05-published">archive</a>.</p>
-</div></section>
-
-<section><div class="wrap">
-  <div class="kicker">Scope</div>
-  <h2>What this is, and what it is not</h2>
-  <table class="scope">
-    <thead><tr><th>It is</th><th>It is not</th></tr></thead>
-    <tbody>
-      <tr><td>Three desk analyses from public sources, with figures as of May 2026</td><td>Peer-reviewed research, or updated with every new figure since</td></tr>
-      <tr><td>A structured way of reading a system to find its failing link</td><td>A scoring model or a validated method</td></tr>
-      <tr><td>Scenario models with open, adjustable parameters</td><td>Engineering design, hourly simulation or full project finance</td></tr>
-      <tr><td>A pointer to policy levers that already exist</td><td>A claim that those levers have been tested or adopted</td></tr>
-    </tbody>
-  </table>
-  <p>Léargas SI was also explored in other directions — a small benchmarking pilot, a live-data browser tool, a platform design. None of them became part of the series. They are recorded honestly as <a href="https://github.com/Ahmet-Selahaddin-Topbas/leargas-si/tree/main/archive">early work</a>, not presented as working tools.</p>
-  <p>The papers were produced with substantial help from an AI assistant; the questions, the cases and the judgement are the author's. See <a href="https://github.com/Ahmet-Selahaddin-Topbas/leargas-si/blob/main/AI_USE.md">how AI was used</a>.</p>
-</div></section>
+</section>
 
 </main>
 
-<footer><div class="wide">
-  <div><b>Léargas SI</b> · TB-R01 · TOPBASCH Systems Lab<br>Ahmet Selahaddin Topbaş · Management Information Systems, Adana Alparslan Türkeş Science and Technology University</div>
-  <div><a href="https://github.com/Ahmet-Selahaddin-Topbas/leargas-si">GitHub repository</a></div>
-</div></footer>
+<footer class="site-footer" data-surface="dark">
+  <div class="wide">
+    <div>
+      <a class="wordmark" href="./" aria-label="TOPBASCH Systems Lab, Léargas SI home" style="height:44px"><svg style="height:18px;width:auto" xmlns="http://www.w3.org/2000/svg" viewBox="3.42 -72.07 611.91 73.47" fill="currentColor" aria-hidden="true" focusable="false"><path d="M19.65 0V-4.86L27.15 -5.85Q29.11 -6.11 29.79 -7.28Q30.48 -8.44 30.48 -10.9V-64.87H25.43Q21.97 -64.87 19.57 -64.2Q17.18 -63.52 15.42 -61.76Q13.66 -60 12.25 -56.87Q10.84 -53.75 9.25 -48.82L3.42 -50.13L6.99 -70.5H66.12L69.5 -50.12L63.6 -48.82Q62.09 -53.75 60.68 -56.88Q59.26 -60.01 57.54 -61.77Q55.83 -63.53 53.45 -64.2Q51.08 -64.87 47.72 -64.87H42.55V-10.55Q42.55 -8.18 43.19 -7.16Q43.83 -6.14 45.98 -5.85L53.38 -4.86V0Z M117.23 1.4Q107.02 1.4 99.57 -3.04Q92.12 -7.49 88.11 -15.42Q84.1 -23.36 84.1 -33.91Q84.1 -45.74 88.31 -54.23Q92.53 -62.73 100.21 -67.31Q107.9 -71.9 118.36 -71.9Q128.17 -71.9 135.48 -67.65Q142.78 -63.39 146.85 -55.57Q150.92 -47.74 150.92 -37.03Q150.92 -28.54 148.57 -21.47Q146.22 -14.4 141.82 -9.29Q137.42 -4.17 131.19 -1.39Q124.96 1.4 117.23 1.4ZM118.47 -5.35Q123.28 -5.35 126.91 -7.14Q130.54 -8.92 132.96 -12.57Q135.39 -16.22 136.61 -21.85Q137.84 -27.48 137.84 -35.1Q137.84 -42.51 136.43 -48.16Q135.02 -53.8 132.36 -57.65Q129.7 -61.49 125.82 -63.45Q121.94 -65.42 116.93 -65.42Q112.11 -65.42 108.39 -63.59Q104.67 -61.76 102.1 -58.1Q99.54 -54.44 98.23 -48.92Q96.92 -43.4 96.92 -36.01Q96.92 -28.68 98.37 -22.98Q99.82 -17.29 102.64 -13.34Q105.47 -9.39 109.44 -7.37Q113.42 -5.35 118.47 -5.35Z M170.11 0V-4.86L175.45 -5.64Q177.35 -5.93 177.95 -6.92Q178.55 -7.92 178.55 -10.76V-60.21Q178.55 -62.68 177.91 -63.66Q177.26 -64.64 175.23 -64.92L170.11 -65.64V-70.5H196.46Q201.75 -70.5 206.05 -69.74Q210.36 -68.99 213.67 -67.43Q216.99 -65.87 219.23 -63.51Q221.47 -61.15 222.59 -57.91Q223.72 -54.67 223.72 -50.47Q223.72 -46.08 222.43 -42.5Q221.14 -38.93 218.82 -36.18Q216.5 -33.42 213.36 -31.59Q210.21 -29.77 206.44 -28.83Q202.67 -27.89 198.62 -27.89Q195.94 -27.89 193.71 -28.04Q191.47 -28.18 190.62 -28.38V-10.62Q190.62 -8 191.33 -6.89Q192.05 -5.79 194.38 -5.58L201.32 -4.86V0ZM195.98 -33.63Q203.39 -33.63 207.19 -37.79Q210.98 -41.95 210.98 -50.16Q210.98 -55.37 209.31 -58.63Q207.65 -61.89 204.24 -63.42Q200.84 -64.94 195.43 -64.94H190.62V-34.08Q191.42 -33.89 192.87 -33.76Q194.32 -33.63 195.98 -33.63Z M240.21 0V-4.86L245.54 -5.63Q247.44 -5.93 248.04 -6.94Q248.64 -7.95 248.64 -10.83V-60.21Q248.64 -62.72 247.99 -63.69Q247.33 -64.65 245.34 -64.92L240.21 -65.64V-70.5H267.2Q276.28 -70.5 282.01 -68.65Q287.74 -66.79 290.49 -63.14Q293.24 -59.48 293.24 -53.98Q293.24 -49.95 291.36 -46.66Q289.47 -43.38 286.19 -41.1Q282.91 -38.82 278.65 -37.8V-37.32Q287.64 -36.47 292.45 -32.16Q297.25 -27.84 297.25 -20.19Q297.25 -13.78 293.86 -9.27Q290.47 -4.75 283.98 -2.37Q277.49 0 268 0ZM267.28 -5.67Q272.91 -5.67 276.7 -7.35Q280.48 -9.04 282.44 -12.3Q284.41 -15.55 284.41 -20.38Q284.41 -25.08 282.46 -28.06Q280.51 -31.04 276.78 -32.47Q273.05 -33.9 267.53 -33.9Q263.09 -33.9 260.72 -33.51V-6.17Q261.83 -5.95 263.57 -5.81Q265.3 -5.67 267.28 -5.67ZM265.78 -39.27Q270.42 -39.27 273.71 -40.85Q277 -42.43 278.79 -45.56Q280.57 -48.69 280.57 -53.14Q280.57 -57.41 279.07 -60.01Q277.57 -62.61 274.39 -63.78Q271.21 -64.96 266.01 -64.96H260.72V-39.46Q261.68 -39.36 262.88 -39.32Q264.08 -39.27 265.78 -39.27Z M309.92 0V-4.9L314.34 -5.68Q316.16 -6.09 317.07 -7.09Q317.98 -8.09 319.05 -11.1L340.04 -70.5H351.76L372.65 -10.92Q373.64 -8.31 374.36 -7.3Q375.08 -6.3 377.16 -5.84L381 -5.03V0H352.59V-4.9L357.96 -5.58Q359.91 -5.87 360.34 -6.99Q360.78 -8.12 359.95 -10.59L355.86 -22.84H330.16L326.16 -11.01Q325.45 -8.92 325.69 -7.45Q325.92 -5.98 328.53 -5.6L333.89 -4.79V0ZM332.15 -28.58H354.02L343.46 -60.86H343.1Z M420.86 1.4Q415.57 1.4 410.72 -0.4Q405.87 -2.19 402.5 -5.17L400.98 0.63H396.39L394.52 -21.29L400.09 -21.94Q401.46 -17.83 403.46 -14.66Q405.45 -11.49 408.02 -9.36Q410.59 -7.23 413.63 -6.13Q416.67 -5.02 420.05 -5.02Q424.15 -5.02 426.96 -6.35Q429.77 -7.68 431.23 -10.18Q432.69 -12.67 432.69 -16.05Q432.69 -19.77 431.13 -22.37Q429.58 -24.98 426.14 -26.95Q422.71 -28.93 417.1 -30.66Q411.8 -32.33 407.94 -34.28Q404.09 -36.23 401.56 -38.7Q399.03 -41.16 397.79 -44.41Q396.55 -47.67 396.55 -51.9Q396.55 -55.25 397.53 -58.23Q398.52 -61.21 400.39 -63.69Q402.25 -66.17 404.99 -68.02Q407.72 -69.87 411.24 -70.89Q414.76 -71.9 418.95 -71.9Q423.4 -71.9 427.34 -70.47Q431.28 -69.03 434.19 -66.62L435.47 -71.9H440.07L442.34 -50.95L436.8 -50.08Q435.2 -55.68 432.66 -59.2Q430.13 -62.72 426.83 -64.42Q423.54 -66.11 419.45 -66.11Q414.2 -66.11 411.03 -63.21Q407.85 -60.32 407.85 -55.52Q407.85 -52.16 409.39 -49.8Q410.93 -47.44 414.28 -45.6Q417.64 -43.76 423.05 -41.92Q428.47 -40.14 432.49 -38.1Q436.51 -36.06 439.09 -33.57Q441.68 -31.07 442.95 -27.89Q444.22 -24.72 444.22 -20.49Q444.22 -15.56 442.41 -11.55Q440.6 -7.53 437.39 -4.61Q434.19 -1.68 429.96 -0.14Q425.72 1.4 420.86 1.4Z M498.3 1.4Q487.97 1.4 480.36 -3.1Q472.75 -7.6 468.62 -15.84Q464.48 -24.08 464.48 -35.36Q464.48 -43.46 466.81 -50.19Q469.14 -56.91 473.43 -61.76Q477.72 -66.62 483.69 -69.26Q489.66 -71.9 496.93 -71.9Q502.34 -71.9 506.56 -70.22Q510.79 -68.54 513.83 -65.63L514.88 -72.07H519.66L523.56 -48.42L518.04 -47.24Q515.95 -53.58 513.07 -57.59Q510.18 -61.6 506.34 -63.54Q502.49 -65.49 497.41 -65.49Q490.76 -65.49 486.29 -62.07Q481.83 -58.65 479.59 -52.06Q477.35 -45.47 477.35 -35.91Q477.35 -29.01 479 -23.49Q480.65 -17.96 483.69 -14.06Q486.73 -10.16 490.94 -8.09Q495.15 -6.02 500.21 -6.02Q504.6 -6.02 508.25 -7.24Q511.89 -8.45 514.95 -10.89Q518.02 -13.34 520.52 -16.93L524.87 -13.13Q522.95 -9.98 520.2 -7.34Q517.46 -4.69 514.05 -2.71Q510.64 -0.73 506.66 0.33Q502.69 1.4 498.3 1.4Z M543.04 0V-4.86L548.38 -5.63Q550.27 -5.93 550.87 -6.92Q551.48 -7.92 551.48 -10.75V-60.18Q551.48 -62.72 550.83 -63.69Q550.18 -64.65 548.17 -64.92L543.04 -65.64V-70.5H571.88V-65.64L566.56 -64.89Q564.77 -64.61 564.16 -63.59Q563.55 -62.58 563.55 -59.79V-39.35H594.92V-60.2Q594.92 -62.69 594.28 -63.65Q593.64 -64.61 591.62 -64.89L586.59 -65.64V-70.5H615.33V-65.64L610.09 -64.92Q608.2 -64.65 607.6 -63.63Q606.99 -62.61 606.99 -59.82V-10.35Q606.99 -7.82 607.64 -6.88Q608.29 -5.94 610.29 -5.63L615.33 -4.86V0H586.59V-4.86L591.82 -5.63Q593.7 -5.93 594.31 -6.92Q594.92 -7.92 594.92 -10.75V-32.9H563.55V-10.35Q563.55 -7.79 564.21 -6.87Q564.86 -5.94 566.76 -5.63L571.88 -4.86V0Z"/></svg></a>
+      <p>TOPBASCH is an independent research and publishing platform for systems analysis. Léargas SI is its first work, TB-R01, by Ahmet Selahaddin Topbaş, Management Information Systems, Adana Alparslan Türkeş Science and Technology University.</p>
+    </div>
+    <ul aria-label="Series links">
+      <li><a href="TOPBASCH_Lab001_Thermal_Infrastructure.html">001 · Thermal Infrastructure</a></li>
+      <li><a href="TOPBASCH_Lab002_Hornsea3_BA_Enhanced.html">002 · Stranded Watts</a></li>
+      <li><a href="TOPBASCH_Lab003_SNSP_Paradox.html">003 · The €700M Paradox</a></li>
+      <li><a href="https://github.com/Ahmet-Selahaddin-Topbas/leargas-si">GitHub repository</a></li>
+    </ul>
+    <div class="legal">Licence not yet decided. Fonts: Source Serif 4 and Manrope, SIL Open Font License 1.1.</div>
+  </div>
+</footer>
 
 </body>
 </html>
