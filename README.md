@@ -1,85 +1,71 @@
-<h1 align="center">Léargas SI</h1>
-
-<h3 align="center">Three analyses of how energy systems lose value they already have</h3>
-<p align="center">Find the broken link, not the symptom.</p>
-
 <p align="center">
-  <a href="https://ahmet-selahaddin-topbas.github.io/leargas-si/"><img src="docs/img/hero.png" alt="Léargas SI series overview page" width="820"></a>
+  <a href="https://ahmet-selahaddin-topbas.github.io/leargas-si/"><img src="docs/img/leargas-si-banner.png" alt="Léargas SI · Find the broken link, not the symptom." width="880"></a>
 </p>
 
 <p align="center">
-  <a href="https://ahmet-selahaddin-topbas.github.io/leargas-si/"><b>Series overview</b></a> &nbsp;·&nbsp;
-  <a href="https://ahmet-selahaddin-topbas.github.io/leargas-si/TOPBASCH_Lab001_Thermal_Infrastructure.html"><b>001 · Thermal Infrastructure</b></a> &nbsp;·&nbsp;
-  <a href="https://ahmet-selahaddin-topbas.github.io/leargas-si/TOPBASCH_Lab002_Hornsea3_BA_Enhanced.html"><b>002 · Stranded Watts</b></a> &nbsp;·&nbsp;
-  <a href="https://ahmet-selahaddin-topbas.github.io/leargas-si/TOPBASCH_Lab003_SNSP_Paradox.html"><b>003 · The €700M Paradox</b></a> &nbsp;·&nbsp;
-  <a href="METHOD.md"><b>Method note</b></a>
+  <a href="https://ahmet-selahaddin-topbas.github.io/leargas-si/"><b>Read online</b></a> &nbsp;·&nbsp;
+  <a href="https://ahmet-selahaddin-topbas.github.io/leargas-si/TOPBASCH_Lab001_Thermal_Infrastructure.html">001 · Thermal Infrastructure</a> &nbsp;·&nbsp;
+  <a href="https://ahmet-selahaddin-topbas.github.io/leargas-si/TOPBASCH_Lab002_Hornsea3_BA_Enhanced.html">002 · Stranded Watts</a> &nbsp;·&nbsp;
+  <a href="https://ahmet-selahaddin-topbas.github.io/leargas-si/TOPBASCH_Lab003_SNSP_Paradox.html">003 · The €700M Paradox</a> &nbsp;·&nbsp;
+  <a href="METHOD.md">Approach note</a>
 </p>
 
-<p align="center">
-  <img alt="status: published analyses" src="https://img.shields.io/badge/status-published%20analyses-blue.svg">
-  <img alt="written May 2026" src="https://img.shields.io/badge/written-May%202026-lightgrey.svg">
-  <img alt="license: not yet decided" src="https://img.shields.io/badge/license-not%20yet%20decided-lightgrey.svg">
-</p>
+# Léargas SI
 
-## The question
+> **Find the broken link, not the symptom.**
 
-**Renewable energy is being produced, or could be. So why does so much of its value never reach the system — and where exactly does the chain break?**
+*Léargas* is Irish for "insight". Léargas SI is how we analyse energy systems. It is not a product, a scoring model or a fixed template: it is a way of looking, applied here in three whitepapers on Ireland and Britain.
 
-## What Léargas SI is
+## The approach
 
-*Léargas* is Irish for "insight". Léargas SI reads an energy-infrastructure problem through six lenses — **Technical, Financial, Political, Ecological, Social and Exergetic** — to find the one link where the system fails, instead of describing the symptom. The Exergetic lens asks not only how much energy is involved, but what *quality* of energy is lost, stranded or recoverable.
+1. **Look through every lens.** Read the case through all six lenses (Technical, Financial, Political, Ecological, Social, Exergetic) before deciding which one matters, because we cannot know in advance which discipline the broken link belongs to.
+2. **Find the broken link.** Go deep where the chain leads, stop at the one link that fails, and ask why it stays broken: the root cause, not the symptom.
+3. **Fix it without breaking something else.** Point to a lever that already exists, and name what the fix could change elsewhere in the system.
 
-The framework has been applied in three policy analyses of the Irish and British energy systems, written in May 2026. Each one comes with an interactive model in the browser. This repository is project **TB-R01** of TOPBASCH Systems Lab.
+The Exergetic lens is what makes this about energy: it asks not only how much energy is involved, but what *quality* of energy is lost, stranded or recoverable. Energy that is produced and not kept is lost work.
 
-## The three analyses
+## The three papers
 
-| # | Analysis | Case | Where the value breaks | Interactive model |
+| # | Paper | Case | Where the value breaks | Interactive model |
 |---|---|---|---|---|
-| **001** | [Thermal Infrastructure as Settlement Policy](https://ahmet-selahaddin-topbas.github.io/leargas-si/TOPBASCH_Lab001_Thermal_Infrastructure.html) | Ireland: data-centre waste heat, grid stability and housing | **Value not captured.** Waste heat is released into the air at the right place and temperature to heat homes | Recoverable heat and homes heated, by cooling efficiency, recovery share and distance |
-| **002** | [Stranded Watts](https://ahmet-selahaddin-topbas.github.io/leargas-si/TOPBASCH_Lab002_Hornsea3_BA_Enhanced.html) | UK: the Hornsea 3 offshore wind farm and its delayed grid connection | **Value can't enter.** The wind farm is built to schedule; its onshore grid connection is late | Lost revenue and carbon, by delay, capacity factor and price |
-| **003** | [The €700M Paradox](https://ahmet-selahaddin-topbas.github.io/leargas-si/TOPBASCH_Lab003_SNSP_Paradox.html) | Ireland: the SNSP operating limit and wind curtailment | **Value destroyed by design.** Wind is switched off while gas keeps running, under the system's own rules | Value of wind dispatched down, by dispatch-down rate, available wind and price |
+| **001** | [Thermal Infrastructure as Settlement Policy](https://ahmet-selahaddin-topbas.github.io/leargas-si/TOPBASCH_Lab001_Thermal_Infrastructure.html) | Ireland: data-centre waste heat, grid stability and housing | **Not captured.** The heat is released at the right place and temperature to heat homes; no one is required to connect it | Recoverable heat and homes heated, by cooling efficiency, recovery share and distance |
+| **002** | [Stranded Watts](https://ahmet-selahaddin-topbas.github.io/leargas-si/TOPBASCH_Lab002_Hornsea3_BA_Enhanced.html) | UK: the Hornsea 3 offshore wind farm and its late grid connection | **Can't enter.** An accountability gap between offshore delivery and onshore grid readiness | Lost revenue and carbon, by delay, capacity factor and price |
+| **003** | [The €700M Paradox](https://ahmet-selahaddin-topbas.github.io/leargas-si/TOPBASCH_Lab003_SNSP_Paradox.html) | Ireland: wind curtailment and the operating rules around the SNSP limit | **Destroyed by design.** Wind is switched off while gas keeps running, under the system's own rules | Value of wind dispatched down, by dispatch-down rate, available wind and price |
 
-Each paper follows the same structure: the structural tension, the mechanism of failure, a six-lens assessment, a live model, the policy levers that already exist, a *what this paper claims and does not claim* section, and a recommended next step.
+Read together, the three cases form the **Léargas SI Triangle**: three ways an energy system loses value it already has. In a new case, the first question is *which of the three is this?*
 
-## The Léargas SI Triangle
+## Corrections
 
-Read together, the three cases are not separate stories. They show three different ways an energy system destroys value it already has:
+The papers were written in May 2026 from public sources and have not been peer reviewed. In December 2026 every model was recomputed and every key figure checked against its source. The central arguments remained supported after review, although the review identified and corrected several material errors. Each paper lists its changes in a dated note at the top; the May 2026 versions are kept in [`archive/2026-05-published/`](archive/2026-05-published/).
 
-- **Not captured** (001): the value exists but no one opens the chain to use it.
-- **Can't enter** (002): the value is ready but a physical bottleneck keeps it out.
-- **Destroyed by design** (003): the value reaches the system and the system's own rules throw it away.
+## What this is not
 
-The triangle is the series' main finding: a diagnostic frame for asking, in a new case, *which of the three failures is this?*
+- Not a scoring model: the lenses produce no numbers and are not combined into an index. The figures come from each paper's own model, with every parameter visible.
+- Not validated: the approach has been applied in three desk analyses, not tested against other methods.
+- Not engineering design or project finance; the levers named in the papers have not been tested.
 
-## Status and scope
+Earlier experiments under the Léargas name (a DEA + Malmquist pilot, a live-data browser tool, a platform design) are kept in [`archive/`](archive/README.md). They are not part of the approach.
 
-> **Published policy analyses, written in May 2026 from public sources.** Figures are as cited in each paper at that date. The papers have not been peer reviewed.
->
-> **Checked again in December 2026.** Errors in the interactive models were fixed, and every correction is listed in a dated note at the top of each paper; the text itself is kept as published. The May 2026 versions are kept in [`archive/2026-05-published/`](archive/2026-05-published/).
+## Repository
 
-| It does | It does not |
+| Path | Contents |
 |---|---|
-| Read each case through six lenses and name the failing link | Score the lenses or combine them into an index |
-| Quantify the stakes with open, adjustable parameters | Model hourly profiles, full project finance or engineering design |
-| Point to policy levers that already exist | Claim the levers have been tested or adopted |
-| State what each paper claims and does not claim | Replace engineering feasibility studies |
+| `index.html` | The series page (GitHub Pages) |
+| `TOPBASCH_Lab00*.html` | The three papers, each with its interactive model |
+| `METHOD.md` | Approach note: steps, lenses, history, open questions |
+| `archive/` | May 2026 versions and earlier experiments |
+| `assets/` | Self-hosted fonts (SIL OFL 1.1) and the TOPBASCH wordmark |
 
-## Method
+## Cite
 
-The [method note](METHOD.md) explains the six lenses, how the framework grew from five lenses (April 2026) to six with the Exergetic lens (May 2026), how it relates to PESTLE, and what is still open: whether to rename the Ecological lens to Environmental, and whether legal questions should get a lens of their own.
+Topbaş, A. S. (2026). *Léargas SI: three analyses of how energy systems lose value they already have* (TB-R01, corrected December 2026). TOPBASCH Systems Lab. https://ahmet-selahaddin-topbas.github.io/leargas-si/
 
-## Early work
+## AI use and licence
 
-Before and around the papers, Léargas SI was explored in other directions: a DEA + Malmquist pilot on eight North Seas countries, a browser tool on live grid data, and a platform design. These are recorded in [`archive/`](archive/README.md) with their state today. None of them is used in the three papers.
+The questions, cases and judgement are the author's; the papers were produced with substantial help from an AI assistant. See [AI_USE.md](AI_USE.md).
 
-## AI use
-
-The research questions, cases and framework are the author's; the papers were produced with substantial help from an AI assistant. See [AI_USE.md](AI_USE.md).
-
-## License
-
-**Not yet decided.** Until a license is chosen, no license is granted. To refer to the work, cite the paper's title, the author and the date (May 2026), with a link to this repository.
+**Licence not yet decided.** Until one is chosen, no licence is granted; please cite as above.
 
 ---
 
-Ahmet Selahaddin Topbaş · TOPBASCH Systems Lab · Management Information Systems, Adana Alparslan Türkeş Science and Technology University · [LinkedIn](https://www.linkedin.com/in/ahmet-selahaddin-topbas/)
+Ahmet Selahaddin Topbaş · TOPBASCH Systems Lab, TB-R01 · Management Information Systems, Adana Alparslan Türkeş Science and Technology University
