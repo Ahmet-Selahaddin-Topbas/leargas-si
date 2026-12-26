@@ -1,0 +1,168 @@
+<!--META
+{"no": "001", "file": "TOPBASCH_Lab001_Thermal_Infrastructure.html",
+ "title": "Thermal Infrastructure as Settlement Policy",
+ "subtitle": "Why data-centre waste heat is not captured in Ireland, and what would change that",
+ "title_tag": "Thermal Infrastructure as Settlement Policy · Léargas SI Working Paper 001",
+ "description": "Why heat from Irish data centres is released to the air beside a country short of low-carbon heat, and which link in the chain fails. Léargas SI Working Paper 001, version 2.0.",
+ "cite_date": "2026/12/26", "report_no": "TB-R01-001",
+ "nav": "Working Paper 001",
+ "version": "2.0 · 26 December 2026 · first published May 2026",
+ "version_short": "v2.0, December 2026"}
+META-->
+<section class="abstract">
+  <h2>Abstract</h2>
+  <p>Data centres used 23% of Ireland's metered electricity in 2025, and almost all of that electricity ends as low-grade heat, most of which is released to the air. At the same time Ireland has set a target of up to 2.7 TWh of district heating by 2030, and current and planned schemes cover only a small fraction of it. This paper asks why this heat is not captured and which link in the chain fails. Reading the case through six analytical lenses, it finds that the main barrier is neither the physics nor, in principle, the law: recovering data-centre heat is technically established, usually with heat pumps, and since 2023 EU law has required data centres above 1 MW to use their waste heat unless they can show this is not technically or economically feasible. The binding link is institutional: no actor in Ireland is yet both obliged and equipped to connect a heat source to a heat demand, because the national framework for transposing that obligation, regulating heat networks and planning heat is still being built. An illustrative calculation shows that one large campus could, under stated assumptions, supply usable heat in the order of several per cent of the national 2030 district-heating target. The paper names the second-order effects of acting on this, including lock-in to a private heat source and added electricity demand for heat pumps.</p>
+  <p class="keywords"><b>Keywords:</b> data centres; waste heat recovery; district heating; heat pumps; Energy Efficiency Directive; spatial planning; Ireland; Léargas SI</p>
+  <p class="cite-as"><b>Suggested citation:</b> Topbaş, A. S. (2026). <em>Thermal infrastructure as settlement policy: Why data-centre waste heat is not captured in Ireland, and what would change that</em> (Léargas SI Working Paper 001, version 2.0). TOPBASCH Systems Lab.</p>
+</section>
+
+<h2><span class="n">1</span>Introduction</h2>
+<p class="lede">Ireland's data centres turn a fifth of the country's electricity into heat. Ireland also needs low-carbon heat for its homes. The two are rarely connected.</p>
+<p>Data centres consumed 7,663 GWh of metered electricity in Ireland in 2025, 23% of the total, up from 5% in 2015 (CSO, 2026). EirGrid's median forecast is that data centres and new technologies will account for 31% of electricity demand by 2034 (EirGrid, 2025). Almost all the electricity a data centre uses is ultimately released as heat. Meanwhile, the Government's Climate Action Plan aims for up to 2.7 TWh of district heating by 2030, about a tenth of building heat demand (Government of Ireland, 2023; SEAI, n.d.), yet the Climate Change Advisory Council (2024) found that existing and planned schemes would deliver about 2.8% of that target.</p>
+<p><b>Research question.</b> <em>Why is heat that Irish data centres already produce not captured for use, and which link in the chain from heat source to heat demand fails?</em></p>
+<p>The paper is the first of three case studies in the Léargas SI series, which examines three ways an energy system loses value it already has. This case illustrates the first: value that exists but is never captured.</p>
+
+<h2><span class="n">2</span>Case and problem definition</h2>
+<p><b>Unit of analysis.</b> The chain that would connect a data centre's waste heat to a heat demand: heat capture at the facility, temperature upgrade, a heat network, a heat customer, and the contracts and rules that govern each step. <b>Scope.</b> Ireland, 2023–2026. <b>Case selection.</b> Ireland combines one of the highest shares of data-centre electricity use in the world with a large, mostly unrealised district-heating target, and it already has one operating scheme that uses data-centre heat, which allows the chain to be examined in practice.</p>
+<h3>2.1 The heat balance, stated correctly</h3>
+<p>A data centre's electricity use is commonly described by its Power Usage Effectiveness (PUE), the ratio of total facility energy to the energy used by IT equipment. PUE does not measure how much electricity becomes heat: practically all of it does, in the IT equipment, in cooling and in power conversion. What PUE affects is how the heat is distributed. The recoverable part is mainly the heat carried away from the IT equipment by the cooling system, and its usefulness depends on its temperature. Air-cooled facilities typically offer heat at about 25–35 °C; direct liquid cooling raises this, often to 30–45 °C and in high-temperature designs higher (Ebrahimi et al., 2014; Požgaj et al., 2026). Most district-heating networks need higher supply temperatures, so in most cases a heat pump is needed to upgrade the heat, using additional electricity (Wahlroos et al., 2017; Davies et al., 2016). The first version of this paper stated that heat would be available at 60–80 °C without upgrade and that 17–33% of electricity becomes waste heat; both statements are corrected here.</p>
+
+<h2><span class="n">3</span>Conceptual background</h2>
+<p>The use of data-centre heat in district heating is established in the literature and in practice, notably in the Nordic countries (Wahlroos et al., 2017). Low-temperature, fourth-generation district heating networks make low-grade sources such as data centres more attractive, because they reduce the temperature lift needed (Lund et al., 2014). Studies of cities such as London show that heat recovery from data centres can be technically and economically viable where heat demand is close by and dense enough (Davies et al., 2016). The barriers repeatedly identified are not technical but concern ownership, contracts, the reliability of a commercial heat source, and the existence of a network to connect to. This paper does not add to the engineering literature; it locates which of these barriers binds in Ireland today.</p>
+
+<h2><span class="n">4</span>Approach and evidence</h2>
+<p>The paper applies the Léargas SI approach in three steps: (1) read the case through all six lenses before deciding which matters; (2) follow the symptom back to the link that fails and ask why it stays broken; (3) identify a lever that already exists, and name the second-order effects of using it. The lenses are qualitative and produce no scores; the method is documented in the series' <a href="https://github.com/Ahmet-Selahaddin-Topbas/leargas-si/blob/main/METHOD.md">approach note</a>. Evidence comes from official statistics, Government and regulator publications, EU law, local-authority and agency sources on the Tallaght scheme, and peer-reviewed literature. Figures are labelled <span class="tag r">reported</span>, <span class="tag">derived</span>, <span class="tag">assumption</span> or <span class="tag">scenario</span>. The claim-by-claim register is in the repository (<a href="https://github.com/Ahmet-Selahaddin-Topbas/leargas-si/blob/main/research/AUDIT.md">AUDIT.md</a>).</p>
+
+<h2><span class="n">5</span>Evidence</h2>
+<table>
+  <thead><tr><th>Indicator</th><th>Value</th><th>Status</th><th>Source</th></tr></thead>
+  <tbody>
+    <tr><td>Data centres' share of metered electricity</td><td>21% (2023), 22% (2024), 23% (2025; 7,663 GWh)</td><td><span class="tag r">reported</span></td><td>CSO (2026)</td></tr>
+    <tr><td>Forecast share, data centres and new technologies</td><td>27% (2025) → 31% (2034), median</td><td><span class="tag r">reported</span></td><td>EirGrid (2025)</td></tr>
+    <tr><td>District-heating target</td><td>Up to 2.7 TWh by 2030 (≈10% of building heat demand)</td><td><span class="tag r">reported</span></td><td>Government of Ireland (2023); SEAI (n.d.)</td></tr>
+    <tr><td>Progress towards it</td><td>Existing and planned schemes ≈2.8% of the target</td><td><span class="tag r">reported</span></td><td>Climate Change Advisory Council (2024)</td></tr>
+    <tr><td>EU obligation on data-centre waste heat</td><td>Data centres with total rated energy input above 1 MW must use waste heat or other recovery applications unless not technically or economically feasible; transposition due by 11 October 2025</td><td><span class="tag r">reported</span></td><td>Directive (EU) 2023/1791, Art. 26; European Commission (2024)</td></tr>
+    <tr><td>Data-centre grid connection policy</td><td>New data centres must bring dispatchable on-site or nearby generation or storage matching their import capacity (decision of 12 December 2025)</td><td><span class="tag r">reported</span></td><td>CRU (2025)</td></tr>
+  </tbody>
+</table>
+<p class="caption">Table 1. The context of the case.</p>
+<h3>5.1 The one working example: Tallaght</h3>
+<p>Since April 2023 the Tallaght District Heating Scheme, run by Heat Works, a not-for-profit utility owned by South Dublin County Council, has supplied heat recovered from a nearby Amazon Web Services data centre to public buildings, including TU Dublin's Tallaght campus, the County Hall and the library, and since 2024 to 133 cost-rental apartments (South Dublin County Council, n.d.). The data centre supplies low-grade heat, which the scheme upgrades with heat pumps; the network cost about €8 million (Codema, n.d.; Irish Times, 2023). It distributed 3,770 MWh of heat in its first year (Codema, n.d.) and saved about 1,265 tonnes of CO₂ in 2024 and 1,422 tonnes in 2025 (South Dublin County Council, n.d.). It shows that every link of the chain can work in Ireland, at small scale, when a public body takes ownership of the network.</p>
+
+<h2><span class="n">6</span>Six-lens assessment</h2>
+<table>
+  <thead><tr><th>Lens</th><th>Question asked</th><th>Reading</th></tr></thead>
+  <tbody>
+    <tr><td>Technical</td><td>Can the heat be captured and used?</td><td>Yes, with heat pumps in most cases. Constraints are source temperature, distance to demand, heat density, and the mismatch between a flat heat supply and a heating demand that peaks in winter.</td></tr>
+    <tr><td>Financial</td><td>Who pays, who earns?</td><td>The capital cost of networks is high and front-loaded; heat revenue comes over decades. A data-centre operator gains little from supplying heat and faces operational risk; in Tallaght the heat is supplied without charge. No investment appraisal is made in this paper.</td></tr>
+    <tr><td>Political</td><td>Which institutions and rules decide?</td><td>An EU obligation exists (EED Art. 26). Its national transposition, a regulatory model for heat networks (the Heat Bill) and local heat planning were still being put in place in 2025–2026 (Government of Ireland, 2024). Data-centre location is driven by grid policy (CRU, 2025); housing location by spatial planning. No institution owns the match between the two.</td></tr>
+    <tr><td>Ecological</td><td>What changes for emissions?</td><td>Recovered heat can displace fossil heating (oil and gas dominate Irish home heating). The net benefit depends on the electricity used by heat pumps and on what heat is displaced.</td></tr>
+    <tr><td>Social</td><td>Who is affected?</td><td>Heat customers need consumer protection and price certainty; a network tied to one private heat source exposes them to its decisions. Public ownership, as in Tallaght, is one way to manage that.</td></tr>
+    <tr><td>Exergetic</td><td>What quality of energy is involved?</td><td>Data-centre heat is abundant energy of low quality (low exergy). That is why it is wasted, and why it fits low-temperature uses such as space and water heating, the best match of energy quality to task (Dincer &amp; Rosen, 2013). Upgrading it with heat pumps adds exergy at the cost of electricity; the lens favours low-temperature networks that need less upgrade (Lund et al., 2014).</td></tr>
+  </tbody>
+</table>
+<p class="caption">Table 2. Six-lens reading of the case.</p>
+
+<h2><span class="n">7</span>Illustrative model: usable heat from one large campus</h2>
+<div class="model">
+  <div class="head">Interactive calculation</div>
+  <div class="status">Status: illustrative calculation on stated assumptions, not a calibrated or validated model, and not a design for any real site. The default size, 100 MW of IT capacity, is the scale permitted for Echelon's DUB20 campus at Arklow (RTÉ, 2019).</div>
+  <p class="print-note">Printed values use the default settings. Change the inputs in the online version.</p>
+  <div class="controls">
+    <div class="ctl"><label for="it">IT capacity <output id="o-it"></output></label><input id="it" type="range" min="20" max="300" step="10" value="100"><small>MW · assumption</small></div>
+    <div class="ctl"><label for="util">Average IT load <output id="o-util"></output></label><input id="util" type="range" min="40" max="90" step="5" value="70"><small>% of capacity · assumption</small></div>
+    <div class="ctl"><label for="cap">Heat captured <output id="o-cap"></output></label><input id="cap" type="range" min="20" max="90" step="5" value="50"><small>% of IT heat into the recovery loop · assumption</small></div>
+    <div class="ctl"><label for="cop">Heat-pump COP <output id="o-cop"></output></label><input id="cop" type="range" min="2.5" max="6" step="0.1" value="3.5"><small>assumption · higher for low-temperature networks</small></div>
+    <div class="ctl"><label for="seas">Heat actually used <output id="o-seas"></output></label><input id="seas" type="range" min="25" max="80" step="5" value="45"><small>% of annual supply matched to demand · assumption</small></div>
+    <div class="ctl"><label for="dem">Heat demand per home <output id="o-dem"></output></label><input id="dem" type="range" min="3000" max="12000" step="500" value="6000"><small>kWh/yr · assumption for new homes</small></div>
+  </div>
+  <div class="outs">
+    <div class="out"><b id="r-cap"></b><span>GWh/yr of heat captured from the IT load</span></div>
+    <div class="out"><b id="r-hp"></b><span>GWh/yr of electricity used by heat pumps</span></div>
+    <div class="out"><b id="r-use"></b><span>GWh/yr of heat delivered and used, after 10% network losses</span></div>
+    <div class="out"><b id="r-hh"></b><span>household-equivalents of annual heat demand</span></div>
+    <div class="out"><b id="r-tgt"></b><span>% of the 2.7 TWh national 2030 district-heating target</span></div>
+  </div>
+  <div class="chart" id="chart001"></div>
+  <p class="caption">Figure 1. Heat delivered and used (GWh/yr) against the share of heat captured, at the selected settings, compared with the annual heat captured before losses and seasonal mismatch. The gap between the lines is mainly captured heat that cannot be matched to demand without storage or year-round users; the heat pumps' own electricity input narrows it.</p>
+</div>
+<p>At the defaults, the campus releases about 613 GWh of IT heat a year. If half is captured and upgraded, and 45% of the upgraded heat can be matched to demand, about 174 GWh a year is delivered and used, equivalent to the heat demand of about 29,000 new homes, roughly 6% of the national 2030 target, and about 46 times the first-year output of the Tallaght scheme. The heat pumps would use about 123 GWh of electricity a year. The first version of this paper reported about 107,500 homes from a single unverified site; that figure was an annual ceiling that ignored heat pumps, seasonal use, losses and lower demand in new homes, and it is withdrawn.</p>
+
+<h2><span class="n">8</span>Findings: the broken link</h2>
+<p>The symptom is heat released to the air beside a country that needs low-carbon heat. Following the chain back: the heat exists; it can be captured and upgraded; heat networks are proven, including in Ireland. The chain breaks at the point where someone must be both obliged and able to connect a source to a demand.</p>
+<div class="box"><b class="t">The broken link</b>No actor is yet both obliged and equipped to connect a heat source to a heat demand. The EU obligation on data centres exists, but in Ireland the framework that would make it bite (transposition, heat-network regulation, heat planning and an owner for the network) is still being built. Meanwhile data centres are sited by grid policy and homes by spatial planning, and no institution owns the match between them.</div>
+<p>This refines the first version's claim that “no new institutions or legislation” were needed. The legislation largely exists at EU level; what is missing is its working national form and a body that takes ownership of heat networks, as South Dublin County Council did in Tallaght. The first version's claim that district heating would make data centres a grid-stability or demand-response asset is withdrawn; the evidence does not support it.</p>
+
+<h2><span class="n">9</span>Implications</h2>
+<h3>9.1 Levers that already exist or are under way</h3>
+<ul>
+  <li><b>Apply EED Article 26 in practice.</b> Complete transposition and require the cost-benefit assessments the Directive foresees for new and substantially refurbished data centres, with results that are published and used in heat planning (Directive (EU) 2023/1791; European Commission, 2024).</li>
+  <li><b>Heat-network regulation.</b> The Heat (Networks and Miscellaneous Provisions) Bill is intended to provide a regulatory model with consumer protection (Government of Ireland, 2024).</li>
+  <li><b>Public network ownership.</b> The Tallaght model, a local-authority utility owning the network and a private source donating heat, is a working template.</li>
+  <li><b>Data-centre reporting.</b> Data centres of 500 kW IT power and above must already report energy indicators including waste-heat use, which gives a basis for mapping sources (DECC, 2025).</li>
+</ul>
+<h3>9.2 Proposals, not existing instruments</h3>
+<p>Using heat availability as an input to where new housing is zoned, the idea in this paper's title, is a proposal for spatial planning. It is plausible but untested, and this paper presents it as a direction for research.</p>
+<h3>9.3 Second-order effects</h3>
+<ul>
+  <li><b>Lock-in to a private source.</b> A network supplied by one data centre depends on that facility's future; closure or a change of cooling technology would leave customers without their main heat source unless back-up is designed in.</li>
+  <li><b>More electricity demand.</b> Heat pumps add load to a grid already strained by data-centre growth; at the defaults above, about 123 GWh a year.</li>
+  <li><b>Social licence.</b> Heat recovery can be presented as a reason to accept more data centres; its benefit is real but small relative to their electricity use, and should not be used to understate that use.</li>
+  <li><b>Location pressure.</b> Obligations to use heat could push data centres towards towns with heat demand but weaker grids, conflicting with the connection policy that steers them away from constrained areas.</li>
+</ul>
+
+<h2><span class="n">10</span>Limitations and further research</h2>
+<p>This is a desk-based case study. The model uses a generic facility and assumed parameters, not data from any operator. It uses annual totals: a defensible estimate of usable heat needs hourly heat-supply and heat-demand profiles, storage options and network routing for a specific site. Network capital costs and tariffs are not modelled, and no investment appraisal is made. The status of Ireland's transposition of Article 26 should be confirmed against the statute book at the time of reading. A stronger study would analyse a specific data-centre and housing location with operator data and include interviews with operators, local authorities and the regulator.</p>
+
+<h2><span class="n">11</span>Conclusion</h2>
+<p>Ireland's data centres produce heat at a scale that matters for the country's district-heating ambitions, and the technology to use it is proven. What is missing is not physics and, in principle, not law, but the working institutions that turn an obligation into a connection: a transposed rule, a regulated heat sector, heat planning and an owner for the network. Until those exist, the value is not destroyed; it is simply never captured.</p>
+
+<h2>References</h2>
+<div class="refs">
+<p>Climate Change Advisory Council. (2024). <em>Annual review 2024: Built environment</em>. https://www.climatecouncil.ie</p>
+<p>Codema. (n.d.). <em>Tallaght District Heating Scheme</em>. Retrieved December 26, 2026, from https://www.codema.ie/our-work/tallaght-district-heating-scheme/</p>
+<p>CRU. (2025). <em>Large energy users connection policy: Decision paper</em>. Commission for Regulation of Utilities. https://www.cru.ie</p>
+<p>CSO. (2026). <em>Data centres metered electricity consumption 2025</em>. Central Statistics Office. https://www.cso.ie/en/releasesandpublications/ep/p-dcmec/datacentresmeteredelectricityconsumption2025/</p>
+<p>Davies, G. F., Maidment, G. G., &amp; Tozer, R. M. (2016). Using data centres for combined heating and cooling: An investigation for London. <em>Applied Thermal Engineering, 94</em>, 296–304. https://doi.org/10.1016/j.applthermaleng.2015.09.111</p>
+<p>DECC. (2025). <em>Data centre energy and sustainability performance reporting obligations</em>. Department of the Environment, Climate and Communications. https://www.gov.ie/en/publication/c1553-data-centre-energy-and-sustainability-performance-reporting-obligations</p>
+<p>Dincer, I., &amp; Rosen, M. A. (2013). <em>Exergy: Energy, environment and sustainable development</em> (2nd ed.). Elsevier.</p>
+<p>Directive (EU) 2023/1791 of the European Parliament and of the Council of 13 September 2023 on energy efficiency and amending Regulation (EU) 2023/955 (recast). (2023). <em>Official Journal of the European Union, L 231</em>, 1–111. http://data.europa.eu/eli/dir/2023/1791/oj</p>
+<p>Ebrahimi, K., Jones, G. F., &amp; Fleischer, A. S. (2014). A review of data center cooling technology, operating conditions and the corresponding low-grade waste heat recovery opportunities. <em>Renewable and Sustainable Energy Reviews, 31</em>, 622–638. https://doi.org/10.1016/j.rser.2013.12.007</p>
+<p>EirGrid. (2025). <em>All-island resource adequacy assessment 2025–2034</em>. https://cms.eirgrid.ie/sites/default/files/publications/AIRAA-2025-2034.pdf</p>
+<p>European Commission. (2024). <em>Commission Recommendation (EU) 2024/2395 of 2 September 2024 setting out guidelines for the interpretation of Article 26 of Directive (EU) 2023/1791 as regards the heating and cooling supply</em>. https://eur-lex.europa.eu/eli/reco/2024/2395/oj</p>
+<p>Government of Ireland. (2023). <em>Climate action plan 2023</em>. https://www.gov.ie</p>
+<p>Government of Ireland. (2024). <em>New Heat Bill paves the way for district heating nationwide</em> [Press release]. https://www.gov.ie/en/press-release/b202d-new-heat-bill-paves-the-way-for-district-heating-nationwide</p>
+<p>Irish Times. (2023, April 6). <em>Excess heat from Dublin data centre to warm local buildings in first for Ireland</em>. https://www.irishtimes.com/environment/climate-crisis/2023/04/06/excess-heat-from-dublin-data-centre-to-warm-local-buildings-in-first-for-ireland</p>
+<p>Lund, H., Werner, S., Wiltshire, R., Svendsen, S., Thorsen, J. E., Hvelplund, F., &amp; Mathiesen, B. V. (2014). 4th Generation District Heating (4GDH): Integrating smart thermal grids into future sustainable energy systems. <em>Energy, 68</em>, 1–11. https://doi.org/10.1016/j.energy.2014.02.089</p>
+<p>Požgaj, D., Delač, B., Pavković, B., &amp; Medica-Viola, V. (2026). Energy efficiency through waste-heat recovery: Hybrid data-centre cooling in district heating applications. <em>Applied Sciences, 16</em>(1), 323. https://doi.org/10.3390/app16010323</p>
+<p>RTÉ. (2019, July 19). <em>Planning permission granted for Wicklow data centre</em>. https://www.rte.ie/news/business/2019/0719/1064061-data-centre</p>
+<p>SEAI. (n.d.). <em>The role of district heating in Ireland</em>. Sustainable Energy Authority of Ireland. Retrieved December 26, 2026, from https://www.seai.ie/blog/role-district-heating-ireland</p>
+<p>South Dublin County Council. (n.d.). <em>Tallaght District Heating Scheme</em>. Retrieved December 26, 2026, from https://sdcc.ie/en/climate-action/spotlight-tallaght-district-heating-scheme/tallaght-district-heating-scheme.html</p>
+<p>Wahlroos, M., Pärssinen, M., Manner, J., &amp; Syri, S. (2017). Utilizing data center waste heat in district heating – Impacts on energy efficiency and prospects for low-temperature district heating networks. <em>Energy, 140</em>, 1228–1238. https://doi.org/10.1016/j.energy.2017.08.078</p>
+</div>
+
+<h2>Appendix A. Model equations</h2>
+<div class="appendix">
+<span class="eq">Q_IT [GWh] = IT [MW] × load × 8,760 h / 10³</span>
+<span class="eq">Q_cap = Q_IT × captured share</span>
+<span class="eq">Q_out = Q_cap × COP / (COP − 1)   &nbsp; W_hp = Q_out / COP   (heat-pump output includes its electricity input)</span>
+<span class="eq">Q_used = Q_out × share matched to demand × (1 − 0.10 losses)</span>
+<span class="eq">Households = Q_used × 10⁶ / demand per home [kWh]   &nbsp; Target share = Q_used / 2,700 GWh</span>
+<p>All parameters are assumptions within the ranges shown; none is calibrated to a real facility.</p>
+</div>
+<h2>Appendix B. Revision note</h2>
+<div class="appendix">
+<p>Version 2.0 (26 December 2026) replaces the May 2026 paper and its December 2026 correction note. Main changes: the model no longer relies on an unverified 288 MW capacity for one named site; heat-pump upgrade, seasonal matching, network losses and new-home demand added; the heat balance and temperature claims corrected; the EU waste-heat obligation (EED Art. 26) and the 2025 data-centre connection policy added; Ireland's spatial plan correctly named; the grid-stability and payback claims withdrawn; the Tallaght scheme described from primary sources; levers separated from proposals; second-order effects added. Earlier versions are in the repository archive; the change record is in <a href="https://github.com/Ahmet-Selahaddin-Topbas/leargas-si/blob/main/research/AUDIT.md">AUDIT.md</a>.</p>
+</div>
+<script>
+function calc001() {
+  const it = val('it'), u = val('util') / 100, c = val('cap') / 100, cop = val('cop'), s = val('seas') / 100, d = val('dem');
+  put('o-it', it + ' MW'); put('o-util', nf(u * 100) + '%'); put('o-cap', nf(c * 100) + '%'); put('o-cop', nf(cop, 1)); put('o-seas', nf(s * 100) + '%'); put('o-dem', nf(d) + ' kWh');
+  const f = cc => { const q = it * u * 8760 / 1000 * cc, out = q * cop / (cop - 1); return { q, out, hp: out / cop, used: out * s * 0.9 }; };
+  const r = f(c);
+  put('r-cap', nf(r.q)); put('r-hp', nf(r.hp)); put('r-use', nf(r.used)); put('r-hh', nf(Math.round(r.used * 1e6 / d / 1000) * 1000)); put('r-tgt', nf(r.used / 2700 * 100, 1) + '%');
+  const cs = [20, 30, 40, 50, 60, 70, 80, 90];
+  lineChart(document.getElementById('chart001'), { x: cs.map(k => k + '%'), series: [{ name: 'Heat delivered and used', values: cs.map(k => Math.round(f(k / 100).used)) }, { name: 'Heat captured (before upgrade)', values: cs.map(k => Math.round(f(k / 100).q)), dash: true }], ylabel: 'GWh / year', xlabel: 'Share of IT heat captured', aria: 'Usable heat against share of heat captured' });
+}
+bind(['it', 'util', 'cap', 'cop', 'seas', 'dem'], calc001);
+</script>

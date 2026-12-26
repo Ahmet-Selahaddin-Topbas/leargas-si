@@ -3,683 +3,357 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Léargas SI · The €700M Paradox — Ireland's SNSP Cap</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
-<style>
-  :root {
-    --ink: #1a1a1a;
-    --ink-2: #3a3a3a;
-    --ink-3: #777;
-    --ink-4: #bbb;
-    --surface: #f6f5f1;
-    --white: #ffffff;
-    --border: rgba(0,0,0,0.09);
-    --border-strong: rgba(0,0,0,0.16);
-    --teal: #0f6e56;
-    --teal-light: #e1f5ee;
-    --teal-mid: #1d9e75;
-    --amber: #7a4600;
-    --amber-light: #fdf3e3;
-    --red: #8b1a1a;
-    --red-light: #fdf0f0;
-    --mono: 'Courier New', Courier, monospace;
-    --serif: 'Georgia', 'Times New Roman', serif;
-    --ui: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  }
+<title>Switched Off by Design · Léargas SI Working Paper 003</title>
+<meta name="description" content="Why Ireland dispatches down a rising share of available wind, and why the binding link is an operating rule rather than a lack of resource or wires. Léargas SI Working Paper 003, version 2.0.">
+<meta name="citation_title" content="Switched Off by Design">
+<meta name="citation_author" content="Topbaş, Ahmet Selahaddin">
+<meta name="citation_publication_date" content="2026/12/26">
+<meta name="citation_technical_report_institution" content="TOPBASCH Systems Lab">
+<meta name="citation_technical_report_number" content="TB-R01-003">
+<link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+<style>/* Léargas SI working-paper layout — TOPBASCH Design System v0.3 tokens; fonts self-hosted (SIL OFL 1.1) */
+@font-face { font-family: 'Source Serif 4'; font-style: normal; font-display: swap; font-weight: 200 900; src: url(assets/fonts/source-serif-4-latin-opsz-normal.woff2) format('woff2-variations'); }
+@font-face { font-family: 'Source Serif 4'; font-style: italic; font-display: swap; font-weight: 200 900; src: url(assets/fonts/source-serif-4-latin-opsz-italic.woff2) format('woff2-variations'); }
+@font-face { font-family: 'Manrope'; font-style: normal; font-display: swap; font-weight: 200 800; src: url(assets/fonts/manrope-latin-wght-normal.woff2) format('woff2-variations'); }
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background: var(--surface); color: var(--ink); font-family: var(--serif); font-size: 16px; line-height: 1.75; min-height: 100vh; }
-  .top-bar { height: 5px; background: var(--ink); }
-  .page { max-width: 820px; margin: 0 auto; padding: 0 2rem 6rem; }
+:root {
+  --bg: #F4F0E6; --panel: #FBF9F4; --soft: #E9E5DA;
+  --ink: #0B100E; --ink-2: #3A3D39; --mute: #5F615C;
+  --accent: #245B46; --accent-2: #6FA98A;
+  --line: rgba(11,16,14,0.14); --line-strong: rgba(11,16,14,0.28);
+  --serif: 'Source Serif 4', Georgia, serif; --sans: 'Manrope', system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--serif); font-optical-sizing: auto; font-size: 18px; line-height: 1.62; }
+a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
-  .masthead { padding: 3.5rem 0 2.5rem; border-bottom: 1.5px solid var(--ink); margin-bottom: 3rem; }
-  .framework-line { font-family: var(--mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 1.25rem; }
-  .framework-line em { font-style: normal; color: var(--teal); font-weight: bold; }
-  h1 { font-size: clamp(24px, 4.5vw, 38px); font-weight: normal; line-height: 1.2; letter-spacing: -0.015em; margin-bottom: 0.75rem; }
-  .doc-subtitle { font-size: 16px; color: var(--ink-2); font-style: italic; margin-bottom: 2rem; line-height: 1.5; }
-  .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px 24px; font-family: var(--mono); font-size: 11px; color: var(--ink-3); margin-bottom: 1.25rem; }
-  .meta-grid strong { color: var(--ink); display: block; font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 1px; }
-  .audience-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 1rem; }
-  .aud-tag { font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 10px; border: 1px solid var(--border-strong); color: var(--ink-2); }
+.topbar { background: var(--ink); color: var(--bg); font-family: var(--sans); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; }
+.topbar .in { max-width: 860px; margin: 0 auto; padding: 0 24px; min-height: 46px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.topbar a { color: var(--bg); text-decoration: none; padding: 12px 0; }
+.topbar a:hover { text-decoration: underline; }
 
-  .method-box { background: var(--ink); color: #e8e4dc; padding: 1.75rem 2rem; margin: 0 0 3rem; font-family: var(--ui); font-size: 14px; line-height: 1.65; }
-  .method-box h3 { font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #9FE1CB; margin-bottom: 0.75rem; font-weight: normal; }
-  .method-box p { color: #c8c4bc; margin-bottom: 0.6rem; }
-  .method-box p:last-child { margin-bottom: 0; }
-  .method-box strong { color: #e8e4dc; }
+.page { max-width: 860px; margin: 0 auto; padding: 0 24px 64px; }
 
-  .series-nav { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 3rem; }
-  .series-item { font-family: var(--mono); font-size: 10px; letter-spacing: 0.06em; padding: 4px 12px; border: 1px solid var(--border-strong); color: var(--ink-3); text-decoration: none; }
-  .series-item.active { background: var(--ink); color: #e8e4dc; border-color: var(--ink); }
-  .series-label { font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-4); margin-bottom: 8px; }
+/* masthead */
+.masthead { position: relative; padding: 48px 0 28px; border-bottom: 1px solid var(--ink); }
+.lsi-corner { position: absolute; top: 20px; right: 0; display: inline-flex; align-items: center; gap: 8px; color: var(--ink); text-decoration: none; }
+.lsi-corner svg { width: 28px; height: 28px; display: block; }
+.lsi-corner .w { font-family: var(--serif); font-style: italic; font-size: 18px; line-height: 1; }
+.lsi-corner .w b { font-style: normal; font-family: var(--sans); font-weight: 600; font-size: 10.5px; letter-spacing: 0.22em; margin-left: 4px; }
+.lsi-corner .no { font-family: var(--sans); font-size: 10.5px; letter-spacing: 0.16em; color: var(--mute); padding-left: 8px; border-left: 1px solid var(--line-strong); }
+.series { font-family: var(--sans); font-weight: 600; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); margin: 28px 0 14px; max-width: 70%; }
+h1 { font-weight: 400; font-size: 40px; line-height: 1.1; letter-spacing: -0.012em; margin: 0 0 12px; }
+.subtitle { font-style: italic; font-size: 21px; line-height: 1.4; color: var(--ink-2); margin: 0 0 24px; }
+.meta { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 32px; font-family: var(--sans); font-size: 13.5px; line-height: 1.45; margin: 0; }
+.meta div span { display: block; font-size: 10.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mute); margin-bottom: 2px; }
+@media (max-width: 640px) { .meta { grid-template-columns: 1fr; } h1 { font-size: 31px; } .lsi-corner { position: static; margin-bottom: 8px; } .series { max-width: none; } }
 
-  .section { margin-bottom: 3.5rem; }
-  .section-num { font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-4); margin-bottom: 0.4rem; }
-  h2 { font-size: 21px; font-weight: normal; letter-spacing: -0.01em; border-bottom: 1px solid var(--border-strong); padding-bottom: 0.5rem; margin-bottom: 1.25rem; }
-  h3 { font-size: 15px; font-weight: bold; font-family: var(--ui); color: var(--ink); margin: 1.75rem 0 0.6rem; }
-  p { margin-bottom: 1rem; font-size: 15.5px; color: var(--ink-2); }
-  p:last-child { margin-bottom: 0; }
+/* abstract */
+.abstract { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--accent); padding: 20px 24px; margin: 28px 0 8px; }
+.abstract h2 { font-family: var(--sans); font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); margin: 0 0 8px; border: 0; padding: 0; }
+.abstract p { margin: 0 0 10px; font-size: 17px; }
+.keywords { font-family: var(--sans); font-size: 13.5px; color: var(--ink-2); margin: 10px 0 0; }
+.keywords b { font-weight: 600; }
+.cite-as { font-family: var(--sans); font-size: 13px; color: var(--ink-2); margin: 14px 0 0; }
 
-  .pullquote { border-left: 4px solid var(--ink); margin: 1.75rem 0; padding: 1rem 1.5rem; background: var(--white); font-size: 16px; color: var(--ink); line-height: 1.65; font-style: italic; }
-  .pullquote em { font-style: normal; font-weight: bold; color: var(--red); }
+/* body */
+h2 { font-weight: 500; font-size: 26px; line-height: 1.2; margin: 44px 0 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+h2 .n { font-family: var(--sans); font-size: 13px; font-weight: 600; letter-spacing: 0.12em; color: var(--accent); margin-right: 10px; vertical-align: 3px; }
+h3 { font-weight: 600; font-size: 19px; margin: 26px 0 8px; }
+p { margin: 0 0 14px; }
+ul, ol { margin: 0 0 14px; padding-left: 24px; }
+li { margin-bottom: 6px; }
+.lede { font-size: 19px; color: var(--ink-2); }
+.box { background: var(--panel); border: 1px solid var(--line); padding: 16px 20px; margin: 18px 0; font-size: 16.5px; }
+.box b.t { display: block; font-family: var(--sans); font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
 
-  .insight { background: var(--ink); color: #ede8e0; padding: 1.5rem 1.75rem; margin: 1.5rem 0; font-size: 15px; line-height: 1.7; font-family: var(--ui); }
-  .insight em { color: #9FE1CB; font-style: normal; font-weight: bold; }
+table { width: 100%; border-collapse: collapse; margin: 14px 0 6px; font-size: 15px; line-height: 1.45; }
+th { text-align: left; font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mute); padding: 8px 10px 8px 0; border-bottom: 1px solid var(--ink); vertical-align: bottom; }
+td { padding: 9px 10px 9px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+td:first-child { font-weight: 600; }
+.caption { font-family: var(--sans); font-size: 12.5px; color: var(--mute); margin: 6px 0 18px; line-height: 1.5; }
+.tag { display: inline-block; font-family: var(--sans); font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 1px 6px; border: 1px solid var(--line-strong); border-radius: 2px; color: var(--ink-2); white-space: nowrap; }
+.tag.r { border-color: var(--accent); color: var(--accent); }
 
-  .data-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border-strong); border: 1px solid var(--border-strong); margin: 1.5rem 0; }
-  @media (max-width: 560px) { .data-row { grid-template-columns: 1fr 1fr; } }
-  .data-cell { background: var(--white); padding: 1rem 1.125rem; text-align: center; }
-  .data-num { font-family: var(--mono); font-size: 26px; font-weight: bold; color: var(--ink); line-height: 1; margin-bottom: 4px; }
-  .data-num.red { color: var(--red); }
-  .data-label { font-family: var(--ui); font-size: 11px; color: var(--ink-3); line-height: 1.4; }
-  .data-src { font-family: var(--mono); font-size: 9px; color: var(--ink-4); margin-top: 3px; }
+/* model */
+.model { background: var(--panel); border: 1px solid var(--line-strong); padding: 20px 22px; margin: 18px 0; }
+.model .head { font-family: var(--sans); font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 4px; }
+.model .status { font-family: var(--sans); font-size: 12.5px; color: var(--mute); margin-bottom: 14px; }
+.controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px 24px; margin-bottom: 16px; }
+.ctl label { display: flex; justify-content: space-between; font-family: var(--sans); font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+.ctl label output { font-weight: 600; color: var(--accent); }
+.ctl input[type=range] { width: 100%; accent-color: var(--accent); }
+.ctl small { font-family: var(--sans); font-size: 11.5px; color: var(--mute); }
+.outs { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.out { border-top: 2px solid var(--accent); background: var(--bg); padding: 10px 12px; }
+.out b { display: block; font-family: var(--serif); font-size: 24px; font-weight: 500; line-height: 1.15; }
+.out span { font-family: var(--sans); font-size: 12px; color: var(--ink-2); line-height: 1.35; display: block; margin-top: 2px; }
+.chart svg { width: 100%; height: auto; display: block; }
+.print-note { display: none; }
 
-  .lens-table { width: 100%; border-collapse: collapse; margin: 1.25rem 0; font-size: 14px; }
-  .lens-table th { font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); text-align: left; padding: 6px 0 8px; border-bottom: 1.5px solid var(--ink); }
-  .lens-table td { padding: 12px 16px 12px 0; vertical-align: top; border-bottom: 1px solid var(--border); color: var(--ink-2); line-height: 1.6; font-family: var(--ui); }
-  .lens-table td:first-child { font-family: var(--mono); font-size: 10px; font-weight: bold; color: var(--ink); white-space: nowrap; padding-right: 20px; letter-spacing: 0.08em; text-transform: uppercase; width: 100px; }
-  .lens-table tr:last-child td { border-bottom: none; }
-  .lens-detail { font-size: 12px; color: var(--ink-3); margin-top: 4px; font-style: italic; }
+.refs { font-size: 15px; line-height: 1.5; }
+.refs p { padding-left: 28px; text-indent: -28px; margin: 0 0 9px; overflow-wrap: anywhere; }
+.appendix { font-size: 16px; }
+code, .eq { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; }
+.eq { display: block; background: var(--bg); border: 1px solid var(--line); padding: 8px 12px; margin: 8px 0; overflow-x: auto; }
 
-  .rule { height: 1px; background: var(--border-strong); margin: 3rem 0; }
+.foot { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--ink); font-family: var(--sans); font-size: 12.5px; color: var(--mute); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
 
-  .model-section { background: var(--white); border: 1.5px solid var(--ink); padding: 2rem; margin: 1.75rem 0 1.25rem; }
-  .model-eyebrow { font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--teal); margin-bottom: 4px; }
-  .model-title { font-size: 16px; font-weight: bold; font-family: var(--ui); color: var(--ink); margin-bottom: 3px; }
-  .model-sub { font-size: 11px; font-family: var(--mono); color: var(--ink-3); margin-bottom: 1rem; }
-
-  .badge-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border); }
-  .badge { font-family: var(--mono); font-size: 10px; letter-spacing: 0.03em; padding: 2px 8px; border: 1px solid; }
-  .badge-v { background: var(--teal-light); color: var(--teal); border-color: var(--teal-mid); }
-  .badge-a { background: var(--amber-light); color: var(--amber); border-color: #d4860a; }
-
-  .controls-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-bottom: 1.5rem; }
-  @media (max-width: 580px) { .controls-grid { grid-template-columns: 1fr; } }
-  .ctrl-label { font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 5px; }
-  .ctrl-val { font-family: var(--mono); font-size: 24px; font-weight: bold; color: var(--ink); margin-bottom: 6px; letter-spacing: -0.02em; }
-  .ctrl-range-labels { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 9px; color: var(--ink-4); margin-top: 3px; }
-
-  input[type=range] { width: 100%; height: 3px; -webkit-appearance: none; appearance: none; background: var(--border-strong); outline: none; cursor: pointer; }
-  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; background: var(--ink); border-radius: 50%; }
-  input[type=range]::-moz-range-thumb { width: 16px; height: 16px; background: var(--ink); border-radius: 50%; border: none; }
-
-  .metrics-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 8px; }
-  @media (max-width: 480px) { .metrics-grid { grid-template-columns: 1fr 1fr; } }
-  .metric { padding: 12px 14px; background: var(--surface); border: 1px solid var(--border); }
-  .metric.primary { background: var(--white); border: 1px solid var(--border-strong); }
-  .metric.danger { background: var(--red-light); border: 1px solid rgba(139,26,26,0.2); }
-  .metric-label { font-family: var(--mono); font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 4px; }
-  .metric-val { font-family: var(--mono); font-size: 22px; font-weight: bold; color: var(--ink); line-height: 1; margin-bottom: 2px; }
-  .metric-val.red { color: var(--red); }
-  .metric-unit { font-family: var(--mono); font-size: 10px; color: var(--ink-3); }
-
-  .chart-section { margin-top: 1.5rem; }
-  .chart-title { font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); text-align: center; margin-bottom: 8px; }
-  .chart-wrap { position: relative; width: 100%; height: 200px; }
-
-  .scenario-box { border: 1px solid var(--border-strong); margin-top: 1.5rem; }
-  .scenario-header { font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); padding: 8px 14px; border-bottom: 1px solid var(--border); background: var(--surface); }
-  .scenario-row { display: grid; grid-template-columns: 120px 1fr 1fr; gap: 0; }
-  @media (max-width: 500px) { .scenario-row { grid-template-columns: 1fr; } }
-  .scenario-cell { padding: 10px 14px; border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); font-family: var(--mono); font-size: 11px; }
-  .scenario-cell:last-child { border-right: none; }
-  .scenario-row:last-child .scenario-cell { border-bottom: none; }
-  .scenario-name { font-weight: bold; color: var(--ink); }
-  .scenario-val { color: var(--red); font-size: 13px; }
-  .scenario-desc { color: var(--ink-3); font-size: 10px; font-family: var(--ui); }
-
-  .assumptions { border: 1px solid var(--border); margin-top: 1.25rem; }
-  .assumptions-header { font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); padding: 8px 12px; border-bottom: 1px solid var(--border); background: var(--surface); }
-  .assumption-row { display: flex; justify-content: space-between; align-items: baseline; padding: 7px 12px; font-family: var(--mono); font-size: 11px; border-bottom: 1px solid var(--border); gap: 1rem; }
-  .assumption-row:last-child { border-bottom: none; }
-  .assumption-key { color: var(--ink-2); flex-shrink: 0; }
-  .assumption-src { color: var(--ink-3); font-size: 10px; text-align: right; }
-
-  .policy-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border-strong); border: 1px solid var(--border-strong); margin: 1.25rem 0; }
-  @media (max-width: 500px) { .policy-grid { grid-template-columns: 1fr; } }
-  .policy-cell { background: var(--white); padding: 1rem 1.25rem; }
-  .policy-org { font-family: var(--mono); font-size: 11px; font-weight: bold; color: var(--ink); letter-spacing: 0.06em; margin-bottom: 6px; }
-  .policy-desc { font-size: 13px; color: var(--ink-2); line-height: 1.55; font-family: var(--ui); }
-
-  .scope-box { border: 1px solid var(--border-strong); padding: 1.5rem; margin: 1.25rem 0; background: var(--white); }
-  .scope-box h3 { margin-top: 0; font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 0.75rem; font-weight: normal; }
-  .scope-item { display: flex; gap: 10px; margin-bottom: 8px; font-size: 13px; color: var(--ink-2); font-family: var(--ui); line-height: 1.5; }
-  .scope-marker { font-family: var(--mono); font-size: 11px; color: var(--ink-4); flex-shrink: 0; padding-top: 2px; }
-
-  .triangle-box { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border-strong); border: 1px solid var(--border-strong); margin: 1.5rem 0; }
-  @media (max-width: 500px) { .triangle-box { grid-template-columns: 1fr; } }
-  .triangle-cell { background: var(--white); padding: 1.25rem; }
-  .triangle-num { font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-4); margin-bottom: 6px; }
-  .triangle-title { font-family: var(--ui); font-size: 13px; font-weight: bold; color: var(--ink); margin-bottom: 4px; }
-  .triangle-desc { font-family: var(--ui); font-size: 12px; color: var(--ink-3); line-height: 1.4; }
-  .triangle-cell.active { background: var(--ink); }
-  .triangle-cell.active .triangle-num { color: #9FE1CB; }
-  .triangle-cell.active .triangle-title { color: #e8e4dc; }
-  .triangle-cell.active .triangle-desc { color: #aaa; }
-
-  .bib-list { list-style: none; font-family: var(--mono); font-size: 11px; color: var(--ink-3); }
-  .bib-list li { padding: 7px 0; border-bottom: 1px solid var(--border); line-height: 1.6; }
-  .bib-list li:last-child { border-bottom: none; }
-  .bib-num { color: var(--ink-4); margin-right: 8px; }
-
-  footer { margin-top: 4rem; padding-top: 1.5rem; border-top: 1.5px solid var(--ink); font-family: var(--mono); font-size: 11px; color: var(--ink-3); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
-  footer strong { color: var(--ink); }
-
-  @media (max-width: 600px) { .page { padding: 0 1.25rem 4rem; } h1 { font-size: 22px; } }
-
-  /* Léargas SI ownership mark (corner) */
-  .masthead { position: relative; }
-  .lsi-corner { position: absolute; top: 1.1rem; right: 0; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: inherit; }
-  .lsi-corner svg { width: 26px; height: 26px; display: block; }
-  .lsi-corner .w { font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif; font-style: italic; font-size: 17px; letter-spacing: -0.01em; line-height: 1; }
-  .lsi-corner .w b { font-style: normal; font-weight: 600; font-family: system-ui, sans-serif; font-size: 10.5px; letter-spacing: 0.22em; margin-left: 4px; }
-  .lsi-corner .no { font-family: system-ui, sans-serif; font-size: 10.5px; letter-spacing: 0.16em; opacity: .6; padding-left: 8px; margin-left: 2px; border-left: 1px solid currentColor; }
-  @media (max-width: 600px) { .lsi-corner { position: static; margin-bottom: 1rem; } }
-  @media print { .lsi-corner { position: fixed; top: 8mm; right: 10mm; } }
+/* print / PDF (A4) */
+@page { size: A4; margin: 22mm 18mm 18mm 18mm; }
+@media print {
+  body { background: #fff; font-size: 10.5pt; line-height: 1.5; }
+  .topbar, .controls, .no-print { display: none !important; }
+  .page { max-width: none; padding: 0; }
+  .masthead { padding-top: 6mm; }
+  .lsi-corner { display: none; }
+  h1 { font-size: 24pt; } .subtitle { font-size: 13pt; }
+  h2 { font-size: 15pt; margin-top: 18pt; break-after: avoid; }
+  h3 { font-size: 11.5pt; break-after: avoid; }
+  table, .model, .box, figure { break-inside: avoid; }
+  table { font-size: 9pt; }
+  .abstract, .box, .model { background: #fff; }
+  .out { background: #fff; } .out b { font-size: 15pt; }
+  .print-note { display: block; font-family: var(--sans); font-size: 8.5pt; color: var(--mute); margin-bottom: 8px; }
+  a { color: var(--ink); text-decoration: none; }
+  .refs { font-size: 9pt; }
+  .abstract p, .lede { font-size: 10.5pt; } .meta { font-size: 8.5pt; } .keywords, .cite-as { font-size: 9pt; }
+  .box { font-size: 10pt; } .ctl, .out span { font-size: 8pt; } .caption { font-size: 8.5pt; }
+}
 </style>
 </head>
 <body>
-
-<div class="top-bar"></div>
+<div class="topbar"><div class="in"><a href="./">← Léargas SI · series overview</a><span>Working Paper 003</span></div></div>
 <div class="page">
-
-<!-- MASTHEAD -->
-<div class="masthead">
-  <a class="lsi-corner" href="./" title="Léargas SI · Whitepaper 003" aria-label="Léargas SI, whitepaper 003, series overview"><svg xmlns="http://www.w3.org/2000/svg" viewBox="19 18.5 82 82" fill="#245B46" aria-hidden="true" focusable="false"><path d="M0,0 C-3,-5 -19,-11 -19,-23 C-19,-31 -11,-35 -5.5,-33 C-2.5,-32 -0.8,-30 0,-27 C0.8,-30 2.5,-32 5.5,-33 C11,-35 19,-31 19,-23 C19,-11 3,-5 0,0 Z" transform="translate(60 60) rotate(0) translate(0 -1.5)"/><path d="M0,0 C-3,-5 -19,-11 -19,-23 C-19,-31 -11,-35 -5.5,-33 C-2.5,-32 -0.8,-30 0,-27 C0.8,-30 2.5,-32 5.5,-33 C11,-35 19,-31 19,-23 C19,-11 3,-5 0,0 Z" transform="translate(60 60) rotate(120) translate(0 -1.5)"/><path d="M0,0 C-3,-5 -19,-11 -19,-23 C-19,-31 -11,-35 -5.5,-33 C-2.5,-32 -0.8,-30 0,-27 C0.8,-30 2.5,-32 5.5,-33 C11,-35 19,-31 19,-23 C19,-11 3,-5 0,0 Z" transform="translate(60 60) rotate(240) translate(0 -1.5)"/></svg><span class="w">Léargas<b>SI</b></span><span class="no">003</span></a>
-    <div class="framework-line">
-    <em>Léargas SI</em> · Systems Intelligence Framework · Analytical Whitepaper · v1.0
+<header class="masthead">
+  <a class="lsi-corner" href="./" aria-label="Léargas SI, working paper 003"><svg xmlns="http://www.w3.org/2000/svg" viewBox="19 18.5 82 82" fill="#245B46" aria-hidden="true" focusable="false"><path d="M0,0 C-3,-5 -19,-11 -19,-23 C-19,-31 -11,-35 -5.5,-33 C-2.5,-32 -0.8,-30 0,-27 C0.8,-30 2.5,-32 5.5,-33 C11,-35 19,-31 19,-23 C19,-11 3,-5 0,0 Z" transform="translate(60 60) rotate(0) translate(0 -1.5)"/><path d="M0,0 C-3,-5 -19,-11 -19,-23 C-19,-31 -11,-35 -5.5,-33 C-2.5,-32 -0.8,-30 0,-27 C0.8,-30 2.5,-32 5.5,-33 C11,-35 19,-31 19,-23 C19,-11 3,-5 0,0 Z" transform="translate(60 60) rotate(120) translate(0 -1.5)"/><path d="M0,0 C-3,-5 -19,-11 -19,-23 C-19,-31 -11,-35 -5.5,-33 C-2.5,-32 -0.8,-30 0,-27 C0.8,-30 2.5,-32 5.5,-33 C11,-35 19,-31 19,-23 C19,-11 3,-5 0,0 Z" transform="translate(60 60) rotate(240) translate(0 -1.5)"/></svg><span class="w">Léargas<b>SI</b></span><span class="no">003</span></a>
+  <p class="series">Léargas SI · Energy Transition Value Chain Research Series · Working Paper 003</p>
+  <h1>Switched Off by Design</h1>
+  <p class="subtitle">Renewable dispatch-down and system operating rules in Ireland</p>
+  <div class="meta">
+    <div><span>Author</span>Ahmet Selahaddin Topbaş · TOPBASCH Systems Lab · Management Information Systems, Adana Alparslan Türkeş Science and Technology University</div>
+    <div><span>Version</span>2.0 · 26 December 2026 · first published May 2026 as “The €700M Paradox”</div>
+    <div><span>Status</span>Working paper. Desk-based case analysis from public sources. Not peer reviewed.</div>
+    <div><span>Online version and data</span><a href="https://ahmet-selahaddin-topbas.github.io/leargas-si/TOPBASCH_Lab003_SNSP_Paradox.html">Interactive model</a> · <a href="https://github.com/Ahmet-Selahaddin-Topbas/leargas-si">Repository</a></div>
   </div>
-  <h1>The €700M Paradox</h1>
-  <p class="doc-subtitle">How Ireland Burns Its Own Wind: System Design Failure Behind the SNSP Cap</p>
-  <div class="meta-grid">
-    <div><strong>Author</strong>Ahmet Selahaddin Topbaş</div>
-    <div><strong>Lab</strong>TOPBASCH Systems Lab</div>
-    <div><strong>Reference</strong>TOPBASCH-BA-003</div>
-    <div><strong>Date</strong>May 2026</div>
-    <div><strong>Document Type</strong>Business Analysis Deliverable</div>
-    <div><strong>Framework</strong>Léargas SI v2</div>
+</header>
+
+<section class="abstract">
+  <h2>Abstract</h2>
+  <p>Ireland operates one of the world's highest shares of non-synchronous electricity, yet in 2025 it dispatched down 13.4% of the wind energy available on the island. This paper asks why a system with abundant, already-built wind discards a growing share of it, and which link in that chain is binding. Reading the case through six analytical lenses and the system operators' own reporting, it finds that the largest category of wind <em>curtailment</em> is not the 75% limit on System Non-Synchronous Penetration (SNSP) itself, but the operating requirement to keep a minimum number of large conventional units online: in 2024 this category accounted for about 96% of curtailment in Ireland. Network <em>constraints</em> form a second, separate share of dispatch-down. The wider cost of operating around these limits appears in the Single Electricity Market's network imperfections charge (€790.24 million approved for 2025/26), which is broader than the value of the wind itself; an illustrative calculation puts the latter at roughly €0.1 billion a year. The paper argues that the binding link is institutional and rule-based, that the levers to loosen it already exist within the system operators' programme, and that loosening it has second-order effects on system security and capacity costs that must be managed rather than ignored.</p>
+  <p class="keywords"><b>Keywords:</b> renewable dispatch-down; curtailment; SNSP; minimum generation; system operating rules; grid-forming; Ireland; Léargas SI</p>
+  <p class="cite-as"><b>Suggested citation:</b> Topbaş, A. S. (2026). <em>Switched off by design: Renewable dispatch-down and system operating rules in Ireland</em> (Léargas SI Working Paper 003, version 2.0). TOPBASCH Systems Lab.</p>
+</section>
+
+<h2><span class="n">1</span>Introduction</h2>
+<p class="lede">Most debate about renewable electricity is about building more of it. This paper looks at energy that has already been built and is available, and asks why the system does not use it.</p>
+<p>In 2025, wind farms on the island of Ireland generated 13,675 GWh and a further 2,139 GWh of available wind energy was dispatched down: reduced at the system operators' instruction (EirGrid &amp; SONI, 2026). That is 13.4% of available wind across the island, 11.4% in Ireland and 22.0% in Northern Ireland. In the first half of 2026 the share dispatched down in Ireland was 13.2% (EirGrid, 2026b). Ireland's Climate Action Plan aims for up to 80% renewable electricity by 2030, against a renewable share of electricity of 41.3% in 2024 (SEAI, 2025).</p>
+<p><b>Research question.</b> <em>Why does an electricity system with growing wind capacity dispatch down a rising share of the wind it already has, and which link in that chain is binding?</em></p>
+<p>The paper is the third of three case studies in the Léargas SI series. Together they examine three ways an energy system loses value it already has. This case illustrates the third: value that reaches the system and is discarded by the system's own operating rules.</p>
+
+<h2><span class="n">2</span>Case and problem definition</h2>
+<p><b>Unit of analysis.</b> The operating rules that govern how much non-synchronous generation the all-island system accepts at any moment, and their effect on wind dispatch-down. <b>Scope.</b> The island of Ireland (Ireland and Northern Ireland, one synchronous system), with figures for 2024–2026. <b>Case selection.</b> The case was chosen because the system operators publish an unusually detailed annual breakdown of dispatch-down by cause, which makes it possible to locate the binding link with official data rather than inference.</p>
+<h3>2.1 Terms used precisely</h3>
+<table>
+  <thead><tr><th>Term</th><th>Meaning in this paper</th></tr></thead>
+  <tbody>
+    <tr><td>Dispatch-down</td><td>Available renewable energy that is not used because the operator instructs output to be reduced. It has two main components in Ireland's reporting: curtailment and constraint (EirGrid &amp; SONI, 2026).</td></tr>
+    <tr><td>Curtailment</td><td>Dispatch-down for system-wide reasons, for example to respect operational limits on non-synchronous generation, minimum conventional generation or frequency.</td></tr>
+    <tr><td>Constraint</td><td>Dispatch-down for local network reasons, where the grid in an area cannot carry the output.</td></tr>
+    <tr><td>SNSP</td><td>System Non-Synchronous Penetration: the share of demand plus exports met by non-synchronous sources (wind, solar, HVDC imports) at a moment. Ireland operates permanently at a 75% limit (EirGrid &amp; SONI, 2026).</td></tr>
+    <tr><td>Minimum number of units</td><td>An operational requirement to keep a minimum number of large conventional (synchronous) units online for system stability.</td></tr>
+    <tr><td>Network imperfections charge</td><td>A Single Electricity Market charge through which the system operators recover the forecast costs of constraints and related actions. It is broader than the value of renewable energy dispatched down (SEM Committee, 2025b).</td></tr>
+  </tbody>
+</table>
+
+<h2><span class="n">3</span>Conceptual background</h2>
+<p>Curtailment of wind and solar is an international phenomenon, and its drivers are well documented: transmission limits, system-wide balancing and stability limits, and market or contractual rules (Bird et al., 2016). Ireland's situation is distinctive because, as a small synchronous island system with limited interconnection, frequency stability rather than energy surplus became the first binding constraint on non-synchronous generation (O'Sullivan et al., 2014). The SNSP limit and the minimum-units requirement are the operational expression of that constraint. Low-inertia systems can, in principle, be stabilised by other means, including grid-forming converters, synchronous condensers and fast frequency response, but each brings its own engineering challenges (Milano et al., 2018). Newbery (2021) modelled the trade-off for the Single Electricity Market and found that raising SNSP from 75% to 85% would reduce wind curtailment from 13.3% to 8.1% under the 2026 targets, a larger effect than adding interconnection or storage alone.</p>
+<p>The contribution of this paper is not to establish these mechanisms, which are known, but to locate which of them is binding in the reported data and to read that finding through several lenses at once.</p>
+
+<h2><span class="n">4</span>Approach and evidence</h2>
+<p>The paper applies the Léargas SI approach in three steps: (1) read the case through all six lenses (technical, financial, political, ecological, social, exergetic) before deciding which matters; (2) follow the symptom back to the link that fails and ask why it stays broken; (3) identify a lever that already exists, and name the second-order effects of using it. The lenses are qualitative; they produce no scores. The method and its history are documented in the series' <a href="https://github.com/Ahmet-Selahaddin-Topbas/leargas-si/blob/main/METHOD.md">approach note</a>.</p>
+<p><b>Evidence.</b> Figures come from the system operators' annual constraint and curtailment reports, SEM Committee decisions, SEMO auction results and SEAI statistics. Each figure in the paper is labelled where it matters: <span class="tag r">reported</span> taken directly from a source; <span class="tag">derived</span> calculated from reported figures; <span class="tag">assumption</span> a modelling choice; <span class="tag">scenario</span> an illustrative future path. A claim-by-claim evidence register for this paper is kept in the repository (<a href="https://github.com/Ahmet-Selahaddin-Topbas/leargas-si/blob/main/research/AUDIT.md">AUDIT.md</a>).</p>
+
+<h2><span class="n">5</span>Evidence: where the wind goes</h2>
+<table>
+  <thead><tr><th>Indicator</th><th>Value</th><th>Status</th><th>Source</th></tr></thead>
+  <tbody>
+    <tr><td>Wind generated, all-island, 2025</td><td>13,675 GWh</td><td><span class="tag r">reported</span></td><td>EirGrid &amp; SONI (2026)</td></tr>
+    <tr><td>Wind dispatched down, all-island, 2025</td><td>2,139 GWh (13.4%)</td><td><span class="tag r">reported</span></td><td>EirGrid &amp; SONI (2026)</td></tr>
+    <tr><td>Ireland / Northern Ireland, 2025</td><td>11.4% (1,476 GWh) / 22.0% (663 GWh)</td><td><span class="tag r">reported</span></td><td>EirGrid &amp; SONI (2026)</td></tr>
+    <tr><td>Ireland, 2025: constraint / curtailment</td><td>≈6.7% / ≈4.8% of available wind</td><td><span class="tag">derived</span></td><td>EirGrid &amp; SONI (2026), from reported volumes</td></tr>
+    <tr><td>Ireland, 2024: curtailment from the high-frequency / minimum-generation category</td><td>≈605 GWh of ≈624 GWh curtailment (≈96%)</td><td><span class="tag">derived</span></td><td>EirGrid &amp; SONI (2025)</td></tr>
+    <tr><td>All-island, 2025: same category / SNSP category</td><td>≈597 GWh / ≈116 GWh of ≈714 GWh curtailment</td><td><span class="tag">derived</span></td><td>EirGrid &amp; SONI (2026)</td></tr>
+    <tr><td>Ireland, first half of 2026</td><td>13.2% dispatched down</td><td><span class="tag r">reported</span></td><td>EirGrid (2026b)</td></tr>
+  </tbody>
+</table>
+<p class="caption">Table 1. Wind dispatch-down on the island of Ireland. Derived shares are read from the reports' cause breakdowns and rounded.</p>
+<p>Two facts stand out. First, dispatch-down has two distinct parts: network constraints, a grid-capacity problem in particular areas, and curtailment, a system-wide operating problem. They have different remedies and should not be treated as one. Second, within curtailment, the dominant reason recorded by the operators is the high-frequency / minimum-generation category, not the SNSP limit: in 2024 about 96% of curtailment in Ireland, and in 2025 roughly five-sixths of all-island curtailment. These shares are approximate readings of the reports' figures, not a separately published statistic.</p>
+<h3>5.1 How the operating rules have moved</h3>
+<p>The rules are not static. The system is operated at a 75% SNSP limit, and EirGrid has studied and prepared a trial of 80% (EirGrid Group, 2025; EirGrid &amp; SONI, 2025b). On 7 April 2024 the minimum number of large conventional units required to run in Ireland fell from five to four, after a ten-month trial (EirGrid, 2024); the all-island requirement fell from eight to seven in the same step (EirGrid &amp; SONI, 2026). EirGrid has procured low-carbon inertia services, which it expects to allow the minimum number of units to be reduced further over time, and it is working towards operation at up to 95% SNSP (EirGrid, 2026b).</p>
+<h3>5.2 What the cost figures measure</h3>
+<p>The first version of this paper was titled “The €700M Paradox”. The figure came from a market analysis; its origin is the system operators' forecast of total network imperfections costs for 2025/26, €699.81 million, which the SEM Committee set, after adjustments, at €790.24 million (SEM Committee, 2025a, 2025b). For 2024/25 the approved figure was €567.21 million (SEM Committee, 2024), and for 2026/27 €793.23 million (SEM Committee, 2026b). These charges are largely driven by constraint and curtailment costs, but they also include other system costs and adjustments. They are not the value of the wind energy that is lost, and this version does not use them as such.</p>
+<table>
+  <thead><tr><th>Tariff year</th><th>Network imperfections charge</th><th>Status</th></tr></thead>
+  <tbody>
+    <tr><td>2024/25</td><td>€567.21M approved (TSO submission €592.02M)</td><td><span class="tag r">reported</span></td></tr>
+    <tr><td>2025/26</td><td>€790.24M approved (TSO forecast costs €699.81M plus adjustments)</td><td><span class="tag r">reported</span></td></tr>
+    <tr><td>2026/27</td><td>€793.23M approved</td><td><span class="tag r">reported</span></td></tr>
+  </tbody>
+</table>
+<p class="caption">Table 2. Single Electricity Market network imperfections charges. Sources: SEM Committee (2024, 2025a, 2025b, 2026b).</p>
+
+<h2><span class="n">6</span>Six-lens assessment</h2>
+<table>
+  <thead><tr><th>Lens</th><th>Question asked</th><th>Reading</th></tr></thead>
+  <tbody>
+    <tr><td>Technical</td><td>What physically limits non-synchronous output?</td><td>Frequency stability in a small island system with limited inertia. The SNSP limit and minimum units protect it. Both can be relaxed only as alternative sources of inertia, voltage support and fast frequency response come online (O'Sullivan et al., 2014; Milano et al., 2018).</td></tr>
+    <tr><td>Financial</td><td>Who bears the cost?</td><td>Generators lose output; consumers pay network imperfections charges (€790.24M for 2025/26). The capacity market also pays for firm capacity: the 2028/29 T-4 auction cleared at €149,960/MW/yr and the 2029/30 auction at €135,499.99/MW/yr (SEMO, 2024, 2026). How much of the imperfections charge is attributable to wind dispatch-down alone is not published as a single figure.</td></tr>
+    <tr><td>Political</td><td>Which institutions and rules decide the outcome?</td><td>The binding rules are operational policies of the system operators, approved through their roadmap, under oversight of the regulators (CRU and the Utility Regulator) and the SEM Committee. They can change faster than physical infrastructure, but each change needs studies and trials.</td></tr>
+    <tr><td>Ecological</td><td>What does dispatch-down do to emissions?</td><td>When dispatch-down coincides with conventional units running at minimum output, some fossil generation continues that wind could have displaced. The size of this effect depends on the counterfactual for each hour, so the emissions figure in Section 7 is an upper bound, not an estimate.</td></tr>
+    <tr><td>Social</td><td>Who is affected, and how?</td><td>Costs are recovered through tariffs paid by all consumers. Northern Ireland, with 22.0% wind dispatch-down in 2025, bears a markedly higher rate than Ireland, which raises a question of fairness within one system.</td></tr>
+    <tr><td>Exergetic</td><td>What quality of energy is involved?</td><td>Dispatched-down wind is never converted, so no exergy is destroyed; what is forgone is the opportunity to generate electricity, the highest-quality energy form, without fuel (Dincer &amp; Rosen, 2013). Exergy is destroyed only in fuel burned in hours when conventional generation actually runs in place of wind. The lens therefore sharpens the argument: the loss is of free, high-grade work, and it is avoidable by rule rather than by technology.</td></tr>
+  </tbody>
+</table>
+<p class="caption">Table 3. Six-lens reading of the case.</p>
+
+<h2><span class="n">7</span>Illustrative model: the value of wind dispatched down</h2>
+<div class="model">
+  <div class="head">Interactive calculation</div>
+  <div class="status">Status: illustrative calculation on stated assumptions, not a calibrated or validated model. Defaults reproduce the 2025 all-island figures.</div>
+  <p class="print-note">Printed values use the default settings. Change the inputs in the online version.</p>
+  <div class="controls">
+    <div class="ctl"><label for="avail">Available wind energy <output id="o-avail"></output></label><input id="avail" type="range" min="10" max="40" step="0.1" value="15.8"><small>TWh/yr · 15.8 TWh in 2025 (reported)</small></div>
+    <div class="ctl"><label for="rate">Dispatch-down rate <output id="o-rate"></output></label><input id="rate" type="range" min="2" max="30" step="0.1" value="13.4"><small>% of available wind · 13.4% in 2025 (reported)</small></div>
+    <div class="ctl"><label for="price">Value per MWh <output id="o-price"></output></label><input id="price" type="range" min="20" max="140" step="5" value="60"><small>€/MWh · assumption; dispatch-down hours are often low-price hours</small></div>
   </div>
-  <div class="audience-row">
-    <span class="aud-tag">EirGrid</span>
-    <span class="aud-tag">CRU</span>
-    <span class="aud-tag">SEAI</span>
-    <span class="aud-tag">DESNZ</span>
-    <span class="aud-tag">Beyond Fossil Fuels</span>
+  <div class="outs">
+    <div class="out"><b id="r-twh"></b><span>TWh of wind dispatched down per year</span></div>
+    <div class="out"><b id="r-val"></b><span>€ million per year, value of that energy at the chosen price</span></div>
+    <div class="out"><b id="r-hh"></b><span>household-equivalents of electricity (3,246 kWh/yr, CSO median 2024)</span></div>
+    <div class="out"><b id="r-co2"></b><span>kt CO₂ per year, upper bound if every MWh were replaced by gas at 0.37 t/MWh</span></div>
   </div>
+  <div class="chart" id="chart003"></div>
+  <p class="caption">Figure 1. Value of wind dispatched down, 2025–2030, under two illustrative scenarios (€ million/yr): available wind grows linearly to 30 TWh by 2030; the dispatch-down rate either rises to 20% (rules unchanged) or falls to 5% by 2028 (rules relaxed as planned). Both paths are scenarios, not forecasts.</p>
+</div>
+<p>At the defaults, about 2.1 TWh of wind is dispatched down each year, worth roughly €127 million at €60/MWh, an order of magnitude below the network imperfections charge. The gap is the point: the charge measures the system-wide cost of operating within the current limits, while the energy itself, valued at plausible prices, is a smaller sum. Both matter, but they answer different questions.</p>
+
+<h2><span class="n">8</span>Findings: the broken link</h2>
+<p>The symptom is a rising share of wind dispatched down. Following it back, the reported data separate two problems. Network constraints are a grid-capacity problem in particular areas, and are addressed by transmission investment. Curtailment is a system-wide problem, and its dominant recorded cause is the requirement to keep a minimum number of conventional units online, rather than the SNSP ceiling itself.</p>
+<div class="box"><b class="t">The broken link</b>An operating rule designed to keep a small island system stable, the minimum number of large conventional units, now binds more often than the resource, the wires or the SNSP limit. It stays in place because the alternative sources of stability that would let it be relaxed are still being procured and proven. The value is discarded not by accident but by design.</div>
+<p>This finding refines the first version of the paper, which presented “the SNSP cap” as the binding constraint. SNSP and minimum units are linked parts of the same stability envelope, but the data point to minimum units as the larger lever.</p>
+
+<h2><span class="n">9</span>Implications</h2>
+<h3>9.1 Levers that already exist</h3>
+<ul>
+  <li><b>Continue reducing the minimum number of units</b> as low-carbon inertia services come online. This is part of the system operators' published roadmap (EirGrid &amp; SONI, 2025b; EirGrid, 2026b).</li>
+  <li><b>Complete the 80% SNSP trial</b> and publish a schedule for further steps, linked to the commissioning of grid-forming and inertia services.</li>
+  <li><b>Separate constraint and curtailment in public reporting of costs</b>, so that the cost of operating rules can be distinguished from the cost of network limits. The SEM Committee has already asked the system operators to improve the quality of their reporting on constraints and curtailment (SEM Committee, 2026a).</li>
+  <li><b>Interconnection.</b> The 700 MW Celtic Interconnector to France is expected in commercial operation in the fourth quarter of 2028 (EirGrid, 2026a); Newbery (2021) estimates its effect on curtailment as smaller than raising SNSP.</li>
+</ul>
+<h3>9.2 Proposals, not existing instruments</h3>
+<p>Changes to the capacity market so that it rewards flexibility and low-carbon inertia rather than conventional availability alone would be a policy change for the SEM Committee and would need state-aid approval. This paper names it as a direction for further research, not as an available lever.</p>
+<h3>9.3 Second-order effects</h3>
+<ul>
+  <li><b>System security.</b> Fewer synchronous units means less inertia and short-circuit strength. Relaxing the rules faster than replacement services are proven would trade wasted wind for a higher risk of frequency events.</li>
+  <li><b>Capacity costs.</b> Conventional units that run fewer hours earn less from energy and may need more from capacity payments to stay available, shifting cost rather than removing it.</li>
+  <li><b>Cross-border dependence.</b> Exporting surplus wind relies on neighbouring systems' conditions; interconnection relieves the problem only when the other side can absorb the energy.</li>
+  <li><b>Distribution of cost.</b> Compensating generators for dispatch-down would move costs to consumers; not compensating them raises the cost of future renewable auctions.</li>
+</ul>
+
+<h2><span class="n">10</span>Limitations and further research</h2>
+<p>This is a desk-based case study. The cause shares in Table 1 are approximate readings of the operators' figures, not separately published statistics. The model values energy at a single assumed price, while dispatch-down occurs disproportionately in low-price hours; an hourly analysis with Single Electricity Market price and dispatch data would give a defensible value. The emissions figure is an upper bound. The paper does not model system stability and cannot say how fast the operating rules can safely be relaxed; that requires the system operators' engineering studies. A stronger case study would add interviews with the system operators and regulators and an hourly decomposition of dispatch-down by cause.</p>
+
+<h2><span class="n">11</span>Conclusion</h2>
+<p>Ireland does not lack wind, and in most hours it does not lack wires. It discards a growing share of the wind it has because the rules that keep a small synchronous system stable bind before the resource does. The most important of those rules today is the minimum number of conventional units online. The way out is already on the system operators' roadmap; the question is pace, and the discipline to manage the second-order effects that a faster pace would bring.</p>
+
+<h2>References</h2>
+<div class="refs">
+<p>Bird, L., Lew, D., Milligan, M., Carlini, E. M., Estanqueiro, A., Flynn, D., Gomez-Lazaro, E., Holttinen, H., Menemenlis, N., Orths, A., Eriksen, P. B., Smith, J. C., Soder, L., Sorensen, P., Altiparmakis, A., Yasuda, Y., &amp; Miller, J. (2016). Wind and solar energy curtailment: A review of international experience. <em>Renewable and Sustainable Energy Reviews, 65</em>, 577–586. https://doi.org/10.1016/j.rser.2016.06.082</p>
+<p>Dincer, I., &amp; Rosen, M. A. (2013). <em>Exergy: Energy, environment and sustainable development</em> (2nd ed.). Elsevier.</p>
+<p>EirGrid. (2024, April 11). <em>Number of large fossil-fuel generators that must operate on Ireland's grid reduced</em>. https://www.eirgrid.ie/news/number-large-fossil-fuel-generators-must-operate-irelands-grid-reduced</p>
+<p>EirGrid. (2026a). <em>Celtic Interconnector</em> [Project page]. https://www.eirgrid.ie/celticinterconnector</p>
+<p>EirGrid. (2026b, July 28). <em>EirGrid statement on renewable integration and dispatch down</em>. https://www.eirgrid.ie/news/eirgrid-statement-renewable-integration-and-dispatch-down</p>
+<p>EirGrid &amp; SONI. (2025). <em>Annual renewable energy constraint and curtailment report 2024</em>. https://cms.eirgrid.ie/sites/default/files/publications/Annual-Renewable-Constraint-and-Curtailment-Report-2024-V1.0.pdf</p>
+<p>EirGrid &amp; SONI. (2025b). <em>Operational policy roadmap 2025–2035</em>. https://cms.eirgrid.ie/operational-policy-roadmap-2025-2035</p>
+<p>EirGrid &amp; SONI. (2026). <em>Annual renewable energy constraint and curtailment report 2025</em>. https://cms.eirgrid.ie/sites/default/files/publications/Annual-Renewable-Constraint-and-Curtailment-Report-2025-V1.0.pdf</p>
+<p>EirGrid Group. (2025, June 11). <em>EirGrid Group publishes its 2024 annual report</em>. https://www.eirgrid.ie/news/eirgrid-group-publishes-its-2024-annual-report</p>
+<p>Milano, F., Dörfler, F., Hug, G., Hill, D. J., &amp; Verbič, G. (2018). Foundations and challenges of low-inertia systems. In <em>2018 Power Systems Computation Conference (PSCC)</em>. https://doi.org/10.23919/PSCC.2018.8450880</p>
+<p>Newbery, D. (2021). National energy and climate plans for the island of Ireland: Wind curtailment, interconnectors and storage. <em>Energy Policy, 158</em>, 112513. https://doi.org/10.1016/j.enpol.2021.112513</p>
+<p>O'Sullivan, J., Rogers, A., Flynn, D., Smith, P., Mullane, A., &amp; O'Malley, M. (2014). Studying the maximum instantaneous non-synchronous generation in an island system—Frequency stability challenges in Ireland. <em>IEEE Transactions on Power Systems, 29</em>(6), 2943–2951. https://doi.org/10.1109/TPWRS.2014.2316974</p>
+<p>SEAI. (2025). <em>Energy in Ireland 2025</em>. Sustainable Energy Authority of Ireland. https://www.seai.ie/data-and-insights/seai-statistics/key-publications/energy-in-ireland</p>
+<p>SEM Committee. (2024). <em>Imperfections charges October 2024 – September 2025: Decision paper</em> (SEM-24-064). https://www.semcommittee.com</p>
+<p>SEM Committee. (2025a). <em>Imperfections charges October 2025 – September 2026: Consultation paper</em> (SEM-25-028). https://www.semcommittee.com</p>
+<p>SEM Committee. (2025b). <em>Network imperfections charges October 2025 – September 2026: Decision paper</em> (SEM-25-053). https://www.semcommittee.com</p>
+<p>SEM Committee. (2026a). <em>Network imperfections charges October 2026 – September 2027: Consultation paper</em> (SEM-26-29). https://www.semcommittee.com</p>
+<p>SEM Committee. (2026b). <em>Network imperfections charges October 2026 – September 2027: Decision paper</em> (SEM-26-46). https://www.semcommittee.com</p>
+<p>SEMO. (2024). <em>2028/2029 T-4 capacity auction: Provisional capacity auction results</em>. https://sem-o.com/documents/general-publications/PCAR2829T-4-report.pdf</p>
+<p>SEMO. (2026). <em>2029/2030 T-4 capacity auction: Provisional capacity auction results</em>. https://www.sem-o.com</p>
 </div>
 
-<!-- SERIES NAV -->
-<div class="series-label">Léargas SI · Published Series</div>
-<div class="series-nav">
-  <a class="series-item" href="./">← Series overview</a>
-  <a class="series-item" href="TOPBASCH_Lab001_Thermal_Infrastructure.html">001 · Thermal Infrastructure as Settlement Policy</a>
-  <a class="series-item" href="TOPBASCH_Lab002_Hornsea3_BA_Enhanced.html">002 · Stranded Watts — Hornsea 3</a>
-  <span class="series-item active">003 · The €700M Paradox · This document</span>
+<h2>Appendix A. Model equations</h2>
+<div class="appendix">
+<span class="eq">E_dd [TWh] = E_available × r_dd</span>
+<span class="eq">V [€M] = E_dd [TWh] × p [€/MWh]</span>
+<span class="eq">Households = E_dd × 10⁹ / 3,246 kWh &nbsp;&nbsp; CO₂_max [kt] = E_dd × 10⁶ × 0.37 / 10³</span>
+<p>Scenario paths: E_available grows linearly from the chosen value to 30 TWh in 2030. Rules unchanged: r_dd rises linearly to 20% by 2030. Rules relaxed: r_dd falls linearly to 5% by 2028 and stays there. Both paths are illustrative.</p>
+</div>
+<h2>Appendix B. Revision note</h2>
+<div class="appendix">
+<p>Version 2.0 (26 December 2026) replaces the May 2026 paper “The €700M Paradox” and its December 2026 correction note. Main changes: new title and research question; the €700M figure identified as the operators' forecast of total network imperfections costs and no longer used as the value of wind lost; the binding constraint located in minimum units rather than the SNSP limit; dated history of the operating rules; corrected figures from primary sources; precise exergetic language; a model that values only the energy dispatched down, with the unsupported capital-cost “payback” removed; levers separated from proposals; second-order effects added. Earlier versions are kept in the repository archive. The full change record is in <a href="https://github.com/Ahmet-Selahaddin-Topbas/leargas-si/blob/main/research/AUDIT.md">AUDIT.md</a>.</p>
 </div>
 
-<!-- ── CORRECTION NOTE (December 2026) ── -->
-<div class="correction-note" style="border:1px solid #c9a227;border-left:4px solid #c9a227;background:#fbf6e6;padding:1.25rem 1.5rem;margin:0 0 2rem;font-family:var(--ui, sans-serif);font-size:14px;line-height:1.6;color:#2b2b2b">
-  <div style="font-family:var(--mono, monospace);font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#7a5c00;margin-bottom:0.5rem">Correction note · December 2026</div>
-  <p style="margin:0 0 0.6rem">This paper was first published in May 2026 and checked again in December 2026. The text is kept as published; the corrections are listed here, and the model has been corrected. The May 2026 version is kept in the <a href="https://github.com/Ahmet-Selahaddin-Topbas/leargas-si/tree/main/archive/2026-05-published">repository archive</a>, and the method is explained in the <a href="https://github.com/Ahmet-Selahaddin-Topbas/leargas-si/blob/main/METHOD.md">method note</a>.</p>
-  <ol style="margin:0;padding-left:1.25rem">
-    <li style="margin-bottom:0.35rem"><strong>What €700M measures.</strong> The headline figure is cited from a market analysis (Modo Energy, 2026) and refers to curtailment-related system costs, which are broader than the value of the wind energy itself. Official Single Electricity Market figures for network constraint costs ("network imperfections") were €592M for 2024/25 and €790M approved for 2025/26. This paper's model values only the wind energy dispatched down: at €60/MWh that is about €120–130M a year. The model's labels now say so.</li>
-    <li style="margin-bottom:0.35rem"><strong>Wind volumes.</strong> In 2025, 13.7 TWh of wind was generated across the island and 2.1 TWh was dispatched down (13.4%; 11.4% in the Republic of Ireland), per EirGrid's 2025 constraint and curtailment report. The model's default changed from "18.5 TWh generated" to 15.8 TWh of available wind and a 13% dispatch-down rate.</li>
-    <li style="margin-bottom:0.35rem"><strong>Chart.</strong> The 2024–2029 values in the chart were typed in, not computed. The chart now computes 2025–2030 from the paper's own scenarios: wind grows to 30 TWh by 2030, and dispatch-down rises to 20% (business as usual) or falls to 5% by 2028 (GFM accelerated).</li>
-    <li style="margin-bottom:0.35rem"><strong>Earlier-year cost.</strong> The paper uses both €450M and €567M for the earlier year; the cited source gives €567M for 2024/25.</li>
-    <li style="margin-bottom:0.35rem"><strong>Minimum units.</strong> The text mixes eight, seven and five units. EirGrid reduced the minimum number of large conventional units required to run in Ireland from five to four at the end of 2024.</li>
-    <li style="margin-bottom:0.35rem"><strong>SNSP and the 96%.</strong> The paper's own finding is that 96% of curtailment in the Republic in 2024 came from the minimum-units requirement, not from the SNSP limit itself. Read "the SNSP cap" in the title and text as the set of operating rules around it.</li>
-    <li style="margin-bottom:0.35rem"><strong>Levers.</strong> Section 4 is headed "Three Levers" and lists four.</li>
-    <li style="margin-bottom:0.35rem"><strong>Source label.</strong> The statistic card citing "EirGrid Annual Report 2025 [2]" points to a secondary summary; the primary source is EirGrid's Annual Renewable Energy Constraint and Curtailment Report 2025.</li>
-  </ol>
+<div class="foot"><span>Léargas SI · Working Paper 003 · v2.0, December 2026</span><span>TOPBASCH Systems Lab · TB-R01</span></div>
 </div>
-
-<!-- METHOD BOX -->
-<div class="method-box">
-  <h3>About Léargas SI — methodological note</h3>
-  <p>Léargas SI (Systems Intelligence) is a domain-specific analytical framework built on the foundation of the PESTLE methodology — refining it for energy system analysis. Where PESTLE applies six generic dimensions, Léargas SI replaces the Economic and Environmental lenses with a domain-calibrated <strong>Exergetic lens</strong>: evaluating not just energy quantity but thermodynamic quality, grade, and recovery potential.</p>
-  <p>The six lenses — Technical, Financial, Political, Ecological, Social, Exergetic — retain PESTLE's structural familiarity while enabling analytically precise evaluation of energy infrastructure decisions. This whitepaper is the third published application of Léargas SI v2, following the Ireland Data Centre case (001) and the Hornsea 3 grid connection crisis (002).</p>
-</div>
-
-<!-- SERIES TRIANGLE -->
-<div class="section">
-  <div class="section-num">Series Context</div>
-  <h2>The Léargas SI Triangle</h2>
-  <p>These three case studies are not independent. They map three distinct modes of systemic value destruction in energy infrastructure — and together define a diagnostic triangle for energy transition failure.</p>
-  <div class="triangle-box">
-    <div class="triangle-cell">
-      <div class="triangle-num">001 · Ireland</div>
-      <div class="triangle-title">Value not captured</div>
-      <div class="triangle-desc">Data centre waste heat expelled to atmosphere. Infrastructure misallocation: thermal energy at the wrong address.</div>
-    </div>
-    <div class="triangle-cell">
-      <div class="triangle-num">002 · UK</div>
-      <div class="triangle-title">Value can't enter</div>
-      <div class="triangle-desc">Hornsea 3 wind farm complete, grid connection missing. Physical bottleneck converts ready generation into stranded asset.</div>
-    </div>
-    <div class="triangle-cell active">
-      <div class="triangle-num">003 · Ireland ◀ This paper</div>
-      <div class="triangle-title">Value destroyed by design</div>
-      <div class="triangle-desc">Wind energy generated, system cap reached, turbines switched off while gas plants run. Market design failure at scale.</div>
-    </div>
-  </div>
-</div>
-
-<!-- SECTION 1 -->
-<div class="section">
-  <div class="section-num">Section 1</div>
-  <h2>The Paradox</h2>
-
-  <p>Ireland is among the windiest countries in Europe — and among the most aggressive in its renewable electricity targets. The Climate Action Plan mandates 80% renewable electricity by 2030, up from approximately 42% in 2023. The physical resource is not the constraint. The system is.</p>
-
-  <div class="data-row">
-    <div class="data-cell">
-      <div class="data-num red">€700M</div>
-      <div class="data-label">Projected curtailment cost 2025/26</div>
-      <div class="data-src">Modo Energy, 2026 [1]</div>
-    </div>
-    <div class="data-cell">
-      <div class="data-num red">11.3%</div>
-      <div class="data-label">Wind dispatch-down rate, Republic of Ireland, 2025</div>
-      <div class="data-src">EirGrid Annual Report 2025 [2]</div>
-    </div>
-    <div class="data-cell">
-      <div class="data-num">75%</div>
-      <div class="data-label">SNSP limit — share of generation from non-synchronous sources</div>
-      <div class="data-src">EirGrid SNSP Policy [3]</div>
-    </div>
-  </div>
-
-  <p>The System Non-Synchronous Penetration (SNSP) limit defines the maximum share of electricity that can be generated by non-synchronous sources — wind, solar, and HVDC interconnector imports — at any moment. When this ceiling is reached, EirGrid must curtail renewable output and maintain conventional synchronous generators online to provide system inertia.</p>
-
-  <div class="pullquote">
-    In 2024, <em>96% of all curtailment in the Republic of Ireland</em> was caused by the minimum conventional generation requirement — not by transmission constraints, not by excess supply, but by the system's own operating rules forcing fossil fuel generators to run.
-    <br><br>
-    <small style="font-size:13px; font-style:normal; color: var(--ink-3);">Source: EirGrid Annual Renewable Energy Constraint and Curtailment Report 2024 [3]</small>
-  </div>
-
-  <p>This is not a technology failure. Ireland's wind farms are operational. Its grid is connected. The constraint is institutional: a system operating rule — the SNSP cap — is converting available clean energy into waste while simultaneously paying fossil fuel operators to remain online. The cost of this arrangement is projected to reach €700 million in 2025/26.</p>
-</div>
-
-<!-- SECTION 2 -->
-<div class="section">
-  <div class="section-num">Section 2</div>
-  <h2>The Mechanism: Why the Cap Exists and Why It Is Now a Liability</h2>
-
-  <h3>The original rationale</h3>
-  <p>The SNSP limit was designed to protect grid frequency stability. Synchronous generators — gas turbines, large steam units — provide physical inertia: their rotating mass resists frequency deviations. Wind turbines and solar inverters do not share this property. As their share of generation rises, the grid's inherent frequency response degrades, increasing the risk of cascading failure during sudden supply or demand changes.</p>
-
-  <p>When the SNSP cap was introduced and progressively raised to 75%, it represented genuine engineering leadership: Ireland became one of the highest-penetration non-synchronous grids in the world. But the architecture supporting that limit — requiring a minimum number of conventional synchronous units online at all times — was designed for a system with far less renewable capacity than Ireland now operates.</p>
-
-  <h3>Why the architecture is now the problem</h3>
-  <p>EirGrid currently requires a minimum of seven large conventional generators to be online across the island at all times. This minimum generation floor creates a structural floor on fossil fuel dispatch — regardless of renewable availability. When wind output is high and demand is low (typically at night, and increasingly during the day), the system reaches its SNSP ceiling with conventional generators still running at minimum output. Renewables are curtailed to maintain the balance.</p>
-
-  <div class="insight">
-    The paradox is architectural: <em>the safety mechanism designed to enable high renewable penetration is now the binding constraint on further penetration.</em> Ireland has outgrown the operating envelope its own grid rules were designed for — and the rules have not kept pace.
-  </div>
-
-  <h3>The Grid-Forming connection</h3>
-  <p>EirGrid's Grid-Forming (GFM) Strategy — published in 2024 — directly addresses this architecture. Grid-forming inverters can provide synthetic inertia, enabling the SNSP limit to be raised toward 95% without requiring conventional synchronous generators as the stability backstop. The strategy is correctly diagnosed. The implementation timeline is the gap: GFM deployment at the scale required to raise the SNSP limit to 95% is a multi-year infrastructure programme, while curtailment costs compound annually.</p>
-</div>
-
-<!-- SECTION 3 -->
-<div class="section">
-  <div class="section-num">Section 3</div>
-  <h2>Six-Lens Assessment — Léargas SI v2</h2>
-
-  <table class="lens-table">
-    <thead><tr><th>Lens</th><th>Analysis</th></tr></thead>
-    <tbody>
-      <tr>
-        <td>Technical</td>
-        <td>
-          The SNSP limit at 75% is a technically sound response to synchronous inertia requirements — but it was calibrated for a system with lower renewable penetration. The pathway to 95% SNSP requires three parallel interventions: grid-forming inverter deployment at scale, reduction in minimum conventional generation requirements (trials underway to reduce from 8 to 7 units, targeting further reductions), and expanded battery storage providing fast frequency response as a substitute for synchronous inertia. Each of these is technically proven; the constraint is deployment pace versus curtailment cost accumulation.
-          <div class="lens-detail">Key variable: GFM inverter procurement and commissioning timeline versus annual €700M curtailment cost trajectory.</div>
-        </td>
-      </tr>
-      <tr>
-        <td>Financial</td>
-        <td>
-          Curtailment costs in Ireland have escalated from approximately €450M in 2024 to a projected €700M in 2025/26 — a 56% increase in one year. Over a five-year horizon at current trajectory, cumulative curtailment costs exceed €3.5 billion. By contrast, the capital cost of grid-forming inverter deployment and the synchronous condenser programme required to raise SNSP to 95% is estimated in the hundreds of millions — a fraction of the curtailment cost it would avoid. The financial case for accelerated GFM deployment is unambiguous on a net present value basis. The barrier is institutional: capital budgets are annual, while curtailment costs accumulate across decades.
-          <div class="lens-detail">Additionally: Ireland's Capacity Remuneration Mechanism cleared at €150,000/MW for 2028/29 delivery — the system is paying for the capacity it simultaneously curtails.</div>
-        </td>
-      </tr>
-      <tr>
-        <td>Political</td>
-        <td>
-          Ireland's Climate Action Plan mandates 80% renewable electricity by 2030. The current curtailment trajectory — reaching 50% of available wind output by 2030 if unaddressed — is arithmetically incompatible with this target. Every percentage point of curtailment reduces the effective contribution of installed renewable capacity, requiring additional capacity to compensate. The political exposure is significant: Ireland risks missing its own legislated climate targets not because it failed to build wind farms, but because it failed to reform the operating rules governing them. The SNSP cap is a regulatory constraint, not a physical one — it can be changed faster than infrastructure can be built.
-        </td>
-      </tr>
-      <tr>
-        <td>Ecological</td>
-        <td>
-          Each GWh of curtailed wind energy is replaced by fossil fuel generation from the minimum generation fleet. In 2025, 11.3% of available wind in the Republic was dispatched down — approximately 2.1 TWh across the island. At a gas plant heat rate and standard emissions factor, this represents several hundred thousand tonnes of avoidable CO₂ annually. Curtailment is not a zero-carbon event: it is a substitution event in which clean generation is replaced by fossil generation. The ecological cost of the SNSP cap is therefore double — lost clean energy and additional emissions from the gas plants kept online to enforce it.
-          <div class="lens-detail">IIEA modelling suggests curtailment could reach 50% of wind output by 2030 at current trajectory, effectively halving the decarbonisation value of Ireland's offshore wind programme. [5]</div>
-        </td>
-      </tr>
-      <tr>
-        <td>Social</td>
-        <td>
-          Curtailment costs are socialised through electricity bills. The Capacity Remuneration Mechanism — which pays conventional generators to remain available, including during curtailment events — will add over €7 billion to Irish energy bills between 2018 and 2037, with the data centre demand surge potentially extending this burden. Irish household electricity bills have already increased by over €600 per year since 2020. The SNSP cap is not an abstract engineering parameter: it is a cost mechanism that transfers wealth from electricity consumers to fossil fuel operators in exchange for inertia that could increasingly be provided by grid-forming inverters and storage.
-        </td>
-      </tr>
-      <tr>
-        <td>Exergetic</td>
-        <td>
-          This is the Léargas SI differentiator. Wind energy at point of curtailment is high-exergy electricity — maximum thermodynamic quality, directly usable without conversion losses. When it is curtailed, its exergetic value is destroyed entirely. The gas generation that replaces it converts chemical exergy (fuel) to electrical exergy at approximately 50% thermal efficiency, destroying the remainder. The net exergetic loss of each curtailment event is therefore: the full electrical exergy of the curtailed wind, plus the exergy destruction of the replacement gas combustion. This is not merely a financial loss — it is a thermodynamic loss that cannot be recovered. Every hour of curtailment under the SNSP cap represents irreversible destruction of high-quality energy that the Irish wind resource took no fuel to produce.
-          <div class="lens-detail">Exergetic framing distinguishes "wasted energy" from "destroyed energy." Curtailment is the latter — it cannot be stored or recovered after the fact.</div>
-        </td>
-      </tr>
-    </tbody>
-  </table>
-</div>
-
-<!-- SECTION 3b — MODEL -->
-<div class="section">
-  <div class="section-num">Section 3b</div>
-  <h2>Cost Quantification — Live Model</h2>
-  <p>The model below calculates the annual and cumulative cost of curtailment under adjustable assumptions. All parameters are sourced and visible. The base case reflects EirGrid's 2025 reported figures.</p>
-
-  <div class="model-section">
-    <div class="model-eyebrow">Interactive simulation · adjust parameters to test sensitivity</div>
-    <div class="model-title">SNSP Curtailment Cost Model — Ireland (All-Island)</div>
-    <div class="model-sub">Léargas SI · Section 3b · TOPBASCH-BA-003 · May 2026 · corrected December 2026</div>
-
-    <div class="badge-row">
-      <span class="badge badge-v">✓ 13.4% all-island wind dispatch-down 2025 · EirGrid</span>
-      <span class="badge badge-v">✓ 15.8 TWh available wind 2025 · EirGrid</span>
-      <span class="badge badge-v">~ €60/MWh value reference · adjustable</span>
-      <span class="badge badge-a">~ Curtailment rate · adjustable</span>
-      <span class="badge badge-a">~ Wind generation · adjustable</span>
-      <span class="badge badge-a">~ Cost per MWh · adjustable</span>
-    </div>
-
-    <div class="controls-grid">
-      <div>
-        <div class="ctrl-label">Wind dispatch-down rate</div>
-        <div class="ctrl-val" id="dd-display">13%</div>
-        <input type="range" min="5" max="30" value="13" step="1" id="dd-slider" aria-label="Dispatch down rate slider">
-        <div class="ctrl-range-labels"><span>5% low</span><span>30% high (NI 2025)</span></div>
-      </div>
-      <div>
-        <div class="ctrl-label">Available wind energy (TWh / year)</div>
-        <div class="ctrl-val" id="gen-display">15.8 TWh</div>
-        <input type="range" min="100" max="400" value="158" step="1" id="gen-slider" aria-label="Wind generation slider">
-        <div class="ctrl-range-labels"><span>10 TWh now</span><span>40 TWh 2030 target</span></div>
-      </div>
-      <div>
-        <div class="ctrl-label">Value per MWh dispatched down (€/MWh)</div>
-        <div class="ctrl-val" id="cost-display">€60</div>
-        <input type="range" min="40" max="120" value="60" step="5" id="cost-slider" aria-label="Cost per MWh slider">
-        <div class="ctrl-range-labels"><span>€40 low</span><span>€120 high</span></div>
-      </div>
-    </div>
-
-    <div class="metrics-grid">
-      <div class="metric">
-        <div class="metric-label">Wind curtailed</div>
-        <div class="metric-val" id="m-twh">—</div>
-        <div class="metric-unit">TWh / year</div>
-      </div>
-      <div class="metric danger">
-        <div class="metric-label">Value of wind dispatched down</div>
-        <div class="metric-val red" id="m-annual">—</div>
-        <div class="metric-unit">€ million / year</div>
-      </div>
-      <div class="metric danger">
-        <div class="metric-label">5-year cumulative</div>
-        <div class="metric-val red" id="m-5yr">—</div>
-        <div class="metric-unit">€ billion (undiscounted)</div>
-      </div>
-    </div>
-    <div class="metrics-grid">
-      <div class="metric">
-        <div class="metric-label">Homes equivalent lost</div>
-        <div class="metric-val" id="m-homes">—</div>
-        <div class="metric-unit">at 4,200 kWh/yr (elec. only)</div>
-      </div>
-      <div class="metric primary">
-        <div class="metric-label">CO₂ equivalent</div>
-        <div class="metric-val" id="m-co2">—</div>
-        <div class="metric-unit">kt CO₂ (replaced by gas at 400g/kWh)</div>
-      </div>
-      <div class="metric primary">
-        <div class="metric-label">GFM payback signal</div>
-        <div class="metric-val" id="m-payback">—</div>
-        <div class="metric-unit">yrs to recover €500M GFM capex</div>
-      </div>
-    </div>
-
-    <div class="chart-section">
-      <div class="chart-title">Value of wind dispatched down, 2025–2030 — two paths (€M/yr)</div>
-      <div class="chart-wrap">
-        <canvas id="traj-chart" role="img" aria-label="Bar chart showing curtailment cost trajectory from 2024 to 2030">Computed from the paper's scenarios: wind grows to 30 TWh by 2030; dispatch-down rises to 20% (business as usual) or falls to 5% by 2028 (GFM accelerated).</canvas>
-      </div>
-    </div>
-
-    <div class="scenario-box">
-      <div class="scenario-header">Scenario comparison — fixed parameters, three policy paths</div>
-      <div class="scenario-row">
-        <div class="scenario-cell"><span class="scenario-name">Business as usual</span></div>
-        <div class="scenario-cell"><span class="scenario-val" id="s-bau">—</span></div>
-        <div class="scenario-cell"><span class="scenario-desc">SNSP stays at 75%, wind grows to 30 TWh by 2030. Curtailment rate rises to ~20%.</span></div>
-      </div>
-      <div class="scenario-row">
-        <div class="scenario-cell"><span class="scenario-name">GFM accelerated</span></div>
-        <div class="scenario-cell"><span class="scenario-val" id="s-gfm">—</span></div>
-        <div class="scenario-cell"><span class="scenario-desc">SNSP raised to 90% by 2028 via GFM deployment. Curtailment rate falls to ~5%. Wind grows to 30 TWh.</span></div>
-      </div>
-      <div class="scenario-row">
-        <div class="scenario-cell"><span class="scenario-name">Full reform</span></div>
-        <div class="scenario-cell"><span class="scenario-val" id="s-full">—</span></div>
-        <div class="scenario-cell"><span class="scenario-desc">SNSP at 95%, minimum gen floor removed, storage providing inertia. Curtailment approaches 2%. Wind 30 TWh.</span></div>
-      </div>
-    </div>
-
-    <div class="assumptions">
-      <div class="assumptions-header">Assumption transparency — all sources cited</div>
-      <div class="assumption-row"><span class="assumption-key">Wind dispatch-down rate baseline</span><span class="assumption-src">13.4% all-island 2025 (Republic of Ireland 11.4%) · EirGrid Annual Renewable Energy Constraint and Curtailment Report 2025</span></div>
-      <div class="assumption-row"><span class="assumption-key">All-island available wind 2025</span><span class="assumption-src">15.8 TWh (13.7 TWh generated + 2.1 TWh dispatched down) · EirGrid 2025 report</span></div>
-      <div class="assumption-row"><span class="assumption-key">Curtailment cost reference</span><span class="assumption-src">€567M actual 2024/25 → €700M projected 2025/26 · Modo Energy [1]</span></div>
-      <div class="assumption-row"><span class="assumption-key">Electricity demand per household</span><span class="assumption-src">4,200 kWh/yr electrical only · SEAI Residential Stats</span></div>
-      <div class="assumption-row"><span class="assumption-key">Gas replacement emissions factor</span><span class="assumption-src">400 g CO₂/kWh · CCGT average · SEAI [4]</span></div>
-      <div class="assumption-row"><span class="assumption-key">GFM capex reference</span><span class="assumption-src">€500M indicative · EirGrid GFM Strategy 2024 [6]</span></div>
-    </div>
-  </div>
-
-  <p style="font-size:13px; color: var(--ink-3); font-family: var(--ui); margin-top: 1rem;"><em>Model boundary:</em> Curtailment costs are estimated from dispatch-down volume and market price references. Actual curtailment payment mechanisms in the Single Electricity Market involve constraint payments, capacity payments, and balancing costs — the model uses a simplified €/MWh proxy. A full regulatory cost model would require SEM dispatch data.</p>
-</div>
-
-<div class="rule"></div>
-
-<!-- SECTION 4 -->
-<div class="section">
-  <div class="section-num">Section 4</div>
-  <h2>The Regulatory Pathway — Three Levers</h2>
-
-  <p>The SNSP paradox is not a physical constraint — it is a regulatory one. The tools to address it exist within current institutional mandates. Three levers are available without new legislation:</p>
-
-  <div class="policy-grid">
-    <div class="policy-cell">
-      <div class="policy-org">Lever 1 · EirGrid</div>
-      <p class="policy-desc">Accelerate Grid-Forming inverter procurement and synchronous condenser deployment. Raise SNSP operational limit from 75% to 85% by 2027 as GFM capacity comes online — as already outlined in the GFM Strategy. Each percentage point increase in the SNSP limit expands the renewable absorption window and directly reduces curtailment hours.</p>
-    </div>
-    <div class="policy-cell">
-      <div class="policy-org">Lever 2 · CRU</div>
-      <p class="policy-desc">Reform the Capacity Remuneration Mechanism to apply derating factors to conventional generators during periods of high renewable availability. Reduce the incentive for fossil generators to remain online when wind could meet demand. The 2028 CRM renewal with the European Commission is the natural policy window — the regulatory framework must be redesigned before that deadline.</p>
-    </div>
-    <div class="policy-cell">
-      <div class="policy-org">Lever 3 · EirGrid / SONI</div>
-      <p class="policy-desc">Reduce the minimum conventional generation requirement from 7 units to 5 — trials for the 7-unit floor are already underway as of April 2024. Each unit removed from the minimum generation floor creates additional headroom for renewable penetration during low-demand periods, directly targeting the 96% of curtailment attributable to this requirement.</p>
-    </div>
-    <div class="policy-cell">
-      <div class="policy-org">Lever 4 · Celtic Interconnector</div>
-      <p class="policy-desc">The 700 MW Ireland–France HVDC interconnector (EirGrid project, operational target 2027) provides an export route for curtailed renewable energy during high-wind periods. Excess wind that would otherwise be dispatched down can instead be exported. The interconnector is also a GFM-adjacent tool: HVDC systems with grid-forming capability contribute to synthetic inertia.</p>
-    </div>
-  </div>
-</div>
-
-<!-- SECTION 5 -->
-<div class="section">
-  <div class="section-num">Section 5</div>
-  <h2>Scope and Limitations</h2>
-  <div class="scope-box">
-    <h3>What this paper claims — and does not claim</h3>
-    <div class="scope-item"><span class="scope-marker">✓</span><span>The annual cost of curtailment under the SNSP cap (€567M actual 2024/25, €700M projected 2025/26) is quantified from verified market sources and represents a structural rather than cyclical cost.</span></div>
-    <div class="scope-item"><span class="scope-marker">✓</span><span>96% of curtailment in Ireland in 2024 was attributable to the minimum conventional generation requirement — not to transmission constraints or SNSP itself. This is a regulatory design feature, not a physical limit.</span></div>
-    <div class="scope-item"><span class="scope-marker">✓</span><span>The financial case for accelerated GFM deployment is positive on a net present value basis at the curtailment cost trajectory observed. This is a tractable conclusion from publicly available figures.</span></div>
-    <div class="scope-item"><span class="scope-marker">○</span><span>This paper does not model the full SEM dispatch mechanism or the precise regulatory structure of curtailment payments. Cost figures are indicative, not tariff-precise.</span></div>
-    <div class="scope-item"><span class="scope-marker">○</span><span>GFM deployment timelines and costs are drawn from EirGrid's published strategy — actual procurement and commissioning paths may differ.</span></div>
-    <div class="scope-item"><span class="scope-marker">○</span><span>The exergetic analysis is conceptual rather than thermodynamically quantified. A full exergy accounting would require hourly dispatch data and fuel composition data for replaced generation.</span></div>
-  </div>
-</div>
-
-<!-- SECTION 6 -->
-<div class="section">
-  <div class="section-num">Section 6</div>
-  <h2>Recommended Next Step</h2>
-
-  <p>The financial arithmetic is clear: Ireland is spending approximately €700 million per year to enforce an operating rule that was designed to enable renewable penetration but is now limiting it. The GFM Strategy correctly identifies the solution. The gap is urgency — the strategy is calibrated to a multi-year deployment horizon while curtailment costs accumulate annually.</p>
-
-  <p>Three actions within current institutional mandates would begin to close this gap:</p>
-  <p>— CRU to publish a curtailment cost trajectory forecast alongside the 2028 CRM renewal consultation, making the financial exposure of the status quo explicit in the regulatory record<br>
-  — EirGrid to publish a binding SNSP escalation schedule linked to GFM commissioning milestones, creating accountability for the reform timeline<br>
-  — DESNZ and DECC to jointly commission a cross-jurisdictional study on minimum generation floor reduction — the Northern Ireland constraint is distinct from the Republic's and requires coordinated regulatory response</p>
-
-  <div class="insight">
-    Ireland has built one of the world's most ambitious renewable electricity systems. The SNSP paradox is not a technology failure or a resource failure — it is a <em>rules failure.</em> The operating architecture was designed for a system Ireland has already surpassed. The question is not whether to reform it, but how fast the institutional machinery can move relative to the rate at which curtailment costs compound. On current trajectory, every year of delay costs Ireland approximately €700 million — not in future investment, but in energy already generated and already discarded.
-  </div>
-</div>
-
-<div class="rule"></div>
-
-<!-- BIBLIOGRAPHY -->
-<div class="section">
-  <div class="section-num">References</div>
-  <h2>Bibliography</h2>
-  <ul class="bib-list">
-    <li><span class="bib-num">[1]</span> <strong>Modo Energy.</strong> Ireland: A Power Market in Transition for BESS. March 2026. Curtailment costs: €567M 2024/25, €700M projected 2025/26. modoenergy.com</li>
-    <li><span class="bib-num">[2]</span> <strong>Green Collective / EirGrid.</strong> A Year in Review: The Irish Grid in 2025. January 2026. Wind dispatch-down rate ROI 2025: 11.3% (4.7% curtailment + 6.6% constraints). greencollective.io</li>
-    <li><span class="bib-num">[3]</span> <strong>EirGrid.</strong> Annual Renewable Energy Constraint and Curtailment Report 2024. April 2025. SNSP 75% limit; 96% of ROI curtailment from minimum conventional generation requirement. eirgrid.ie</li>
-    <li><span class="bib-num">[4]</span> <strong>SEAI.</strong> Energy in Ireland 2024 Report. Residential electricity demand; emissions factors. seai.ie</li>
-    <li><span class="bib-num">[5]</span> <strong>IIEA / Prof. David Newbery.</strong> Curtailment: The Overlooked Challenge to Meeting Ireland's Renewable Energy Targets. 2023 REthink Energy Lecture. Curtailment could reach 50% by 2030 if SNSP not raised. iiea.com</li>
-    <li><span class="bib-num">[6]</span> <strong>EirGrid.</strong> Grid-Forming Strategy. 2024. GFM deployment roadmap; SNSP escalation to 95% target. eirgridgroup.com</li>
-    <li><span class="bib-num">[7]</span> <strong>Beyond Fossil Fuels.</strong> Ireland's Capacity Market Renewal. March 2026. CRM 2028 renewal; €7B+ household impact 2018–2037; €150,000/MW T-4 auction clearing price. beyondfossilfuels.org</li>
-    <li><span class="bib-num">[8]</span> <strong>Climate Jargon Buster.</strong> Curtailment Explained — 11% of Ireland's Wind Turned Away. March 2026. Minimum generation requirement; SNSP mechanics. climatejargonbuster.ie</li>
-    <li><span class="bib-num">[9]</span> <strong>PV Magazine.</strong> Northern Ireland Doubles Solar Curtailment in 2024. March 2025. NI wind DD rate 25.5% in 2024; solar curtailment doubled year-on-year. pv-magazine.com</li>
-  </ul>
-</div>
-
-</div>
-
-<!-- FOOTER -->
-<div class="page" style="padding-top:0;">
-  <footer>
-    <div>
-      <strong>TOPBASCH Systems Lab</strong><br>
-      Léargas SI Analytical Framework v2 · TOPBASCH-BA-003<br>
-      Ahmet Selahaddin Topbaş · ATÜ MIS '29 · May 2026
-    </div>
-    <div style="text-align: right;">
-      Series: 003 of ongoing · github.com/Ahmet-Selahaddin-Topbas/leargas-si<br>
-      Methodology: Léargas SI (PESTLE + Exergetic lens)<br>
-      Model: quantitative, open-parameter, interactive
-    </div>
-  </footer>
-</div>
-
-<script>
-const ELEC_DEMAND = 4200;
-const GFM_CAPEX = 500;
-
-let chart;
-
-function initChart() {
-  chart = new Chart(document.getElementById('traj-chart'), {
-    type: 'bar',
-    data: {
-      labels: ['2025', '2026', '2027', '2028', '2029', '2030'],
-      datasets: [
-        {
-          label: 'Business as usual',
-          data: [],
-          backgroundColor: 'rgba(139,26,26,0.7)',
-          borderColor: 'rgba(139,26,26,1)',
-          borderWidth: 1
-        },
-        {
-          label: 'GFM accelerated',
-          data: [],
-          backgroundColor: 'rgba(15,110,86,0.5)',
-          borderColor: 'rgba(15,110,86,1)',
-          borderWidth: 1
-        }
-      ]
-    },
-    options: {
-      responsive: true, maintainAspectRatio: false,
-      plugins: {
-        legend: { position: 'bottom', labels: { font: { size: 10, family: 'Courier New' }, color: '#777' } },
-        tooltip: { callbacks: { label: ctx => ' €' + ctx.parsed.y.toFixed(0) + 'M/yr' } }
-      },
-      scales: {
-        x: { ticks: { font: { size: 10, family: 'Courier New' }, color: '#999' }, grid: { display: false } },
-        y: { ticks: { font: { size: 10, family: 'Courier New' }, color: '#999', callback: v => '€' + v + 'M' }, grid: { color: 'rgba(0,0,0,0.04)' } }
-      }
-    }
+<script>// Minimal SVG line chart (no external libraries). lineChart(el, {x, series:[{name, values, dash}], xlabel, ylabel, fmt})
+function lineChart(el, o) {
+  const W = 720, H = 300, L = 64, R = 18, T = 16, B = 46;
+  const all = o.series.flatMap(s => s.values);
+  let ymax = Math.max(...all) * 1.12; if (!isFinite(ymax) || ymax <= 0) ymax = 1;
+  const mag = Math.pow(10, Math.floor(Math.log10(ymax))); const step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(s => ymax / s <= 6);
+  ymax = Math.ceil(ymax / step) * step;
+  const xs = i => L + (W - L - R) * (o.x.length === 1 ? 0.5 : i / (o.x.length - 1));
+  const ys = v => T + (H - T - B) * (1 - v / ymax);
+  const fmt = o.fmt || (v => v.toLocaleString('en-GB'));
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.aria || ''}" font-family="Manrope, system-ui, sans-serif" font-size="12">`;
+  for (let v = 0; v <= ymax + 1e-9; v += step) {
+    s += `<line x1="${L}" x2="${W - R}" y1="${ys(v)}" y2="${ys(v)}" stroke="#0B100E" stroke-opacity="${v === 0 ? 0.6 : 0.12}"/>`;
+    s += `<text x="${L - 8}" y="${ys(v) + 4}" text-anchor="end" fill="#5F615C">${fmt(v)}</text>`;
+  }
+  o.x.forEach((x, i) => { s += `<text x="${xs(i)}" y="${H - B + 18}" text-anchor="middle" fill="#5F615C">${x}</text>`; });
+  if (o.xlabel) s += `<text x="${(L + W - R) / 2}" y="${H - 6}" text-anchor="middle" fill="#3A3D39">${o.xlabel}</text>`;
+  if (o.ylabel) s += `<text x="14" y="${(T + H - B) / 2}" text-anchor="middle" fill="#3A3D39" transform="rotate(-90 14 ${(T + H - B) / 2})">${o.ylabel}</text>`;
+  const cols = ['#245B46', '#0B100E', '#6FA98A'];
+  o.series.forEach((se, k) => {
+    const pts = se.values.map((v, i) => `${xs(i)},${ys(v)}`).join(' ');
+    s += `<polyline points="${pts}" fill="none" stroke="${cols[k % 3]}" stroke-width="2.4" ${se.dash ? 'stroke-dasharray="6 5"' : ''}/>`;
+    se.values.forEach((v, i) => { s += `<circle cx="${xs(i)}" cy="${ys(v)}" r="3" fill="${cols[k % 3]}"/>`; });
+    if (o.series.length > 1) s += `<g transform="translate(${L + 12 + k * 230},${T + 6})"><line x1="0" x2="22" y1="0" y2="0" stroke="${cols[k % 3]}" stroke-width="2.4" ${se.dash ? 'stroke-dasharray="6 5"' : ''}/><text x="28" y="4" fill="#0B100E">${se.name}</text></g>`;
   });
+  el.innerHTML = s + '</svg>';
 }
-
-function calc() {
-  const dd = parseInt(document.getElementById('dd-slider').value) / 100;
-  const gen = parseInt(document.getElementById('gen-slider').value) / 10;
-  const costMWh = parseInt(document.getElementById('cost-slider').value);
-
-  document.getElementById('dd-display').textContent = Math.round(dd * 100) + '%';
-  document.getElementById('gen-display').textContent = gen.toFixed(1) + ' TWh';
-  document.getElementById('cost-display').textContent = '€' + costMWh;
-
-  const curtailedTWh = gen * dd;
-  const annualCost = curtailedTWh * costMWh; // TWh x EUR/MWh = EUR million
-  const fiveYr = annualCost * 5 / 1000;
-  const homes = Math.round(curtailedTWh * 1e9 / ELEC_DEMAND); // TWh -> kWh
-  const co2 = Math.round(curtailedTWh * 1000 * 400 / 1000);
-  const payback = (GFM_CAPEX / annualCost).toFixed(1);
-
-  document.getElementById('m-twh').textContent = curtailedTWh.toFixed(1);
-  document.getElementById('m-annual').textContent = '€' + annualCost.toFixed(0) + 'M';
-  document.getElementById('m-5yr').textContent = '€' + fiveYr.toFixed(1) + 'B';
-  document.getElementById('m-homes').textContent = homes.toLocaleString('en-IE');
-  document.getElementById('m-co2').textContent = co2.toLocaleString('en-IE');
-  document.getElementById('m-payback').textContent = payback;
-
-  // Scenarios
-  const bauCost5 = (30 * 0.20 * costMWh * 5 / 1000).toFixed(1);
-  const gfmCost5 = (30 * 0.05 * costMWh * 5 / 1000).toFixed(1);
-  const fullCost5 = (30 * 0.02 * costMWh * 5 / 1000).toFixed(1);
-  document.getElementById('s-bau').textContent = '€' + bauCost5 + 'B over 5 years';
-  document.getElementById('s-gfm').textContent = '€' + gfmCost5 + 'B over 5 years';
-  document.getElementById('s-full').textContent = '€' + fullCost5 + 'B over 5 years';
-
-  // Chart trajectory
-  // Corrected Dec 2026: computed from the paper's scenarios instead of typed-in values.
-  // Wind grows linearly from the slider value (2025) to 30 TWh (2030).
-  // BAU: dispatch-down rises linearly to 20% by 2030. GFM: falls linearly to 5% by 2028, then holds.
-  const yrs = [0, 1, 2, 3, 4, 5];
-  const windAt = i => gen + (30 - gen) * i / 5;
-  const bauTraj = yrs.map(i => Math.round(windAt(i) * (dd + (0.20 - dd) * i / 5) * costMWh));
-  const gfmTraj = yrs.map(i => Math.round(windAt(i) * (i >= 3 ? 0.05 : dd + (0.05 - dd) * i / 3) * costMWh));
-  chart.data.datasets[0].data = bauTraj;
-  chart.data.datasets[1].data = gfmTraj;
-  chart.update('none');
+function bind(ids, fn) { ids.forEach(id => document.getElementById(id).addEventListener('input', fn)); fn(); }
+function val(id) { return parseFloat(document.getElementById(id).value); }
+function put(id, v) { document.getElementById(id).textContent = v; }
+const nf = (v, d = 0) => v.toLocaleString('en-GB', { minimumFractionDigits: d, maximumFractionDigits: d });
+</script>
+<script>
+function calc003() {
+  const a = val('avail'), r = val('rate') / 100, p = val('price');
+  put('o-avail', nf(a, 1) + ' TWh'); put('o-rate', nf(r * 100, 1) + '%'); put('o-price', '€' + p);
+  const e = a * r;
+  put('r-twh', nf(e, 2)); put('r-val', '€' + nf(e * p)); put('r-hh', nf(Math.round(e * 1e9 / 3246 / 1000) * 1000));
+  put('r-co2', nf(e * 1e6 * 0.37 / 1e3));
+  const yrs = [2025, 2026, 2027, 2028, 2029, 2030];
+  const w = i => a + (30 - a) * i / 5;
+  const bau = yrs.map((y, i) => Math.round(w(i) * (r + (0.20 - r) * i / 5) * p));
+  const rel = yrs.map((y, i) => Math.round(w(i) * (i >= 3 ? 0.05 : r + (0.05 - r) * i / 3) * p));
+  lineChart(document.getElementById('chart003'), { x: yrs, series: [{ name: 'Rules unchanged', values: bau }, { name: 'Rules relaxed as planned', values: rel, dash: true }], ylabel: '€ million / year', aria: 'Value of wind dispatched down under two scenarios' });
 }
-
-window.addEventListener('load', () => {
-  initChart();
-  calc();
-  ['dd-slider', 'gen-slider', 'cost-slider'].forEach(id =>
-    document.getElementById(id).addEventListener('input', calc)
-  );
-});
+bind(['avail', 'rate', 'price'], calc003);
 </script>
 </body>
 </html>

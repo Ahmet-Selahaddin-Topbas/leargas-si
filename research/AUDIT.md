@@ -1,9 +1,9 @@
 # Léargas SI — Academic audit of the three whitepapers
 
-**Stage 2 record · working document · 26 December 2026**
+**Audit, change log and readiness record · 26 December 2026**
 Branch: `research/academic-whitepaper-revision`. The published papers on `main` are unchanged by this document.
 
-This file holds the audit of the three May 2026 whitepapers (as corrected in December 2026): the claim and evidence register, the model audit, and the findings that will drive the revision. It is kept as one file on purpose, so that the evidence trail is in one place.
+This file holds the audit of the three May 2026 whitepapers (as corrected in December 2026): the claim and evidence register, the model audit, how each finding was resolved in version 2.0, the change log, and the readiness assessment. It is kept as one file on purpose, so that the evidence trail is in one place. Sections 1–4 are the audit as carried out; sections 5–8 record what was done with it.
 
 ---
 
@@ -168,27 +168,97 @@ All three models are **illustrative calculations**: transparent arithmetic on st
 
 ### 4.4 Tests
 
-Planned for Stage 5: a small script that recomputes every displayed output from the stated equations and checks it against what each page shows (headless browser), plus unit and range checks. In December 2026 this was done manually; the script makes it repeatable.
+`tools/check_models.py` opens each built page in a headless browser, sets three input combinations per paper (the defaults and two far from them), reads every displayed output, and compares it with an independent Python implementation of the equations in the paper's Appendix A, allowing only for the rounding shown on the page. It also fails on any JavaScript error and checks that each chart is drawn.
+
+Result on 26 December 2026: **42 checks passed, 0 failed.** Default outputs: 001 — 307 GWh captured, 123 GWh heat-pump electricity, 174 GWh used, ≈29,000 household-equivalents, 6.4% of the 2030 target; 002 — 1,778 GWh shifted, £121M gross revenue shifted, £1.4M time-value cost, 658 kt CO₂ upper bound; 003 — 2.12 TWh, €127M, ≈652,000 household-equivalents, 783 kt CO₂ upper bound.
 
 ---
 
-## 5. What the audit changes in the series
+## 5. What the audit changed in the series
 
-1. **The Triangle holds.** Each case still illustrates its failure mode, once the facts are corrected:
-   - 001: heat is not captured because no one is required to connect it, now with a real EU obligation that is not yet used in practice.
-   - 002: generation could not enter because grid works lagged.
-   - 003: wind is discarded by operating rules.
-2. **Headlines change.** 003 gets a new, accurate title. 001's scale is expressed as a range for a generic campus. 002's loss is framed as deferred revenue and forgone early output.
-3. **The levers get firmer.** Where primary evidence shows a lever already exists, the paper names it: EED Art. 26(6), Ofgem's liquidated-damages reform, and EirGrid's minimum-units programme. Where it does not exist, the paper calls it a proposal.
-4. **The exergetic lens gets precise language** and is used only where it adds something.
+1. **The Triangle holds.** Each case still illustrates its failure mode once the facts are corrected:
+   - 001: heat is not captured because no actor is yet both obliged and equipped to connect it, although an EU obligation exists.
+   - 002: generation cannot enter on time, and the cost of the late connection falls on the generator.
+   - 003: wind is discarded by operating rules, mainly the minimum-generation requirements rather than the SNSP limit itself.
+2. **Headlines changed.** 003 has a new, accurate title. 001's scale is a generic campus with heat pumps and seasonal use. 002's figure is revenue shifted, with the time-value cost beside it.
+3. **Levers are separated from proposals** in every paper, and each paper names second-order effects.
+4. **The exergetic lens uses precise language** and states where it is an analogy.
+5. **Series identity.** The three papers form the *Léargas SI — Energy Transition Value Chain Research Series*: availability, capture (001), access (002), utilisation (003). The chain is a reading aid, not a claim that the cases are sequential.
 
-## 6. Open items for Stage 2 completion
+## 6. Resolution of open items
 
-- Read primary PDFs for 001-02, 001-13, 001-14, 003-04 and quote exactly.
-- Compute UK CPI uplift from the ONS index (002-11).
-- Confirm CfD term rules for delayed start (002-12) and Hornsea 3's remaining AR4 capacity (002-10).
-- Check Irish transposition of EED Art. 26 (001-23).
-- Find primary sources or remove: 001-04, 001-18, 001-25, 002-18, 003-13, 003-18.
+| Item | Resolution in version 2.0 |
+|---|---|
+| 001-02 (2020 share) | Dropped. The paper uses the verified CSO series 2023–2025 and the 2015 value only. |
+| 001-04 (1,070 MW pipeline, commercial database) | Removed. Forward demand is taken from EirGrid's adequacy assessment instead. |
+| 001-13, 001-14 (SEAI National Heat Study cost figures) | Removed. Network costs are not modelled; the paper says so in its limitations. |
+| 001-18 (heating cost and tariff figures) | Removed with the payback calculation. |
+| 001-23 (EED Art. 26 transposition) | The paper states the obligation and its transposition deadline, says the national framework was still being put in place in 2025–2026, and asks the reader to confirm the current statute. Full transposition status could not be confirmed from the statute book. |
+| 001-25 (peripheral counties) | Removed. |
+| 002-10 (AR4 capacity remaining) | AR4 award stated as 2,852 MW and AR6 as 1,080 MW; the split after the AR6 hand-back is stated as unconfirmed. |
+| 002-11 (CPI uplift) | ONS CPI index October 2026 = 144.9 (series D7BT). The 2012 average (≈93.1) was not re-read from ONS in this audit and is marked approximate; the strike prices are stated as approximations (≈£58 and ≈£84) and the default (£68) as an assumption. |
+| 002-12 (deferred vs. lost revenue) | Resolved from the AR6 generic CfD agreement: the term runs 15 years from the earlier of the start date and the end of the target commissioning window. Within the window revenue is deferred; beyond it the term is shortened. The paper explains both and models the deferred case. |
+| 002-18 (Ørsted redundancies) | Removed; not needed for the argument. |
+| 003-04 (96%) | Derived from the 2024 report: high-frequency/minimum-generation curtailment ≈605 GWh of ≈624 GWh total ROI curtailment (5.0% of 12,478 GWh). Stated as "about 96%" and attributed to the category, which reflects the minimum-units requirement, not solely to it. |
+| 003-13 (capacity market cost to bills) | Removed. The paper cites the T-4 clearing prices from SEMO only. |
+| 003-18 (kWh per home) | Replaced with the CSO 2024 median residential consumption, 3,246 kWh. |
+
+Two facts in the interim December correction notes were themselves wrong and are fixed in 003 v2.0: the 2024/25 imperfections figure (€592.02M was the TSO submission; the approved figure is €567.21M), and the date of the minimum-units reduction (7 April 2024, not end-2024).
+
+## 7. Change log, version 2.0 (26 December 2026)
+
+**All three papers**
+- Rebuilt from a single source (`src/papers/`), with one shared layout, as working papers: abstract, keywords, suggested citation, research question, case definition, conceptual background, approach and evidence, six-lens table, illustrative calculation, findings with the broken link stated, implications (existing levers, proposals, second-order effects), limitations, conclusion, APA references, equations and revision note.
+- Every figure labelled reported, derived, assumption or scenario. Models renamed "illustrative calculations" with an explicit status line.
+- Charts drawn by a small local script (no external CDN), so pages and PDFs render offline.
+- PDF versions in `docs/pdf/`, with the Léargas SI mark, series line and citation on every page.
+- File URLs unchanged, so existing links keep working. Earlier versions kept in `archive/`.
+
+**001 Thermal Infrastructure as Settlement Policy**
+- Model rebuilt for a generic 100 MW campus with heat pumps, seasonal matching, network losses and new-home demand: ≈29,000 household-equivalents (was ≈107,500 from an unverified 288 MW site).
+- Heat balance and temperatures corrected (PUE does not measure the share of electricity that becomes heat; recoverable heat is typically 25–45 °C and usually needs upgrading).
+- EED Art. 26 and the CRU large-energy-users decision added; Tallaght scheme described from SDCC, Codema and press sources; "NDF" corrected to the National Planning Framework (no longer cited).
+- Grid-stability benefit, payback and unsourced cost figures withdrawn.
+
+**002 Stranded Watts**
+- State of the project in May 2026 corrected (≈25% complete, not complete); location of the delay corrected (National Grid's onshore connection works; the Norfolk converter station is a project asset).
+- CfD awards corrected; Clean Power 2030 given as 43–50 GW; NESO reform figures added.
+- Revenue reframed as shifted, with time-value cost; CfD term logic added.
+- Broken link restated as the accountability gap: delay damages for transmission owners mostly £0/day; Ofgem's 2026 proposals added as the existing lever.
+- Hornsea 4 causal link, SeAH contract, energy-security paragraph, requirements register and redundancy figure removed. First power (17 Dec 2026) added.
+
+**003 Switched Off by Design** (was "The €700M Paradox")
+- New title; €700M identified as the TSO forecast of total 2025/26 imperfections charges (approved €790.24M), not the cost of curtailment.
+- Dispatch-down figures from the 2024 and 2025 EirGrid/SONI reports; ROI 2026 H1 figure added.
+- Broken link restated: the minimum-generation requirements, not the SNSP limit itself, drive most curtailment.
+- "50% curtailment by 2030", unsourced capex and payback, and NGO bill figures removed; Northern Ireland department corrected to DfE.
+
+**Repository**
+- `tools/check_models.py` added (Section 4.4); `tools/make_pdfs.py` added.
+- Landing page, README, METHOD.md (positioning paragraph and references) and AI_USE.md updated; `archive/2026-12-corrected/` added.
+
+## 8. Readiness assessment and final report
+
+**Per paper**
+
+| Paper | Evidence | Model | Structure | Readiness |
+|---|---|---|---|---|
+| 001 | Core facts verified from primary sources; transposition status of Art. 26 not confirmed | Illustrative, tested, assumptions visible | Complete | Ready as a working paper / preprint |
+| 002 | Core facts verified; two contract details (commissioning window, capacity split) not public | Illustrative, tested | Complete | Ready as a working paper / preprint |
+| 003 | Strongest evidence base: system-operator and regulator data throughout | Illustrative, tested | Complete | Ready as a working paper / preprint |
+
+**Series:** ready to share on ResearchGate as three working papers (preprints), clearly labelled as not peer reviewed. Not ready for journal submission without the further work below.
+
+**Tests performed:** claim-by-claim source check (Section 3); citation check of the academic references against OpenAlex (all used references matched; Meadows not found and not used; Dincer & Rosen matched with low confidence, book confirmed and used); automated calculation tests, 42 passed (Section 4.4); render check of all pages with no JavaScript errors; visual check of the PDFs.
+
+**What could not be verified:** EED Art. 26 transposition status in Ireland; Hornsea 3's commissioning windows and post-AR6 contract split; the exact ONS 2012 CPI average; the year label of the Climate Change Advisory Council review used for the 2.8% figure should be re-checked against the council's site before journal submission.
+
+**What remains before a journal submission:**
+1. A second, independent reader (supervisor or peer) for each paper.
+2. Site-level data for 001 (hourly heat profiles, network routing, costs) and contract data for 002.
+3. Interviews with operators and regulators, which all three papers name as the stronger design.
+4. A licence for the repository and papers (for example CC BY 4.0), so ResearchGate readers know how they may reuse them.
+5. A DOI (for example via Zenodo), if a persistent identifier is wanted.
 
 ## Sources used in this audit
 
@@ -208,5 +278,6 @@ Planned for Stage 5: a small script that recomputes every displayed output from 
 - NESO, Connections Reform results (8 Dec 2025) and *Detailed Results Data*. neso.energy
 - Ofgem, *Transforming the Connections Experience* (Sept 2026); RIIO-ET3 connections ODI-F (Dec 2026). ofgem.gov.uk
 - Newbery, D. (2021). National Energy and Climate Plans for the island of Ireland: wind curtailment, interconnectors and storage. *Energy Policy*, 158, 112513. IIEA lecture summary (June 2023).
-- Data-centre heat recovery literature: Požgaj & Delač (2026), *Applied Sciences* 16(1), 323; Energiforsk (2021), *Virtual heating plants*.
+- Data-centre heat recovery literature: Požgaj, Delač, Pavković & Medica-Viola (2026), *Applied Sciences* 16(1), 323; Ebrahimi et al. (2014); Wahlroos et al. (2017); Davies et al. (2016); Lund et al. (2014).
+- Contracts for Difference AR6 generic agreement (DESNZ, 2024); ONS CPI index D7BT.
 - Intereconomics (2026), 2026 Strait of Hormuz shock; Bruegel (2026).
