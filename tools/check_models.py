@@ -38,7 +38,7 @@ CASES = [
     ("TOPBASCH_Lab001_Thermal_Infrastructure.html", ["it", "util", "cap", "cop", "seas", "dem"], m001,
      [(100, 70, 50, 3.5, 45, 6000), (200, 80, 70, 4.0, 60, 9000), (20, 40, 20, 2.5, 25, 3000)]),
     ("TOPBASCH_Lab002_Hornsea3_BA_Enhanced.html", ["delay", "cf", "price", "rate"], m002,
-     [(2, 42, 68, 7), (6, 50, 84, 10), (12, 30, 58, 3)]),
+     [(2, 42, 66, 7), (6, 50, 82, 10), (12, 30, 56, 3)]),
     ("TOPBASCH_Lab003_SNSP_Paradox.html", ["avail", "rate", "price"], m003,
      [(15.8, 13.4, 60), (18, 5, 100), (12, 20, 40)]),
 ]

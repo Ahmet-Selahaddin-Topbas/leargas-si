@@ -211,7 +211,7 @@ def f002_delay_cost_pathway():
     f.box(380, 40, 160, H, 'Output shifted', ['≈ 1.8 TWh for two', 'months at defaults'], tag='scenario', status='interp')
     f.link([(182, 88), (196, 88)], 'cause')
     f.link([(362, 88), (376, 88)], 'cause')
-    f.box(586, 14, 174, H, 'Start inside window', ['CfD revenue deferred:', '≈ £121M moves later;', 'waiting costs ≈ £1.4M'], tag='scenario', status='interp')
+    f.box(586, 14, 174, H, 'Start inside window', ['CfD revenue deferred:', '≈ £117M moves later;', 'waiting costs ≈ £1.3M'], tag='scenario', status='interp')
     f.box(586, 122, 174, H, 'Start beyond window', ['term still ends on its', 'fixed date; overrun', 'earns market prices'], tag='reported')
     f.link([(542, 76), (582, 62)], 'cause')
     f.link([(542, 100), (582, 168)], 'cause')

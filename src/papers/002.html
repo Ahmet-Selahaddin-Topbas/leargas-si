@@ -78,7 +78,7 @@ META-->
   <div class="controls">
     <div class="ctl"><label for="delay">Delay <output id="o-delay"></output></label><input id="delay" type="range" min="1" max="12" step="1" value="2"><small>months · two months reported</small></div>
     <div class="ctl"><label for="cf">Capacity factor <output id="o-cf"></output></label><input id="cf" type="range" min="30" max="55" step="1" value="42"><small>% · assumption for a North Sea site</small></div>
-    <div class="ctl"><label for="price">CfD strike price, nominal <output id="o-price"></output></label><input id="price" type="range" min="50" max="95" step="1" value="68"><small>£/MWh · 2012 prices × ≈1.56 CPI uplift; £58 (AR4) to £84 (AR6)</small></div>
+    <div class="ctl"><label for="price">CfD strike price, nominal <output id="o-price"></output></label><input id="price" type="range" min="50" max="95" step="1" value="66"><small>£/MWh · 2012 prices × ≈1.51 CPI uplift; £56 (AR4) to £82 (AR6)</small></div>
     <div class="ctl"><label for="rate">Discount rate <output id="o-rate"></output></label><input id="rate" type="range" min="3" max="12" step="0.5" value="7"><small>%/yr · assumption, cost of capital</small></div>
   </div>
   <div class="outs">
@@ -90,7 +90,7 @@ META-->
   <div class="chart" id="chart002"></div>
   <p class="caption">Figure 2. Gross CfD revenue shifted versus the time-value cost of deferring it, by length of delay (£ million), at the selected capacity factor, price and discount rate. If a delay moved the start date beyond the commissioning window, part of the gross figure would fall outside the CfD term instead (Section 5.1).</p>
 </div>
-<p>At the defaults, a two-month delay shifts about 1.8 TWh of output and about £121 million of gross CfD revenue. If that revenue is deferred, its time-value cost at 7% a year is about £1.4 million. The gap between these two numbers is the central quantitative point: headline “revenue lost” figures can overstate the economic cost of a short delay by two orders of magnitude, while understating the importance of who carries the risk of longer ones.</p>
+<p>At the defaults, a two-month delay shifts about 1.8 TWh of output and about £117 million of gross CfD revenue. If that revenue is deferred, its time-value cost at 7% a year is about £1.3 million. The gap between these two numbers is the central quantitative point: headline “revenue lost” figures can overstate the economic cost of a short delay by two orders of magnitude, while understating the importance of who carries the risk of longer ones.</p>
 
 <h2><span class="n">8</span>Findings: the broken link</h2>
 <p>The symptom is a generation project whose output cannot enter the system on time. Following it back, the physical cause, onshore works running late, is ordinary in large infrastructure. What keeps it a recurring problem is that the consequences fall on one side of the interface. The transmission owner sets and delivers the connection date; the generator carries the financial risk if it slips.</p>
@@ -145,11 +145,11 @@ META-->
 <span class="eq">R_gross [£M] = E × p / 10⁶</span>
 <span class="eq">TV [£M] = R_gross × (1 − (1 + r)^(−months/12))</span>
 <span class="eq">CO₂_max [kt] = E × 0.37 / 10³</span>
-<p>Strike price: AR4 £37.35 and AR6 £54.23 (2012 prices) multiplied by the ratio of the UK CPI index for October 2026 (144.9; ONS, 2026) to its 2012 average (≈93.1), giving ≈£58 and ≈£84 in nominal terms; the default £68 is a blend under an assumed capacity split. The CfD applies its own indexation rules, so this is an approximation.</p>
+<p>Strike price: AR4 £37.35 and AR6 £54.23 (2012 prices) multiplied by the ratio of the UK CPI index for October 2026 (144.9; ONS, 2026) to its 2012 annual average (96.1; ONS, 2026), giving ≈£56 and ≈£82 in nominal terms. The default £66 is a capacity-weighted blend that assumes the 1,080 MW awarded in Allocation Round 6 and about 1.9 GW remaining under Allocation Round 4; that split is not confirmed in a primary source. The CfD applies its own indexation rules, so this is an approximation.</p>
 </div>
 <h2>Appendix B. Revision note</h2>
 <div class="appendix">
-<p>Version 2.1 (26 December 2026) adds three system maps, Figures 1 and 3, drawn from the evidence already in the paper; the former Figure 1 is now Figure 2. Findings, figures and calculations are unchanged.</p>
+<p>Version 2.1 (26 December 2026) adds three system maps, Figures 1 and 3, drawn from the evidence already in the paper; the former Figure 1 is now Figure 2. It also corrects the 2012 CPI base used to index the strike prices (96.1 from the ONS series, not ≈93.1), so the nominal strike prices are ≈£56 and ≈£82, the default is £66, and the revenue shifted by a two-month delay is ≈£117 million rather than ≈£121 million, with a time-value cost of ≈£1.3 million. The findings are unchanged.</p>
 <p>Version 2.0 (26 December 2026) replaces the May 2026 paper and its December 2026 correction note. Main changes: the project's state in May 2026 corrected (under construction, not complete); the location of the delay corrected (onshore connection works, not the project's own converter station); the CfD figures corrected to the contracts as awarded; Clean Power 2030 stated as a range; the claimed link to Hornsea 4's cancellation withdrawn; revenue reframed as shifted, with a time-value cost; the existing compensation provisions and Ofgem's 2026 reforms added; levers separated from proposals; the requirements register removed; first power added. The lens previously called Ecological is now named Environmental, with ecosystem effects read inside it. Earlier versions are in the repository archive; the change record is in <a href="https://github.com/Ahmet-Selahaddin-Topbas/leargas-si/blob/main/research/AUDIT.md">AUDIT.md</a>.</p>
 </div>
 <script>

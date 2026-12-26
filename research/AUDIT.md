@@ -170,7 +170,7 @@ All three models are **illustrative calculations**: transparent arithmetic on st
 
 `tools/check_models.py` opens each built page in a headless browser, sets three input combinations per paper (the defaults and two far from them), reads every displayed output, and compares it with an independent Python implementation of the equations in the paper's Appendix A, allowing only for the rounding shown on the page. It also fails on any JavaScript error and checks that each chart is drawn.
 
-Result on 26 December 2026: **42 checks passed, 0 failed.** Default outputs: 001 — 307 GWh captured, 123 GWh heat-pump electricity, 174 GWh used, ≈29,000 household-equivalents, 6.4% of the 2030 target; 002 — 1,778 GWh shifted, £121M gross revenue shifted, £1.4M time-value cost, 658 kt CO₂ upper bound; 003 — 2.12 TWh, €127M, ≈652,000 household-equivalents, 783 kt CO₂ upper bound.
+Result on 26 December 2026: **42 checks passed, 0 failed.** Default outputs: 001 — 307 GWh captured, 123 GWh heat-pump electricity, 174 GWh used, ≈29,000 household-equivalents, 6.4% of the 2030 target; 002 — 1,778 GWh shifted, £117M gross revenue shifted, £1.3M time-value cost, 658 kt CO₂ upper bound; 003 — 2.12 TWh, €127M, ≈652,000 household-equivalents, 783 kt CO₂ upper bound.
 
 ---
 
@@ -193,10 +193,10 @@ Result on 26 December 2026: **42 checks passed, 0 failed.** Default outputs: 001
 | 001-04 (1,070 MW pipeline, commercial database) | Removed. Forward demand is taken from EirGrid's adequacy assessment instead. |
 | 001-13, 001-14 (SEAI National Heat Study cost figures) | Removed. Network costs are not modelled; the paper says so in its limitations. |
 | 001-18 (heating cost and tariff figures) | Removed with the payback calculation. |
-| 001-23 (EED Art. 26 transposition) | The paper states the obligation and its transposition deadline, says the national framework was still being put in place in 2025–2026, and asks the reader to confirm the current statute. Full transposition status could not be confirmed from the statute book. |
+| 001-23 (EED Art. 26 transposition) | Resolved in v2.1: in July 2026 the Government stated that Article 26 would bind in Irish law once the Directive is fully transposed, and approved a revised General Scheme of the Heat Bill (DCEE, 2026). The paper now says Article 26 was not yet binding in Irish law as of July 2026. |
 | 001-25 (peripheral counties) | Removed. |
 | 002-10 (AR4 capacity remaining) | AR4 award stated as 2,852 MW and AR6 as 1,080 MW; the split after the AR6 hand-back is stated as unconfirmed. |
-| 002-11 (CPI uplift) | ONS CPI index October 2026 = 144.9 (series D7BT). The 2012 average (≈93.1) was not re-read from ONS in this audit and is marked approximate; the strike prices are stated as approximations (≈£58 and ≈£84) and the default (£68) as an assumption. |
+| 002-11 (CPI uplift) | Resolved in v2.1 from the ONS series D7BT: October 2026 = 144.9, 2012 annual average = 96.1 (the ≈93.1 used in v2.0 was wrong). Uplift ≈1.51: AR4 ≈£56, AR6 ≈£82; default £66 is a capacity-weighted blend under an unconfirmed split. Shifted revenue at defaults ≈£117M, time-value cost ≈£1.3M. |
 | 002-12 (deferred vs. lost revenue) | Resolved from the AR6 generic CfD agreement: the term runs 15 years from the earlier of the start date and the end of the target commissioning window. Within the window revenue is deferred; beyond it the term is shortened. The paper explains both and models the deferred case. |
 | 002-18 (Ørsted redundancies) | Removed; not needed for the argument. |
 | 003-04 (96%) | Derived from the 2024 report: high-frequency/minimum-generation curtailment ≈605 GWh of ≈624 GWh total ROI curtailment (5.0% of 12,478 GWh). Stated as "about 96%" and attributed to the category, which reflects the minimum-units requirement, not solely to it. |
@@ -237,7 +237,7 @@ Two facts in the interim December correction notes were themselves wrong and are
 - `tools/check_models.py` added (Section 4.4); `tools/make_pdfs.py` added.
 - Print layout: each top-level section is kept whole on a page where it fits, so short sections are no longer split by a page break.
 - Licence CC BY 4.0 added (LICENSE), with CITATION.cff and .zenodo.json.
-- Version 2.1: seven system maps added (Sections 9–10 below); papers now cite the all-versions DOI.
+- Version 2.1: seven system maps added (Sections 9–10 below); papers now cite the all-versions DOI; 002's 2012 CPI base corrected (96.1, not ≈93.1: default strike £66, shifted revenue ≈£117M, time-value cost ≈£1.3M); 001 records the Government's July 2026 statement that Article 26 binds only after full transposition.
 - The Ecological lens renamed Environmental in all papers and documents (ecosystem effects read inside it). The claim register in Section 3 keeps the old name, because it describes the papers as they were.
 - Landing page, README, METHOD.md (positioning paragraph and references) and AI_USE.md updated; `archive/2026-12-corrected/` added.
 
@@ -255,7 +255,7 @@ Two facts in the interim December correction notes were themselves wrong and are
 
 **Tests performed:** claim-by-claim source check (Section 3); citation check of the academic references against OpenAlex (all used references matched; Meadows not found and not used; Dincer & Rosen matched with low confidence, book confirmed and used); automated calculation tests, 42 passed (Section 4.4); render check of all pages with no JavaScript errors; visual check of the PDFs.
 
-**What could not be verified:** EED Art. 26 transposition status in Ireland; Hornsea 3's commissioning windows and post-AR6 contract split; the exact ONS 2012 CPI average; the year label of the Climate Change Advisory Council review used for the 2.8% figure should be re-checked against the council's site before journal submission.
+**What could not be verified:** Hornsea 3's commissioning windows and post-AR6 contract split (the EED Art. 26 status and the ONS 2012 CPI base were resolved in v2.1); the year label of the Climate Change Advisory Council review used for the 2.8% figure should be re-checked against the council's site before journal submission.
 
 **What remains before a journal submission:**
 1. A second, independent reader (supervisor or peer) for each paper.
@@ -282,7 +282,7 @@ Seven figures, drawn in code (`tools/figures.py`, shared style in `tools/figkit.
 
 ## 10. Visual QA report (version 2.1, 26 December 2026)
 
-- **Accuracy against the text.** Every label, number and status in each figure was checked against its paper: 001 quantities equal the model defaults (613, 307, 123, 429, 193, 174 GWh; ≈29,000 homes; 6.4%); 002 dates and figures match Table 1 and Section 7 (£121M, £1.4M); 003 volumes match Table 1 (2,139; ≈1,425; ≈597; ≈116; ≈714 GWh). No figure adds a claim the paper does not make. Two wordings were narrowed during the check: the reporting lever in 003 says the SEM Committee asked for better reporting, and the Celtic Interconnector is marked "planned" because the paper gives only its expected date.
+- **Accuracy against the text.** Every label, number and status in each figure was checked against its paper: 001 quantities equal the model defaults (613, 307, 123, 429, 193, 174 GWh; ≈29,000 homes; 6.4%); 002 dates and figures match Table 1 and Section 7 (£117M, £1.3M); 003 volumes match Table 1 (2,139; ≈1,425; ≈597; ≈116; ≈714 GWh). No figure adds a claim the paper does not make. Two wordings were narrowed during the check: the reporting lever in 003 says the SEM Committee asked for better reporting, and the Celtic Interconnector is marked "planned" because the paper gives only its expected date.
 - **Relationships.** Each arrow type has one meaning and a legend. No feedback loops are drawn, because none is justified by the evidence in the papers.
 - **Rendering.** Pages render with no JavaScript errors; the calculation tests still pass (42/42). On phones (390 px) figures keep a 660 px minimum width inside a sideways scroll, with a hint, so labels stay legible; the page itself does not overflow. In the PDFs each figure fits the column, is kept whole on one page, and remains legible at 100%.
 - **Numbering.** In each paper the system maps are Figures 1 and 3 and the interactive chart is Figure 2; each figure is referred to in the text before it appears.
