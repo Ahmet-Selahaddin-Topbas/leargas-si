@@ -70,7 +70,7 @@ Earlier experiments under the Léargas name (a DEA + Malmquist pilot, a live-dat
 
 The series: Topbaş, A. S. (2026). *Léargas SI: Energy transition value chain research series* (Working Papers 001–003, version 2.2). TOPBASCH Systems Lab. https://ahmet-selahaddin-topbas.github.io/leargas-si/
 
-DOI for all versions (resolves to the latest): [https://doi.org/10.5281/zenodo.25661516](https://doi.org/10.5281/zenodo.25661516). Version 2.0: [https://doi.org/10.5281/zenodo.25661517](https://doi.org/10.5281/zenodo.25661517).
+DOI for all versions (resolves to the latest): [https://doi.org/10.5281/zenodo.25661516](https://doi.org/10.5281/zenodo.25661516). Version 2.2: [https://doi.org/10.5281/zenodo.25663873](https://doi.org/10.5281/zenodo.25663873).
 
 Each paper has its own suggested citation on its first page.
 

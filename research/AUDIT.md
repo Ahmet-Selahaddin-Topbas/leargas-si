@@ -237,7 +237,7 @@ Two facts in the interim December correction notes were themselves wrong and are
 - `tools/check_models.py` added (Section 4.4); `tools/make_pdfs.py` added.
 - Print layout: each top-level section is kept whole on a page where it fits, so short sections are no longer split by a page break.
 - Licence CC BY 4.0 added (LICENSE), with CITATION.cff and .zenodo.json.
-- Version 2.2: author ORCID iD added (no content change).
+- Version 2.2: author ORCID iD added (no content change). DOI 10.5281/zenodo.25663873.
 - Version 2.1: seven system maps added (Sections 9–10 below); papers now cite the all-versions DOI; 002's 2012 CPI base corrected (96.1, not ≈93.1: default strike £66, shifted revenue ≈£117M, time-value cost ≈£1.3M); 001 records the Government's July 2026 statement that Article 26 binds only after full transposition.
 - The Ecological lens renamed Environmental in all papers and documents (ecosystem effects read inside it). The claim register in Section 3 keeps the old name, because it describes the papers as they were.
 - Landing page, README, METHOD.md (positioning paragraph and references) and AI_USE.md updated; `archive/2026-12-corrected/` added.
