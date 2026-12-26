@@ -6,14 +6,14 @@
  "description": "Why Ireland dispatches down a rising share of available wind, and why the binding link is an operating rule rather than a lack of resource or wires. Léargas SI Working Paper 003, version 2.0.",
  "cite_date": "2026/12/26", "report_no": "TB-R01-003",
  "nav": "Working Paper 003",
- "version": "2.0 · 26 December 2026 · first published May 2026 as “The €700M Paradox”",
- "version_short": "v2.0, December 2026"}
+ "version": "2.1 · 26 December 2026 · first published May 2026 as “The €700M Paradox”",
+ "version_short": "v2.1, December 2026"}
 META-->
 <section class="abstract">
   <h2>Abstract</h2>
   <p>Ireland operates one of the world's highest shares of non-synchronous electricity, yet in 2025 it dispatched down 13.4% of the wind energy available on the island. This paper asks why a system with abundant, already-built wind discards a growing share of it, and which link in that chain is binding. Reading the case through six analytical lenses and the system operators' own reporting, it finds that the largest category of wind <em>curtailment</em> is not the 75% limit on System Non-Synchronous Penetration (SNSP) itself, but the operating requirement to keep a minimum number of large conventional units online: in 2024 this category accounted for about 96% of curtailment in Ireland. Network <em>constraints</em> form a second, separate share of dispatch-down. The wider cost of operating around these limits appears in the Single Electricity Market's network imperfections charge (€790.24 million approved for 2025/26), which is broader than the value of the wind itself; an illustrative calculation puts the latter at roughly €0.1 billion a year. The paper argues that the binding link is institutional and rule-based, that the levers to loosen it already exist within the system operators' programme, and that loosening it has second-order effects on system security and capacity costs that must be managed rather than ignored.</p>
   <p class="keywords"><b>Keywords:</b> renewable dispatch-down; curtailment; SNSP; minimum generation; system operating rules; grid-forming; Ireland; Léargas SI</p>
-  <p class="cite-as"><b>Suggested citation:</b> Topbaş, A. S. (2026). <em>Switched off by design: Renewable dispatch-down and system operating rules in Ireland</em> (Léargas SI Working Paper 003, version 2.0). TOPBASCH Systems Lab. <a href="https://doi.org/10.5281/zenodo.25661517">https://doi.org/10.5281/zenodo.25661517</a></p>
+  <p class="cite-as"><b>Suggested citation:</b> Topbaş, A. S. (2026). <em>Switched off by design: Renewable dispatch-down and system operating rules in Ireland</em> (Léargas SI Working Paper 003, version 2.1). TOPBASCH Systems Lab. <a href="https://doi.org/10.5281/zenodo.25661516">https://doi.org/10.5281/zenodo.25661516</a></p>
 </section>
 
 <h2><span class="n">1</span>Introduction</h2>
@@ -53,13 +53,16 @@ META-->
     <tr><td>Wind dispatched down, all-island, 2025</td><td>2,139 GWh (13.4%)</td><td><span class="tag r">reported</span></td><td>EirGrid &amp; SONI (2026)</td></tr>
     <tr><td>Ireland / Northern Ireland, 2025</td><td>11.4% (1,476 GWh) / 22.0% (663 GWh)</td><td><span class="tag r">reported</span></td><td>EirGrid &amp; SONI (2026)</td></tr>
     <tr><td>Ireland, 2025: constraint / curtailment</td><td>≈6.7% / ≈4.8% of available wind</td><td><span class="tag">derived</span></td><td>EirGrid &amp; SONI (2026), from reported volumes</td></tr>
-    <tr><td>Ireland, 2024: curtailment from the high-frequency / minimum-generation category</td><td>≈605 GWh of ≈624 GWh curtailment (≈96%)</td><td><span class="tag">derived</span></td><td>EirGrid &amp; SONI (2025)</td></tr>
+    <tr><td>Ireland, 2024: curtailment from the high-frequency / minimum-generation category</td><td>≈605 GWh of ≈624 GWh curtailment (≈96%)</td><td><span class="tag">derived</span></td><td>EirGrid &amp; SONI (2025a)</td></tr>
     <tr><td>All-island, 2025: same category / SNSP category</td><td>≈597 GWh / ≈116 GWh of ≈714 GWh curtailment</td><td><span class="tag">derived</span></td><td>EirGrid &amp; SONI (2026)</td></tr>
     <tr><td>Ireland, first half of 2026</td><td>13.2% dispatched down</td><td><span class="tag r">reported</span></td><td>EirGrid (2026b)</td></tr>
   </tbody>
 </table>
 <p class="caption">Table 1. Wind dispatch-down on the island of Ireland. Derived shares are read from the reports' cause breakdowns and rounded.</p>
 <p>Two facts stand out. First, dispatch-down has two distinct parts: network constraints, a grid-capacity problem in particular areas, and curtailment, a system-wide operating problem. They have different remedies and should not be treated as one. Second, within curtailment, the dominant reason recorded by the operators is the high-frequency / minimum-generation category, not the SNSP limit: in 2024 about 96% of curtailment in Ireland, and in 2025 roughly five-sixths of all-island curtailment. These shares are approximate readings of the reports' figures, not a separately published statistic.</p>
+<p>Figure 1 puts the three limits side by side with the volume each removed in 2025. Network constraints are the largest part of dispatch-down, but they are local; within curtailment, the minimum-units category is several times larger than the SNSP category.</p>
+<figure class="sysfig" id="fig1"><p class="hint">Scroll sideways to see the whole figure.</p><div class="scroll"><!--SVG:003-dispatch-down-mechanism--></div><figcaption><b>Figure 1. Why available wind is dispatched down.</b> The system operators dispatch wind within three distinct limits. The stacked bar shows how much wind each removed across the island in 2025; the coloured stripe on each limit matches its segment.<span class="basis">Basis: author's synthesis of EirGrid &amp; SONI (2025a, 2026) and EirGrid (2024); category volumes are derived from the reports and rounded (Table 1).</span></figcaption></figure>
+
 <h3>5.1 How the operating rules have moved</h3>
 <p>The rules are not static. The system is operated at a 75% SNSP limit, and EirGrid has studied and prepared a trial of 80% (EirGrid Group, 2025; EirGrid &amp; SONI, 2025b). On 7 April 2024 the minimum number of large conventional units required to run in Ireland fell from five to four, after a ten-month trial (EirGrid, 2024); the all-island requirement fell from eight to seven in the same step (EirGrid &amp; SONI, 2026). EirGrid has procured low-carbon inertia services, which it expects to allow the minimum number of units to be reduced further over time, and it is working towards operation at up to 95% SNSP (EirGrid, 2026b).</p>
 <h3>5.2 What the cost figures measure</h3>
@@ -105,7 +108,7 @@ META-->
     <div class="out"><b id="r-co2"></b><span>kt CO₂ per year, upper bound if every MWh were replaced by gas at 0.37 t/MWh</span></div>
   </div>
   <div class="chart" id="chart003"></div>
-  <p class="caption">Figure 1. Value of wind dispatched down, 2025–2030, under two illustrative scenarios (€ million/yr): available wind grows linearly to 30 TWh by 2030; the dispatch-down rate either rises to 20% (rules unchanged) or falls to 5% by 2028 (rules relaxed as planned). Both paths are scenarios, not forecasts.</p>
+  <p class="caption">Figure 2. Value of wind dispatched down, 2025–2030, under two illustrative scenarios (€ million/yr): available wind grows linearly to 30 TWh by 2030; the dispatch-down rate either rises to 20% (rules unchanged) or falls to 5% by 2028 (rules relaxed as planned). Both paths are scenarios, not forecasts.</p>
 </div>
 <p>At the defaults, about 2.1 TWh of wind is dispatched down each year, worth roughly €127 million at €60/MWh, an order of magnitude below the network imperfections charge. The gap is the point: the charge measures the system-wide cost of operating within the current limits, while the energy itself, valued at plausible prices, is a smaller sum. Both matter, but they answer different questions.</p>
 
@@ -122,6 +125,8 @@ META-->
   <li><b>Separate constraint and curtailment in public reporting of costs</b>, so that the cost of operating rules can be distinguished from the cost of network limits. The SEM Committee has already asked the system operators to improve the quality of their reporting on constraints and curtailment (SEM Committee, 2026a).</li>
   <li><b>Interconnection.</b> The 700 MW Celtic Interconnector to France is expected in commercial operation in the fourth quarter of 2028 (EirGrid, 2026a); Newbery (2021) estimates its effect on curtailment as smaller than raising SNSP.</li>
 </ul>
+<p>Figure 3 maps each lever to the limit it acts on. No single lever addresses all three: transmission investment acts on constraints, the operating-rule changes on curtailment, and inertia services make those changes safe.</p>
+<figure class="sysfig" id="fig3"><p class="hint">Scroll sideways to see the whole figure.</p><div class="scroll"><!--SVG:003-intervention-map--></div><figcaption><b>Figure 3. Which lever addresses which limit.</b> Levers from Sections 8 and 9, the limit each acts on directly or indirectly, their status, and their main second-order effect.<span class="basis">Basis: author's synthesis of EirGrid &amp; SONI (2025b), EirGrid (2026a, 2026b), SEM Committee (2026a) and Newbery (2021). Status as reported; "proposal" is not an existing instrument.</span></figcaption></figure>
 <h3>9.2 Proposals, not existing instruments</h3>
 <p>Changes to the capacity market so that it rewards flexibility and low-carbon inertia rather than conventional availability alone would be a policy change for the SEM Committee and would need state-aid approval. This paper names it as a direction for further research, not as an available lever.</p>
 <h3>9.3 Second-order effects</h3>
@@ -145,7 +150,7 @@ META-->
 <p>EirGrid. (2024, April 11). <em>Number of large fossil-fuel generators that must operate on Ireland's grid reduced</em>. https://www.eirgrid.ie/news/number-large-fossil-fuel-generators-must-operate-irelands-grid-reduced</p>
 <p>EirGrid. (2026a). <em>Celtic Interconnector</em> [Project page]. https://www.eirgrid.ie/celticinterconnector</p>
 <p>EirGrid. (2026b, July 28). <em>EirGrid statement on renewable integration and dispatch down</em>. https://www.eirgrid.ie/news/eirgrid-statement-renewable-integration-and-dispatch-down</p>
-<p>EirGrid &amp; SONI. (2025). <em>Annual renewable energy constraint and curtailment report 2024</em>. https://cms.eirgrid.ie/sites/default/files/publications/Annual-Renewable-Constraint-and-Curtailment-Report-2024-V1.0.pdf</p>
+<p>EirGrid &amp; SONI. (2025a). <em>Annual renewable energy constraint and curtailment report 2024</em>. https://cms.eirgrid.ie/sites/default/files/publications/Annual-Renewable-Constraint-and-Curtailment-Report-2024-V1.0.pdf</p>
 <p>EirGrid &amp; SONI. (2025b). <em>Operational policy roadmap 2025–2035</em>. https://cms.eirgrid.ie/operational-policy-roadmap-2025-2035</p>
 <p>EirGrid &amp; SONI. (2026). <em>Annual renewable energy constraint and curtailment report 2025</em>. https://cms.eirgrid.ie/sites/default/files/publications/Annual-Renewable-Constraint-and-Curtailment-Report-2025-V1.0.pdf</p>
 <p>EirGrid Group. (2025, June 11). <em>EirGrid Group publishes its 2024 annual report</em>. https://www.eirgrid.ie/news/eirgrid-group-publishes-its-2024-annual-report</p>
@@ -171,6 +176,7 @@ META-->
 </div>
 <h2>Appendix B. Revision note</h2>
 <div class="appendix">
+<p>Version 2.1 (26 December 2026) adds three system maps, Figures 1 and 3, drawn from the evidence already in the paper; the former Figure 1 is now Figure 2. Findings, figures and calculations are unchanged.</p>
 <p>Version 2.0 (26 December 2026) replaces the May 2026 paper “The €700M Paradox” and its December 2026 correction note. Main changes: new title and research question; the €700M figure identified as the operators' forecast of total network imperfections costs and no longer used as the value of wind lost; the binding constraint located in minimum units rather than the SNSP limit; dated history of the operating rules; corrected figures from primary sources; precise exergetic language; a model that values only the energy dispatched down, with the unsupported capital-cost “payback” removed; levers separated from proposals; second-order effects added; the lens previously called Ecological is now named Environmental, with ecosystem effects read inside it. Earlier versions are kept in the repository archive. The full change record is in <a href="https://github.com/Ahmet-Selahaddin-Topbas/leargas-si/blob/main/research/AUDIT.md">AUDIT.md</a>.</p>
 </div>
 <script>

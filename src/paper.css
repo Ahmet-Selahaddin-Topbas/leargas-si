@@ -91,6 +91,17 @@ code, .eq { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14
 
 /* print / PDF (A4) */
 @page { size: A4; margin: 22mm 18mm 18mm 18mm; }
+
+/* system maps */
+.sysfig { margin: 32px 0 36px; }
+.sysfig .scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); }
+.sysfig svg { width: 100%; height: auto; display: block; }
+.sysfig figcaption { font-family: var(--sans); font-size: 13px; line-height: 1.5; color: var(--ink-2); margin-top: 10px; }
+.sysfig figcaption b { color: var(--ink); }
+.sysfig figcaption .basis { display: block; color: var(--mute); margin-top: 4px; }
+.sysfig .hint { display: none; font-family: var(--sans); font-size: 11px; color: var(--mute); margin: 0 0 6px; }
+@media (max-width: 680px) { .sysfig svg { min-width: 660px; } .sysfig .hint { display: block; } }
+
 @media print {
   body { background: #fff; font-size: 10.5pt; line-height: 1.5; }
   .topbar, .controls, .no-print { display: none !important; }
@@ -101,7 +112,10 @@ code, .eq { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14
   h2 { font-size: 15pt; margin-top: 18pt; break-after: avoid; }
   h3 { font-size: 11.5pt; break-after: avoid; }
   table, .model, .box, figure { break-inside: avoid; }
+  .sysfig svg { min-width: 0; } .sysfig .hint { display: none; } .sysfig figcaption { font-size: 8.5pt; } .sysfig .scroll { overflow: visible; }
   .sec { break-inside: avoid; }
+  .foot { break-before: avoid; break-inside: avoid; }
+  .masthead { padding: 6pt 0 14pt; } .series { margin: 4pt 0 8pt; } h1 { margin-bottom: 6pt; } .subtitle { margin-bottom: 12pt; }
   table { font-size: 9pt; }
   .abstract, .box, .model { background: #fff; }
   .out { background: #fff; } .out b { font-size: 15pt; }

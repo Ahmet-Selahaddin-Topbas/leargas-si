@@ -24,7 +24,7 @@ SHELL = """<!DOCTYPE html>
 <meta name="citation_publication_date" content="{cite_date}">
 <meta name="citation_technical_report_institution" content="TOPBASCH Systems Lab">
 <meta name="citation_technical_report_number" content="{report_no}">
-<meta name="citation_doi" content="10.5281/zenodo.25661517">
+<meta name="citation_doi" content="10.5281/zenodo.25661516">
 <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
 <style>{css}</style>
 </head>
@@ -40,7 +40,7 @@ SHELL = """<!DOCTYPE html>
     <div><span>Author</span>Ahmet Selahaddin Topbaş · TOPBASCH Systems Lab · Management Information Systems, Adana Alparslan Türkeş Science and Technology University</div>
     <div><span>Version</span>{version}</div>
     <div><span>Status</span>Working paper. Desk-based case analysis from public sources. Not peer reviewed.</div>
-    <div><span>DOI</span><a href="https://doi.org/10.5281/zenodo.25661517">10.5281/zenodo.25661517</a> (version 2.0)</div>
+    <div><span>DOI</span><a href="https://doi.org/10.5281/zenodo.25661516">10.5281/zenodo.25661516</a> (all versions)</div>
     <div><span>Online version and data</span><a href="https://ahmet-selahaddin-topbas.github.io/leargas-si/{file}">Interactive model</a> · <a href="https://github.com/Ahmet-Selahaddin-Topbas/leargas-si">Repository</a></div>
   </div>
 </header>
@@ -68,6 +68,7 @@ for f in sorted((SRC / 'papers').glob('*.html')):
         parts = re.split(r'\n(?=<h2[ >])', rest)
         rest = parts[0] + ''.join(f'\n<section class="sec">\n{x}\n</section>' for x in parts[1:])
         body = head + sep + rest
+    body = re.sub(r'<!--SVG:([a-z0-9-]+)-->', lambda m: (ROOT / 'assets' / 'figures' / f'{m.group(1)}.svg').read_text(encoding='utf-8').strip(), body)
     out = SHELL.format(css=CSS, chart=CHART, js=js, body=body, mark=MARK, **meta)
     (ROOT / meta['file']).write_text(out, encoding='utf-8')
     print('built', meta['file'], len(out))

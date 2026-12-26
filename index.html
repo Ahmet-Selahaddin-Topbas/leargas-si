@@ -109,6 +109,10 @@
   @media (min-width: 1024px) { .split { grid-template-columns: 7fr 5fr; gap: 64px; } }
   figure { margin: 0; }
   figure svg { width: 100%; height: auto; max-width: 560px; display: block; color: var(--text-primary); }
+  .series-map { margin: 40px 0 48px; }
+  .series-map svg.sysmap { max-width: 860px; }
+  .series-map figcaption { max-width: 48rem; }
+  @media (min-width: 1024px) { .split-modes { grid-template-columns: 1fr; } .split-modes .modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 40px; } }
   figcaption { font-family: var(--sans); font-size: 0.875rem; line-height: 1.5; color: var(--text-muted); margin-top: 16px; max-width: 36rem; }
   .modes { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-strong); }
   .modes li { padding: 24px 0; border-bottom: 1px solid var(--line-subtle); }
@@ -266,7 +270,7 @@
       <div class="meta-line">
         <div><span class="mlabel">Author</span><span class="mvalue">Ahmet Selahaddin Topbaş</span></div>
         <div><span class="mlabel">Cases</span><span class="mvalue">Ireland and Britain</span></div>
-        <div><span class="mlabel">Papers</span><span class="mvalue">Working papers · version 2.0, December 2026</span></div>
+        <div><span class="mlabel">Papers</span><span class="mvalue">Working papers · version 2.1, December 2026</span></div>
       </div>
     </div>
   </header>
@@ -328,27 +332,11 @@
     <p class="kicker">The main finding</p>
     <h2 id="tri">Three ways a system loses value it already has</h2>
     <div class="reading prose"><p>Read together, the three cases are not three separate stories. They are three distinct failures, and naming them is the most useful thing the series leaves behind: a first question to bring to any new case. <em>Which of the three is this?</em></p></div>
-    <div class="split">
-      <figure>
-        <svg viewBox="0 0 560 470" role="img" aria-labelledby="tri-t tri-d">
-          <title id="tri-t">The Léargas SI Triangle</title>
-          <desc id="tri-d">A triangle whose three corners name the three failures: not captured (paper 001), can't enter (paper 002) and destroyed by design (paper 003). The centre reads: value the system already has.</desc>
-          <polygon points="280,52 500,410 60,410" fill="none" stroke="currentColor" stroke-opacity="0.24" stroke-width="1"/>
-          <text x="280" y="268" text-anchor="middle" font-family="Source Serif 4, Georgia, serif" font-style="italic" font-size="22" fill="currentColor">value the system</text>
-          <text x="280" y="296" text-anchor="middle" font-family="Source Serif 4, Georgia, serif" font-style="italic" font-size="22" fill="currentColor">already has</text>
-          <g font-family="Manrope, system-ui, sans-serif" font-weight="600" font-size="11" letter-spacing="1.8">
-            <rect x="262" y="34" width="36" height="36" fill="#245B46"/><text x="280" y="56" text-anchor="middle" fill="#F4F0E6">001</text>
-            <rect x="482" y="392" width="36" height="36" fill="#245B46"/><text x="500" y="414" text-anchor="middle" fill="#F4F0E6">002</text>
-            <rect x="42" y="392" width="36" height="36" fill="#245B46"/><text x="60" y="414" text-anchor="middle" fill="#F4F0E6">003</text>
-          </g>
-          <g font-family="Source Serif 4, Georgia, serif" font-size="20" fill="currentColor">
-            <text x="312" y="24">Not captured</text>
-            <text x="518" y="458" text-anchor="end">Can’t enter</text>
-            <text x="42" y="458">Destroyed by design</text>
-          </g>
-        </svg>
-        <figcaption>Figure 1. The Léargas SI Triangle. Each corner is one way an energy system loses value it already has; each paper is one case.</figcaption>
+    <figure class="series-map">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 500" role="img" aria-labelledby="fseries-t fseries-d" class="sysmap"><title id="fseries-t">The Léargas SI Triangle: three structural failure modes across the energy transition value chain</title><desc id="fseries-d">A triangle whose corners are the three cases: 001 not captured (data-centre waste heat), 002 cannot enter (Hornsea 3 and its grid connection), 003 destroyed by design (renewable dispatch-down). Below, the value chain: availability, capture, access, utilisation, with each case marked at the stage where its value is lost. A note says the cases are complementary perspectives, not a sequence and not an exhaustive classification.</desc><defs><marker id="fseries-a-inst" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#245B46"/></marker><marker id="fseries-a-dep" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#0B100E" stroke-width="1.4"/></marker><marker id="fseries-a-cause" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#5F615C"/></marker><marker id="fseries-a-heat" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B5832E"/></marker><marker id="fseries-a-elec" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#33536B"/></marker><marker id="fseries-a-broken" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#A4452C"/></marker></defs><rect width="780" height="500" fill="#F4F0E6"/><polygon points="240,300 390,62 540,300" fill="none" stroke="#0B100E" stroke-opacity="0.25"/><text x="390" y="222" font-family="'Source Serif 4', Georgia, serif" font-size="19" font-weight="400" fill="#0B100E" text-anchor="middle" font-style="italic"><tspan x="390" dy="0">value the system</tspan><tspan x="390" dy="24">already has</tspan></text><rect x="222" y="282" width="36" height="36" fill="#245B46"/><text x="240" y="304" font-family="Manrope, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#FBF9F4" text-anchor="middle" letter-spacing="1.2"><tspan x="240" dy="0">001</tspan></text><text x="210" y="302" font-family="'Source Serif 4', Georgia, serif" font-size="17" font-weight="400" fill="#0B100E" text-anchor="end"><tspan x="210" dy="0">Not captured</tspan></text><text x="210" y="319" font-family="Manrope, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" font-weight="400" fill="#5F615C" text-anchor="end"><tspan x="210" dy="0">data-centre waste heat, Ireland</tspan></text><rect x="372" y="44" width="36" height="36" fill="#245B46"/><text x="390" y="66" font-family="Manrope, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#FBF9F4" text-anchor="middle" letter-spacing="1.2"><tspan x="390" dy="0">002</tspan></text><text x="420" y="62" font-family="'Source Serif 4', Georgia, serif" font-size="17" font-weight="400" fill="#0B100E" text-anchor="start"><tspan x="420" dy="0">Cannot enter</tspan></text><text x="420" y="79" font-family="Manrope, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" font-weight="400" fill="#5F615C" text-anchor="start"><tspan x="420" dy="0">Hornsea 3 and its grid connection</tspan></text><rect x="522" y="282" width="36" height="36" fill="#245B46"/><text x="540" y="304" font-family="Manrope, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#FBF9F4" text-anchor="middle" letter-spacing="1.2"><tspan x="540" dy="0">003</tspan></text><text x="570" y="302" font-family="'Source Serif 4', Georgia, serif" font-size="17" font-weight="400" fill="#0B100E" text-anchor="start"><tspan x="570" dy="0">Destroyed by design</tspan></text><text x="570" y="319" font-family="Manrope, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" font-weight="400" fill="#5F615C" text-anchor="start"><tspan x="570" dy="0">renewable dispatch-down, Ireland</tspan></text><text x="20" y="370" font-family="Manrope, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.5" font-weight="700" fill="#5F615C" text-anchor="start" letter-spacing="1.4"><tspan x="20" dy="0">ENERGY TRANSITION VALUE CHAIN: A READING AID</tspan></text><rect x="20" y="388" width="176" height="58" fill="#FBF9F4" stroke="#0B100E" stroke-width="1.1"/><text x="32" y="410" font-family="Manrope, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0B100E" text-anchor="start"><tspan x="32" dy="0">Availability</tspan></text><text x="32" y="428" font-family="Manrope, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" font-weight="400" fill="#3A3D39" text-anchor="start"><tspan x="32" dy="0">energy exists or can be made</tspan></text><path d="M198,417 L211,417" fill="none" stroke="#5F615C" stroke-width="1.3" marker-end="url(#fseries-a-cause)"/><rect x="214" y="388" width="176" height="58" fill="#FBF9F4" stroke="#0B100E" stroke-width="1.1"/><text x="226" y="410" font-family="Manrope, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0B100E" text-anchor="start"><tspan x="226" dy="0">Capture</tspan></text><text x="226" y="428" font-family="Manrope, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" font-weight="400" fill="#3A3D39" text-anchor="start"><tspan x="226" dy="0">turned into something usable</tspan></text><rect x="350" y="397" width="30" height="17" fill="#245B46"/><text x="365" y="409.5" font-family="Manrope, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.5" font-weight="700" fill="#FBF9F4" text-anchor="middle" letter-spacing="0.8"><tspan x="365" dy="0">001</tspan></text><path d="M392,417 L405,417" fill="none" stroke="#5F615C" stroke-width="1.3" marker-end="url(#fseries-a-cause)"/><rect x="408" y="388" width="176" height="58" fill="#FBF9F4" stroke="#0B100E" stroke-width="1.1"/><text x="420" y="410" font-family="Manrope, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0B100E" text-anchor="start"><tspan x="420" dy="0">Access</tspan></text><text x="420" y="428" font-family="Manrope, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" font-weight="400" fill="#3A3D39" text-anchor="start"><tspan x="420" dy="0">connected to the system</tspan></text><rect x="544" y="397" width="30" height="17" fill="#245B46"/><text x="559" y="409.5" font-family="Manrope, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.5" font-weight="700" fill="#FBF9F4" text-anchor="middle" letter-spacing="0.8"><tspan x="559" dy="0">002</tspan></text><path d="M586,417 L599,417" fill="none" stroke="#5F615C" stroke-width="1.3" marker-end="url(#fseries-a-cause)"/><rect x="602" y="388" width="176" height="58" fill="#FBF9F4" stroke="#0B100E" stroke-width="1.1"/><text x="614" y="410" font-family="Manrope, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0B100E" text-anchor="start"><tspan x="614" dy="0">Utilisation</tspan></text><text x="614" y="428" font-family="Manrope, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="10.5" font-weight="400" fill="#3A3D39" text-anchor="start"><tspan x="614" dy="0">used once it is there</tspan></text><rect x="738" y="397" width="30" height="17" fill="#245B46"/><text x="753" y="409.5" font-family="Manrope, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="9.5" font-weight="700" fill="#FBF9F4" text-anchor="middle" letter-spacing="0.8"><tspan x="753" dy="0">003</tspan></text><text x="20" y="474" font-family="'Source Serif 4', Georgia, serif" font-size="10.5" font-weight="400" fill="#3A3D39" text-anchor="start" font-style="italic"><tspan x="20" dy="0">The three cases are complementary perspectives on where value is lost, not stages of one process and</tspan><tspan x="20" dy="13.5">not a complete list of how energy transitions fail. In a new case, the first question is: which of the three is this?</tspan></text></svg>
+        <figcaption>Figure 1. The Léargas SI Triangle: three structural failure modes across the energy transition value chain. Each corner is one way an energy system loses value it already has; each paper is one case. The chain below is a reading aid, not a sequence.</figcaption>
       </figure>
+    <div class="split split-modes">
       <ol class="modes">
         <li><span class="num">001 · DATA-CENTRE WASTE HEAT, IRELAND</span><h3>Not captured</h3><p>The value exists, but no one opens the chain to use it. Nothing is broken; the connection was simply never made.</p></li>
         <li><span class="num">002 · HORNSEA 3 OFFSHORE WIND, BRITAIN</span><h3>Can’t enter</h3><p>The value is ready, but the connection that lets it in is late. The failure sits at the seam between two systems built on different clocks, and the cost falls on the side that did not cause it.</p></li>
@@ -370,12 +358,12 @@
           <h3><a href="TOPBASCH_Lab001_Thermal_Infrastructure.html">Thermal Infrastructure as Settlement Policy</a></h3>
           <p class="standfirst">Why data-centre waste heat is not captured in Ireland, and what would change that.</p>
           <p class="finding"><span class="figure-line">About 6% of a national target.</span> Under stated assumptions, one 100 MW campus could supply usable heat for about 29,000 new homes, after heat pumps, seasonal mismatch and losses. EU law already requires data centres to use their waste heat where feasible; what is missing in Ireland is anyone both obliged and equipped to connect it.</p>
-          <a class="textlink" href="TOPBASCH_Lab001_Thermal_Infrastructure.html">Read paper 001 →</a> &nbsp; <a class="textlink" href="docs/pdf/Leargas-SI-WP001-Thermal-Infrastructure-v2.0.pdf">PDF</a>
+          <a class="textlink" href="TOPBASCH_Lab001_Thermal_Infrastructure.html">Read paper 001 →</a> &nbsp; <a class="textlink" href="docs/pdf/Leargas-SI-WP001-Thermal-Infrastructure-v2.1.pdf">PDF</a>
         </div>
         <div class="side">
           <div class="pair"><span class="mlabel">Case</span><span class="mvalue">Data centres and district heating, Ireland</span></div>
           <div class="pair"><span class="mlabel">Model</span><span class="mvalue">Usable heat, heat-pump electricity and share of the 2030 target, by size, capture, COP and seasonal use</span></div>
-          <div class="pair"><span class="mlabel">Version</span><span class="mvalue">2.0 · December 2026 · first published May 2026</span></div>
+          <div class="pair"><span class="mlabel">Version</span><span class="mvalue">2.1 · December 2026 · first published May 2026</span></div>
           <span class="status">Working paper · not peer reviewed</span>
         </div>
       </li>
@@ -385,12 +373,12 @@
           <h3><a href="TOPBASCH_Lab002_Hornsea3_BA_Enhanced.html">Stranded Watts</a></h3>
           <p class="standfirst">Grid-connection readiness and the Hornsea 3 offshore wind farm.</p>
           <p class="finding"><span class="figure-line">£121M shifted, about £1.4M lost.</span> A two-month delay moves about £121M of contract revenue later; if it is deferred rather than lost, the cost of waiting is about £1.4M. The real finding is who carries it: the generator, because transmission owners’ delay damages are mostly set at £0 a day.</p>
-          <a class="textlink" href="TOPBASCH_Lab002_Hornsea3_BA_Enhanced.html">Read paper 002 →</a> &nbsp; <a class="textlink" href="docs/pdf/Leargas-SI-WP002-Stranded-Watts-v2.0.pdf">PDF</a>
+          <a class="textlink" href="TOPBASCH_Lab002_Hornsea3_BA_Enhanced.html">Read paper 002 →</a> &nbsp; <a class="textlink" href="docs/pdf/Leargas-SI-WP002-Stranded-Watts-v2.1.pdf">PDF</a>
         </div>
         <div class="side">
           <div class="pair"><span class="mlabel">Case</span><span class="mvalue">Hornsea 3, North Sea, UK</span></div>
           <div class="pair"><span class="mlabel">Model</span><span class="mvalue">Output and revenue shifted, and the cost of waiting, by delay, capacity factor, price and discount rate</span></div>
-          <div class="pair"><span class="mlabel">Version</span><span class="mvalue">2.0 · December 2026 · first published May 2026</span></div>
+          <div class="pair"><span class="mlabel">Version</span><span class="mvalue">2.1 · December 2026 · first published May 2026</span></div>
           <span class="status">Working paper · not peer reviewed</span>
         </div>
       </li>
@@ -400,12 +388,12 @@
           <h3><a href="TOPBASCH_Lab003_SNSP_Paradox.html">Switched Off by Design</a></h3>
           <p class="standfirst">Renewable dispatch-down and system operating rules in Ireland. First published in May 2026 as “The €700M Paradox”.</p>
           <p class="finding"><span class="figure-line">2.1 TWh of wind dispatched down.</span> Across the island in 2025, 13.4% of available wind (EirGrid), worth about €127M at an assumed €60/MWh. In 2024, about 96% of the Republic’s curtailment fell in the category driven by high-frequency and minimum-generation limits, which include the rule that keeps a minimum number of conventional units running.</p>
-          <a class="textlink" href="TOPBASCH_Lab003_SNSP_Paradox.html">Read paper 003 →</a> &nbsp; <a class="textlink" href="docs/pdf/Leargas-SI-WP003-Switched-Off-by-Design-v2.0.pdf">PDF</a>
+          <a class="textlink" href="TOPBASCH_Lab003_SNSP_Paradox.html">Read paper 003 →</a> &nbsp; <a class="textlink" href="docs/pdf/Leargas-SI-WP003-Switched-Off-by-Design-v2.1.pdf">PDF</a>
         </div>
         <div class="side">
           <div class="pair"><span class="mlabel">Case</span><span class="mvalue">All-island grid, Ireland</span></div>
           <div class="pair"><span class="mlabel">Model</span><span class="mvalue">Value of wind dispatched down, by dispatch-down rate, available wind and price</span></div>
-          <div class="pair"><span class="mlabel">Version</span><span class="mvalue">2.0 · December 2026 · first published May 2026</span></div>
+          <div class="pair"><span class="mlabel">Version</span><span class="mvalue">2.1 · December 2026 · first published May 2026</span></div>
           <span class="status">Working paper · not peer reviewed</span>
         </div>
       </li>
@@ -452,14 +440,14 @@
         <p>Léargas SI was also tried in other forms, including a small benchmarking pilot and a live-data browser tool. They are kept as <a href="https://github.com/Ahmet-Selahaddin-Topbas/leargas-si/tree/main/archive">early work</a> and are not part of the approach.</p>
         <p>The papers were written with substantial help from an AI assistant; the questions, the cases and the judgement are the author’s. See <a href="https://github.com/Ahmet-Selahaddin-Topbas/leargas-si/blob/main/AI_USE.md">how AI was used</a>.</p>
         <p class="mlabel" style="margin-top:32px">Cite this work</p>
-        <p class="cite">Topbaş, A. S. (2026). <em>Léargas SI: Energy transition value chain research series</em> (Working Papers 001–003, version 2.0). TOPBASCH Systems Lab. <a href="https://doi.org/10.5281/zenodo.25661517">https://doi.org/10.5281/zenodo.25661517</a></p><p style="margin-top:12px">Each paper has its own suggested citation on its first page.</p>
+        <p class="cite">Topbaş, A. S. (2026). <em>Léargas SI: Energy transition value chain research series</em> (Working Papers 001–003, version 2.1). TOPBASCH Systems Lab. <a href="https://doi.org/10.5281/zenodo.25661516">https://doi.org/10.5281/zenodo.25661516</a></p><p style="margin-top:12px">Each paper has its own suggested citation on its first page.</p>
       </div>
       <div class="facts">
         <div class="pair"><span class="mlabel">Project</span><span class="mvalue">TB-R01 · TOPBASCH Systems Lab</span></div>
         <div class="pair"><span class="mlabel">Format</span><span class="mvalue">Approach and three working papers, as interactive pages and PDFs</span></div>
         <div class="pair"><span class="mlabel">Sources</span><span class="mvalue">EirGrid, CSO, CRU, SEM Committee, NESO, Ofgem, DESNZ, Ørsted, EU law and peer-reviewed literature, as cited in each paper</span></div>
-        <div class="pair"><span class="mlabel">Status</span><span class="mvalue">Working papers, version 2.0 · December 2026 · not peer reviewed</span></div>
-        <div class="pair"><span class="mlabel">DOI</span><span class="mvalue"><a href="https://doi.org/10.5281/zenodo.25661517">10.5281/zenodo.25661517</a> (v2.0) · <a href="https://doi.org/10.5281/zenodo.25661516">all versions</a></span></div>
+        <div class="pair"><span class="mlabel">Status</span><span class="mvalue">Working papers, version 2.1 · December 2026 · not peer reviewed</span></div>
+        <div class="pair"><span class="mlabel">DOI</span><span class="mvalue"><a href="https://doi.org/10.5281/zenodo.25661516">10.5281/zenodo.25661516</a> (all versions) · <a href="https://doi.org/10.5281/zenodo.25661517">v2.0</a></span></div>
         <div class="pair"><span class="mlabel">Licence</span><span class="mvalue"><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></div>
         <div class="pair"><span class="mlabel">Repository</span><span class="mvalue"><a href="https://github.com/Ahmet-Selahaddin-Topbas/leargas-si">Ahmet-Selahaddin-Topbas/leargas-si</a></span></div>
       </div>

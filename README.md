@@ -32,9 +32,9 @@ The series follows value along the energy chain: available, captured (001), able
 
 | # | Paper | Case | Where the value breaks | PDF |
 |---|---|---|---|---|
-| **001** | [Thermal Infrastructure as Settlement Policy](https://ahmet-selahaddin-topbas.github.io/leargas-si/TOPBASCH_Lab001_Thermal_Infrastructure.html) | Ireland: data-centre waste heat and district heating | **Not captured.** EU law already requires data centres to use waste heat where feasible; no actor in Ireland is yet both obliged and equipped to connect it | [v2.0](docs/pdf/Leargas-SI-WP001-Thermal-Infrastructure-v2.0.pdf) |
-| **002** | [Stranded Watts](https://ahmet-selahaddin-topbas.github.io/leargas-si/TOPBASCH_Lab002_Hornsea3_BA_Enhanced.html) | Great Britain: Hornsea 3 and its delayed onshore connection | **Can't enter.** The cost of a late connection falls on the generator; transmission owners' delay damages are mostly £0 a day | [v2.0](docs/pdf/Leargas-SI-WP002-Stranded-Watts-v2.0.pdf) |
-| **003** | [Switched Off by Design](https://ahmet-selahaddin-topbas.github.io/leargas-si/TOPBASCH_Lab003_SNSP_Paradox.html) (first published as "The €700M Paradox") | Ireland: renewable dispatch-down and system operating rules | **Destroyed by design.** Most curtailment falls in the category driven by minimum-generation requirements, not the SNSP limit itself | [v2.0](docs/pdf/Leargas-SI-WP003-Switched-Off-by-Design-v2.0.pdf) |
+| **001** | [Thermal Infrastructure as Settlement Policy](https://ahmet-selahaddin-topbas.github.io/leargas-si/TOPBASCH_Lab001_Thermal_Infrastructure.html) | Ireland: data-centre waste heat and district heating | **Not captured.** EU law already requires data centres to use waste heat where feasible; no actor in Ireland is yet both obliged and equipped to connect it | [v2.1](docs/pdf/Leargas-SI-WP001-Thermal-Infrastructure-v2.1.pdf) |
+| **002** | [Stranded Watts](https://ahmet-selahaddin-topbas.github.io/leargas-si/TOPBASCH_Lab002_Hornsea3_BA_Enhanced.html) | Great Britain: Hornsea 3 and its delayed onshore connection | **Can't enter.** The cost of a late connection falls on the generator; transmission owners' delay damages are mostly £0 a day | [v2.1](docs/pdf/Leargas-SI-WP002-Stranded-Watts-v2.1.pdf) |
+| **003** | [Switched Off by Design](https://ahmet-selahaddin-topbas.github.io/leargas-si/TOPBASCH_Lab003_SNSP_Paradox.html) (first published as "The €700M Paradox") | Ireland: renewable dispatch-down and system operating rules | **Destroyed by design.** Most curtailment falls in the category driven by minimum-generation requirements, not the SNSP limit itself | [v2.1](docs/pdf/Leargas-SI-WP003-Switched-Off-by-Design-v2.1.pdf) |
 
 Read together, the three cases form the **Léargas SI Triangle**: three ways an energy system loses value it already has. In a new case, the first question is *which of the three is this?*
 
@@ -58,6 +58,7 @@ Earlier experiments under the Léargas name (a DEA + Malmquist pilot, a live-dat
 | `TOPBASCH_Lab00*.html` | The three papers, built pages with interactive calculations (URLs kept from May 2026) |
 | `src/` | Paper sources (`src/papers/00X.html`), shared style and chart code, and the build script |
 | `docs/pdf/` | PDF versions for download and citation |
+| `assets/figures/` | System maps as SVG (inlined into the papers) and PNG; drawn by `tools/figures.py` |
 | `tools/` | `make_pdfs.py` (PDF export) and `check_models.py` (tests every calculation against an independent implementation) |
 | `LICENSE`, `CITATION.cff`, `.zenodo.json` | Licence (CC BY 4.0) and citation metadata, also used by Zenodo for the DOI |
 | `research/AUDIT.md` | Claim register, model audit, change log and readiness assessment |
@@ -67,9 +68,9 @@ Earlier experiments under the Léargas name (a DEA + Malmquist pilot, a live-dat
 
 ## Cite
 
-The series: Topbaş, A. S. (2026). *Léargas SI: Energy transition value chain research series* (Working Papers 001–003, version 2.0). TOPBASCH Systems Lab. https://ahmet-selahaddin-topbas.github.io/leargas-si/
+The series: Topbaş, A. S. (2026). *Léargas SI: Energy transition value chain research series* (Working Papers 001–003, version 2.1). TOPBASCH Systems Lab. https://ahmet-selahaddin-topbas.github.io/leargas-si/
 
-Version 2.0 DOI: [https://doi.org/10.5281/zenodo.25661517](https://doi.org/10.5281/zenodo.25661517). All versions (always resolves to the latest): [https://doi.org/10.5281/zenodo.25661516](https://doi.org/10.5281/zenodo.25661516).
+DOI for all versions (resolves to the latest): [https://doi.org/10.5281/zenodo.25661516](https://doi.org/10.5281/zenodo.25661516). Version 2.0: [https://doi.org/10.5281/zenodo.25661517](https://doi.org/10.5281/zenodo.25661517).
 
 Each paper has its own suggested citation on its first page.
 

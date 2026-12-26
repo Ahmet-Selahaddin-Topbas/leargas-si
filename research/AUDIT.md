@@ -237,6 +237,7 @@ Two facts in the interim December correction notes were themselves wrong and are
 - `tools/check_models.py` added (Section 4.4); `tools/make_pdfs.py` added.
 - Print layout: each top-level section is kept whole on a page where it fits, so short sections are no longer split by a page break.
 - Licence CC BY 4.0 added (LICENSE), with CITATION.cff and .zenodo.json.
+- Version 2.1: seven system maps added (Sections 9–10 below); papers now cite the all-versions DOI.
 - The Ecological lens renamed Environmental in all papers and documents (ecosystem effects read inside it). The claim register in Section 3 keeps the old name, because it describes the papers as they were.
 - Landing page, README, METHOD.md (positioning paragraph and references) and AI_USE.md updated; `archive/2026-12-corrected/` added.
 
@@ -262,6 +263,31 @@ Two facts in the interim December correction notes were themselves wrong and are
 3. Interviews with operators and regulators, which all three papers name as the stronger design.
 4. ~~A licence~~ Done: CC BY 4.0 (LICENSE, 26 December 2026).
 5. ~~A DOI~~ Done: version 2.0 archived on Zenodo, https://doi.org/10.5281/zenodo.25661517 (all versions: https://doi.org/10.5281/zenodo.25661516).
+
+## 9. System map register (version 2.1)
+
+Seven figures, drawn in code (`tools/figures.py`, shared style in `tools/figkit.py`) and stored as SVG in `assets/figures/`, with 2.5× PNG copies in `assets/figures/png/`. The build inlines each SVG into its paper, so the pages and PDFs do not depend on any external board.
+
+**Shared visual language.** Electricity = slate bands or arrows; heat = ochre; heat not used = light grey; institutional or contractual role = green dashed arrow; "must be ready before" = dotted arrow with open head; causal influence = thin grey arrow; missing link or seam = terracotta dashed. Solid box = reported fact or actor; dashed box = scenario, assumption or interpretation; green dashed box = lever under way or proposal; terracotta box = the broken link. Status pills use the papers' own labels.
+
+| File | Paper, location | Type | Question it answers | Main components | Relationship types | Source basis | Evidence status |
+|---|---|---|---|---|---|---|---|
+| `series-leargas-si-triangle.svg` | Landing page, Figure 1 | Series map | How do the three cases relate? | Three failure modes; value chain availability → capture → access → utilisation | Reading-aid sequence only | The three papers | Author's framework; stated as not sequential and not exhaustive |
+| `001-thermal-energy-flow.svg` | 001, Section 2.1, Figure 1 | Energy flow (Sankey) | Where does data-centre heat go, and how much is usable? | IT electricity, IT heat, recovery interface, heat pumps, network, users; rejected, unmatched, lost heat | Physical flows, proportional | Model in Section 7 (Appendix A) | Scenario values at default settings; overhead marked outside the model |
+| `001-value-capture-system.svg` | 001, Section 8, Figure 3 | Governance and intervention map | Why does recovered heat not reach users? | Physical chain; operator, network owner, customers; EED Art. 26, Irish framework, CRU, spatial planning; levers ①–④ | Heat flow; institutional roles; missing agreements | Directive (EU) 2023/1791; CRU (2025); Government of Ireland (2024); SDCC and Codema (Tallaght) | Reported rules and actors; broken link is the paper's finding |
+| `002-offshore-grid-architecture.svg` | 002, Section 2, Figure 1 | Architecture, dependency and timeline | What must be ready for export, and who owns each part? | Turbines, offshore HVDC converters (2), export cables, onshore converters (2), National Grid works, GB system; seam; key dates | Electricity path; readiness dependencies | Ørsted (2022, 2024, 2026a, 2026b) | Reported; expected operation date marked as expected; array cables not shown |
+| `002-delay-cost-pathway.svg` | 002, Section 8, Figure 3 | Causal and value pathway with intervention | How does a late connection become a cost, and who pays? | Delay, later operation, shifted output, CfD window outcomes, TO, generator, consumers, Ofgem lever, side effects | Causal; institutional; gap | Ørsted (2026a); DESNZ (2024b); Ofgem (2026a, 2026b); Section 7 | Reported, scenario and interpretation each labelled |
+| `003-dispatch-down-mechanism.svg` | 003, Section 5, Figure 1 | Mechanism map with stacked bar | Why is available wind dispatched down, and by which limit? | Availability, operators, generation; network constraints, SNSP 75%, minimum units; stability needs; 2025 volumes | Electricity; "sets" relations; colour key | EirGrid & SONI (2025a, 2026); EirGrid (2024) | Category volumes derived from reports and rounded (Table 1) |
+| `003-intervention-map.svg` | 003, Section 9.1, Figure 3 | Intervention matrix | Which lever acts on which limit, and with what side effect? | Seven levers × three limits; status; second-order effects | Direct / indirect action | EirGrid & SONI (2025b); EirGrid (2026a, 2026b); SEM Committee (2026a); Newbery (2021) | Status as reported; one proposal labelled |
+
+## 10. Visual QA report (version 2.1, 26 December 2026)
+
+- **Accuracy against the text.** Every label, number and status in each figure was checked against its paper: 001 quantities equal the model defaults (613, 307, 123, 429, 193, 174 GWh; ≈29,000 homes; 6.4%); 002 dates and figures match Table 1 and Section 7 (£121M, £1.4M); 003 volumes match Table 1 (2,139; ≈1,425; ≈597; ≈116; ≈714 GWh). No figure adds a claim the paper does not make. Two wordings were narrowed during the check: the reporting lever in 003 says the SEM Committee asked for better reporting, and the Celtic Interconnector is marked "planned" because the paper gives only its expected date.
+- **Relationships.** Each arrow type has one meaning and a legend. No feedback loops are drawn, because none is justified by the evidence in the papers.
+- **Rendering.** Pages render with no JavaScript errors; the calculation tests still pass (42/42). On phones (390 px) figures keep a 660 px minimum width inside a sideways scroll, with a hint, so labels stay legible; the page itself does not overflow. In the PDFs each figure fits the column, is kept whole on one page, and remains legible at 100%.
+- **Numbering.** In each paper the system maps are Figures 1 and 3 and the interactive chart is Figure 2; each figure is referred to in the text before it appears.
+- **Side fix.** The two EirGrid & SONI 2025 references in 003 are now labelled 2025a and 2025b consistently.
+- **Miro.** Not used: the Miro connection was not available in this working session. The SVG files are the editable masters; the PNG copies can be placed on a Miro board for review.
 
 ## Sources used in this audit
 
