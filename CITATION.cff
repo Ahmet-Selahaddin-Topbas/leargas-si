@@ -9,6 +9,11 @@ authors:
     affiliation: "TOPBASCH Systems Lab; Management Information Systems, Adana Alparslan Türkeş Science and Technology University"
 version: "2.0"
 date-released: "2026-12-26"
+doi: "10.5281/zenodo.25661517"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25661516"
+    description: "Concept DOI for all versions"
 license: CC-BY-4.0
 url: "https://ahmet-selahaddin-topbas.github.io/leargas-si/"
 repository-code: "https://github.com/Ahmet-Selahaddin-Topbas/leargas-si"

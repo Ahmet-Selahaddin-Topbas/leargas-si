@@ -261,7 +261,7 @@ Two facts in the interim December correction notes were themselves wrong and are
 2. Site-level data for 001 (hourly heat profiles, network routing, costs) and contract data for 002.
 3. Interviews with operators and regulators, which all three papers name as the stronger design.
 4. ~~A licence~~ Done: CC BY 4.0 (LICENSE, 26 December 2026).
-5. A DOI via Zenodo: metadata prepared (`.zenodo.json`, `CITATION.cff`); issued when the GitHub release is archived by Zenodo.
+5. ~~A DOI~~ Done: version 2.0 archived on Zenodo, https://doi.org/10.5281/zenodo.25661517 (all versions: https://doi.org/10.5281/zenodo.25661516).
 
 ## Sources used in this audit
 

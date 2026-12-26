@@ -12,6 +12,8 @@
 
 # Léargas SI
 
+[![DOI](https://zenodo.org/badge/github/1239102963.svg)](https://doi.org/10.5281/zenodo.25661516)
+
 > **Find the broken link, not the symptom.**
 
 *Léargas* is Irish for "insight". Léargas SI is how we analyse energy systems. It is not a product, a scoring model or a fixed template: it is a way of looking, applied here in three working papers on Ireland and Britain: the **Energy Transition Value Chain Research Series**.
@@ -66,6 +68,8 @@ Earlier experiments under the Léargas name (a DEA + Malmquist pilot, a live-dat
 ## Cite
 
 The series: Topbaş, A. S. (2026). *Léargas SI: Energy transition value chain research series* (Working Papers 001–003, version 2.0). TOPBASCH Systems Lab. https://ahmet-selahaddin-topbas.github.io/leargas-si/
+
+Version 2.0 DOI: [https://doi.org/10.5281/zenodo.25661517](https://doi.org/10.5281/zenodo.25661517). All versions (always resolves to the latest): [https://doi.org/10.5281/zenodo.25661516](https://doi.org/10.5281/zenodo.25661516).
 
 Each paper has its own suggested citation on its first page.
 
