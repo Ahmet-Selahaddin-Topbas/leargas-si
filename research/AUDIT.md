@@ -235,6 +235,7 @@ Two facts in the interim December correction notes were themselves wrong and are
 
 **Repository**
 - `tools/check_models.py` added (Section 4.4); `tools/make_pdfs.py` added.
+- The Ecological lens renamed Environmental in all papers and documents (ecosystem effects read inside it). The claim register in Section 3 keeps the old name, because it describes the papers as they were.
 - Landing page, README, METHOD.md (positioning paragraph and references) and AI_USE.md updated; `archive/2026-12-corrected/` added.
 
 ## 8. Readiness assessment and final report

@@ -18,7 +18,7 @@
 
 ## The approach
 
-1. **Look through every lens.** Read the case through all six lenses (Technical, Financial, Political, Ecological, Social, Exergetic) before deciding which one matters, because we cannot know in advance which discipline the broken link belongs to.
+1. **Look through every lens.** Read the case through all six lenses (Technical, Financial, Political, Environmental, Social, Exergetic) before deciding which one matters, because we cannot know in advance which discipline the broken link belongs to.
 2. **Find the broken link.** Go deep where the chain leads, stop at the one link that fails, and ask why it stays broken: the root cause, not the symptom.
 3. **Fix it without breaking something else.** Point to a lever that already exists, and name what the fix could change elsewhere in the system.
 

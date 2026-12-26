@@ -17,7 +17,7 @@ In the version 2.0 working papers, step 1 is the six-lens assessment (Section 6)
 | **Technical** | Does the infrastructure physically work, and what is the binding constraint? |
 | **Financial** | Who pays, who earns, and what does the delay or loss cost? |
 | **Political** | Which institutions, rules and regulators shape the outcome? Legal and regulatory matters are read here. |
-| **Ecological** | What happens to emissions and the natural system? |
+| **Environmental** | What happens to emissions, air, water, land and ecosystems, including biodiversity and habitat? |
 | **Social** | Who is affected, and how is the cost or benefit shared? |
 | **Exergetic** | Not only how much energy, but what *quality* of energy is lost, stranded or recoverable. |
 
@@ -30,7 +30,7 @@ The lenses are a structured qualitative reading. They carry no scores, weights o
 | April 2026 | First written framework ("5-P model"), with Data Envelopment Analysis and the Malmquist index planned as the quantitative core | Technical, Economic, Political, Ecological, Social |
 | Early May 2026 | **Framework v2** (the name used in the papers): the Exergetic lens is added and Economic is named Financial | Technical, Financial, Political, Ecological, Social, Exergetic |
 | Later May 2026 | The framework is described in relation to PESTLE, the familiar strategy checklist | same six |
-| December 2026 | Restated as an **approach** in three steps (look, find, fix without breaking), no longer as a framework or product | same six |
+| December 2026 | Restated as an **approach** in three steps (look, find, fix without breaking), no longer as a framework or product; Ecological renamed **Environmental**, with ecological matters kept inside it | Technical, Financial, Political, Environmental, Social, Exergetic |
 
 The three papers apply Framework v2, first in May 2026 and again in version 2.0 (December 2026).
 
@@ -39,7 +39,7 @@ The three papers apply Framework v2, first in May 2026 and again in version 2.0 
 The papers describe Léargas SI as built on PESTLE, saying that it "replaces the generic Economic and Environmental lenses with a domain-calibrated Exergetic lens". Read against the lens list, that sentence is imprecise, and this note gives the corrected reading:
 
 - **Technological, Political and Social** carry over as Technical, Political and Social.
-- **Economic** became **Financial**, and **Environmental** became **Ecological**. They were renamed, not removed.
+- **Economic** became **Financial**, and **Environmental** was first named **Ecological**. They were renamed, not removed. In December 2026 the lens went back to **Environmental**: it is the term readers know from PESTLE, it covers emissions and resource use as well as ecosystems, and ecological matters (biodiversity, habitat, ecosystem balance) are read inside it as sub-dimensions.
 - **Exergetic** was **added**, as a sixth lens. It replaced nothing: the framework had five lenses before it, none of them Legal.
 - **Legal** has no lens of its own. In the three papers, legal and regulatory questions (regulators' powers, connection rules, operating limits) are read under the Political lens.
 
@@ -53,10 +53,9 @@ What Léargas SI does is combine them in a fixed order for case analysis: every 
 
 ## Open revisions
 
-These are under consideration and not decided:
+Under consideration and not decided:
 
-1. **Ecological → Environmental.** Renaming the lens to Environmental, with ecological matters (biodiversity, habitat, ecosystem balance and interactions) kept inside it as sub-dimensions.
-2. **Legal.** Whether legal and regulatory questions stay inside the Political lens or become a lens of their own.
+1. **Legal.** Whether legal and regulatory questions stay inside the Political lens or become a lens of their own.
 
 ## What the approach is not
 
