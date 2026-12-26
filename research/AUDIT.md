@@ -287,7 +287,7 @@ Seven figures, drawn in code (`tools/figures.py`, shared style in `tools/figkit.
 - **Rendering.** Pages render with no JavaScript errors; the calculation tests still pass (42/42). On phones (390 px) figures keep a 660 px minimum width inside a sideways scroll, with a hint, so labels stay legible; the page itself does not overflow. In the PDFs each figure fits the column, is kept whole on one page, and remains legible at 100%.
 - **Numbering.** In each paper the system maps are Figures 1 and 3 and the interactive chart is Figure 2; each figure is referred to in the text before it appears.
 - **Side fix.** The two EirGrid & SONI 2025 references in 003 are now labelled 2025a and 2025b consistently.
-- **Miro.** Not used: the Miro connection was not available in this working session. The SVG files are the editable masters; the PNG copies can be placed on a Miro board for review.
+- **Miro.** A private review board ("Léargas SI — System Maps v2.1") holds the seven PNG copies, one row per paper, for comments. The SVG files in this repository remain the masters; the published papers do not depend on the board.
 
 ## Sources used in this audit
 
