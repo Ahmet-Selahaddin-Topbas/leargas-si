@@ -438,6 +438,16 @@
   .pri-should { font-family: var(--mono); font-size: 10px; color: var(--amber); }
 
   @media (max-width: 600px) { .page { padding: 0 1.25rem 4rem; } h1 { font-size: 22px; } }
+
+  /* Léargas SI ownership mark (corner) */
+  .masthead { position: relative; }
+  .lsi-corner { position: absolute; top: 1.1rem; right: 0; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: inherit; }
+  .lsi-corner svg { width: 26px; height: 26px; display: block; }
+  .lsi-corner .w { font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif; font-style: italic; font-size: 17px; letter-spacing: -0.01em; line-height: 1; }
+  .lsi-corner .w b { font-style: normal; font-weight: 600; font-family: system-ui, sans-serif; font-size: 10.5px; letter-spacing: 0.22em; margin-left: 4px; }
+  .lsi-corner .no { font-family: system-ui, sans-serif; font-size: 10.5px; letter-spacing: 0.16em; opacity: .6; padding-left: 8px; margin-left: 2px; border-left: 1px solid currentColor; }
+  @media (max-width: 600px) { .lsi-corner { position: static; margin-bottom: 1rem; } }
+  @media print { .lsi-corner { position: fixed; top: 8mm; right: 10mm; } }
 </style>
 </head>
 <body>
@@ -447,7 +457,8 @@
 
 <!-- ── MASTHEAD ── -->
 <div class="masthead">
-  <div class="framework-line">
+  <a class="lsi-corner" href="./" title="Léargas SI · Whitepaper 002" aria-label="Léargas SI, whitepaper 002, series overview"><svg xmlns="http://www.w3.org/2000/svg" viewBox="19 18.5 82 82" fill="#245B46" aria-hidden="true" focusable="false"><path d="M0,0 C-3,-5 -19,-11 -19,-23 C-19,-31 -11,-35 -5.5,-33 C-2.5,-32 -0.8,-30 0,-27 C0.8,-30 2.5,-32 5.5,-33 C11,-35 19,-31 19,-23 C19,-11 3,-5 0,0 Z" transform="translate(60 60) rotate(0) translate(0 -1.5)"/><path d="M0,0 C-3,-5 -19,-11 -19,-23 C-19,-31 -11,-35 -5.5,-33 C-2.5,-32 -0.8,-30 0,-27 C0.8,-30 2.5,-32 5.5,-33 C11,-35 19,-31 19,-23 C19,-11 3,-5 0,0 Z" transform="translate(60 60) rotate(120) translate(0 -1.5)"/><path d="M0,0 C-3,-5 -19,-11 -19,-23 C-19,-31 -11,-35 -5.5,-33 C-2.5,-32 -0.8,-30 0,-27 C0.8,-30 2.5,-32 5.5,-33 C11,-35 19,-31 19,-23 C19,-11 3,-5 0,0 Z" transform="translate(60 60) rotate(240) translate(0 -1.5)"/></svg><span class="w">Léargas<b>SI</b></span><span class="no">002</span></a>
+    <div class="framework-line">
     <em>Léargas SI</em> · Systems Intelligence Framework · Analytical Whitepaper · v1.0
   </div>
   <h1>Stranded Watts: Why the World's Largest Wind Farm Can't Connect to the Grid</h1>
