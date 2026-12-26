@@ -5,7 +5,7 @@
   "description": "<p>Three working papers applying the Léargas SI approach to energy systems analysis (read a case through six lenses, find the broken link, fix it without breaking something else) to three cases in Ireland and Great Britain: data-centre waste heat that is not captured (001), an offshore wind farm whose grid connection is late (002), and renewable dispatch-down caused by system operating rules (003).</p><p>Desk-based case analyses from public sources. Not peer reviewed. Each paper includes an illustrative calculation with all assumptions visible; an interactive version is at https://ahmet-selahaddin-topbas.github.io/leargas-si/</p>",
   "creators": [
     {
-      "name": "Topbaş, Ahmet Selahaddin",
+      "name": "Topbaş, Ahmet Selahaddin", "orcid": "0009-0000-9903-5243",
       "affiliation": "TOPBASCH Systems Lab; Adana Alparslan Türkeş Science and Technology University"
     }
   ],

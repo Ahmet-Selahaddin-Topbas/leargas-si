@@ -6,6 +6,7 @@ type: report
 authors:
   - family-names: "Topbaş"
     given-names: "Ahmet Selahaddin"
+    orcid: "https://orcid.org/0009-0000-9903-5243"
     affiliation: "TOPBASCH Systems Lab; Management Information Systems, Adana Alparslan Türkeş Science and Technology University"
 version: "2.1"
 date-released: "2026-12-26"

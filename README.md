@@ -84,4 +84,4 @@ The questions, cases and judgement are the author's; the papers were produced an
 
 ---
 
-Ahmet Selahaddin Topbaş · TOPBASCH Systems Lab, TB-R01 · Management Information Systems, Adana Alparslan Türkeş Science and Technology University
+Ahmet Selahaddin Topbaş ([ORCID 0009-0000-9903-5243](https://orcid.org/0009-0000-9903-5243)) · TOPBASCH Systems Lab, TB-R01 · Management Information Systems, Adana Alparslan Türkeş Science and Technology University

@@ -21,6 +21,7 @@ SHELL = """<!DOCTYPE html>
 <meta name="description" content="{description}">
 <meta name="citation_title" content="{title}">
 <meta name="citation_author" content="Topbaş, Ahmet Selahaddin">
+<meta name="citation_author_orcid" content="https://orcid.org/0009-0000-9903-5243">
 <meta name="citation_publication_date" content="{cite_date}">
 <meta name="citation_technical_report_institution" content="TOPBASCH Systems Lab">
 <meta name="citation_technical_report_number" content="{report_no}">
@@ -37,7 +38,7 @@ SHELL = """<!DOCTYPE html>
   <h1>{title}</h1>
   <p class="subtitle">{subtitle}</p>
   <div class="meta">
-    <div><span>Author</span>Ahmet Selahaddin Topbaş · TOPBASCH Systems Lab · Management Information Systems, Adana Alparslan Türkeş Science and Technology University</div>
+    <div><span>Author</span>Ahmet Selahaddin Topbaş (ORCID <a href="https://orcid.org/0009-0000-9903-5243">0009-0000-9903-5243</a>) · TOPBASCH Systems Lab · Management Information Systems, Adana Alparslan Türkeş Science and Technology University</div>
     <div><span>Version</span>{version}</div>
     <div><span>Status</span>Working paper. Desk-based case analysis from public sources. Not peer reviewed.</div>
     <div><span>DOI</span><a href="https://doi.org/10.5281/zenodo.25661516">10.5281/zenodo.25661516</a> (all versions)</div>
