@@ -4,9 +4,9 @@ import asyncio, pathlib, re
 from playwright.async_api import async_playwright
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 MARK = re.sub(r'<title>.*?</title>', '', (ROOT/'assets/brand/leargas-si-mark.svg').read_text()).replace('fill="currentColor"', 'fill="#245B46"').replace('<svg ', '<svg width="15" height="15" ')
-PAPERS = [('001', 'TOPBASCH_Lab001_Thermal_Infrastructure.html', 'Leargas-SI-WP001-Thermal-Infrastructure-v2.1.pdf'),
-          ('002', 'TOPBASCH_Lab002_Hornsea3_BA_Enhanced.html', 'Leargas-SI-WP002-Stranded-Watts-v2.1.pdf'),
-          ('003', 'TOPBASCH_Lab003_SNSP_Paradox.html', 'Leargas-SI-WP003-Switched-Off-by-Design-v2.1.pdf')]
+PAPERS = [('001', 'TOPBASCH_Lab001_Thermal_Infrastructure.html', 'Leargas-SI-WP001-Thermal-Infrastructure-v2.2.pdf'),
+          ('002', 'TOPBASCH_Lab002_Hornsea3_BA_Enhanced.html', 'Leargas-SI-WP002-Stranded-Watts-v2.2.pdf'),
+          ('003', 'TOPBASCH_Lab003_SNSP_Paradox.html', 'Leargas-SI-WP003-Switched-Off-by-Design-v2.2.pdf')]
 def header(no):
     return (f'<div style="width:100%;font-family:Georgia,serif;font-size:8.5px;color:#3A3D39;padding:0 18mm;display:flex;justify-content:space-between;align-items:center">'
             f'<span style="display:inline-flex;align-items:center;gap:5px">{MARK}<i style="font-size:11px;color:#0B100E">Léargas</i><b style="font-family:Arial,sans-serif;font-size:7px;letter-spacing:2px">SI</b>'
