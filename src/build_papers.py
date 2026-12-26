@@ -43,7 +43,7 @@ SHELL = """<!DOCTYPE html>
   </div>
 </header>
 {body}
-<div class="foot"><span>Léargas SI · Working Paper {no} · {version_short}</span><span>TOPBASCH Systems Lab · TB-R01</span></div>
+<div class="foot"><span>Léargas SI · Working Paper {no} · {version_short}</span><span>© 2026 Ahmet Selahaddin Topbaş · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · TOPBASCH Systems Lab · TB-R01</span></div>
 </div>
 <script>{chart}</script>
 <script>{js}</script>
@@ -59,6 +59,13 @@ for f in sorted((SRC / 'papers').glob('*.html')):
     m = re.search(r'<script>(.*?)</script>\s*$', body, re.S)
     if m:
         js, body = m.group(1), body[:m.start()]
+    # Wrap each top-level section (an <h2> and what follows it) so that, in print,
+    # a section that fits on one page is moved whole to the next page instead of being split.
+    head, sep, rest = body.partition('</section>')
+    if sep:
+        parts = re.split(r'\n(?=<h2[ >])', rest)
+        rest = parts[0] + ''.join(f'\n<section class="sec">\n{x}\n</section>' for x in parts[1:])
+        body = head + sep + rest
     out = SHELL.format(css=CSS, chart=CHART, js=js, body=body, mark=MARK, **meta)
     (ROOT / meta['file']).write_text(out, encoding='utf-8')
     print('built', meta['file'], len(out))

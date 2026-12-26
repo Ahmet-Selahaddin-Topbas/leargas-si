@@ -114,6 +114,7 @@ code, .eq { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14
   h2 { font-size: 15pt; margin-top: 18pt; break-after: avoid; }
   h3 { font-size: 11.5pt; break-after: avoid; }
   table, .model, .box, figure { break-inside: avoid; }
+  .sec { break-inside: avoid; }
   table { font-size: 9pt; }
   .abstract, .box, .model { background: #fff; }
   .out { background: #fff; } .out b { font-size: 15pt; }
@@ -148,12 +149,15 @@ code, .eq { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14
   <p class="cite-as"><b>Suggested citation:</b> Topbaş, A. S. (2026). <em>Switched off by design: Renewable dispatch-down and system operating rules in Ireland</em> (Léargas SI Working Paper 003, version 2.0). TOPBASCH Systems Lab.</p>
 </section>
 
+<section class="sec">
 <h2><span class="n">1</span>Introduction</h2>
 <p class="lede">Most debate about renewable electricity is about building more of it. This paper looks at energy that has already been built and is available, and asks why the system does not use it.</p>
 <p>In 2025, wind farms on the island of Ireland generated 13,675 GWh and a further 2,139 GWh of available wind energy was dispatched down: reduced at the system operators' instruction (EirGrid &amp; SONI, 2026). That is 13.4% of available wind across the island, 11.4% in Ireland and 22.0% in Northern Ireland. In the first half of 2026 the share dispatched down in Ireland was 13.2% (EirGrid, 2026b). Ireland's Climate Action Plan aims for up to 80% renewable electricity by 2030, against a renewable share of electricity of 41.3% in 2024 (SEAI, 2025).</p>
 <p><b>Research question.</b> <em>Why does an electricity system with growing wind capacity dispatch down a rising share of the wind it already has, and which link in that chain is binding?</em></p>
 <p>The paper is the third of three case studies in the Léargas SI series. Together they examine three ways an energy system loses value it already has. This case illustrates the third: value that reaches the system and is discarded by the system's own operating rules.</p>
 
+</section>
+<section class="sec">
 <h2><span class="n">2</span>Case and problem definition</h2>
 <p><b>Unit of analysis.</b> The operating rules that govern how much non-synchronous generation the all-island system accepts at any moment, and their effect on wind dispatch-down. <b>Scope.</b> The island of Ireland (Ireland and Northern Ireland, one synchronous system), with figures for 2024–2026. <b>Case selection.</b> The case was chosen because the system operators publish an unusually detailed annual breakdown of dispatch-down by cause, which makes it possible to locate the binding link with official data rather than inference.</p>
 <h3>2.1 Terms used precisely</h3>
@@ -169,14 +173,20 @@ code, .eq { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14
   </tbody>
 </table>
 
+</section>
+<section class="sec">
 <h2><span class="n">3</span>Conceptual background</h2>
 <p>Curtailment of wind and solar is an international phenomenon, and its drivers are well documented: transmission limits, system-wide balancing and stability limits, and market or contractual rules (Bird et al., 2016). Ireland's situation is distinctive because, as a small synchronous island system with limited interconnection, frequency stability rather than energy surplus became the first binding constraint on non-synchronous generation (O'Sullivan et al., 2014). The SNSP limit and the minimum-units requirement are the operational expression of that constraint. Low-inertia systems can, in principle, be stabilised by other means, including grid-forming converters, synchronous condensers and fast frequency response, but each brings its own engineering challenges (Milano et al., 2018). Newbery (2021) modelled the trade-off for the Single Electricity Market and found that raising SNSP from 75% to 85% would reduce wind curtailment from 13.3% to 8.1% under the 2026 targets, a larger effect than adding interconnection or storage alone.</p>
 <p>The contribution of this paper is not to establish these mechanisms, which are known, but to locate which of them is binding in the reported data and to read that finding through several lenses at once.</p>
 
+</section>
+<section class="sec">
 <h2><span class="n">4</span>Approach and evidence</h2>
 <p>The paper applies the Léargas SI approach in three steps: (1) read the case through all six lenses (technical, financial, political, environmental, social, exergetic) before deciding which matters; (2) follow the symptom back to the link that fails and ask why it stays broken; (3) identify a lever that already exists, and name the second-order effects of using it. The lenses are qualitative; they produce no scores. The method and its history are documented in the series' <a href="https://github.com/Ahmet-Selahaddin-Topbas/leargas-si/blob/main/METHOD.md">approach note</a>.</p>
 <p><b>Evidence.</b> Figures come from the system operators' annual constraint and curtailment reports, SEM Committee decisions, SEMO auction results and SEAI statistics. Each figure in the paper is labelled where it matters: <span class="tag r">reported</span> taken directly from a source; <span class="tag">derived</span> calculated from reported figures; <span class="tag">assumption</span> a modelling choice; <span class="tag">scenario</span> an illustrative future path. A claim-by-claim evidence register for this paper is kept in the repository (<a href="https://github.com/Ahmet-Selahaddin-Topbas/leargas-si/blob/main/research/AUDIT.md">AUDIT.md</a>).</p>
 
+</section>
+<section class="sec">
 <h2><span class="n">5</span>Evidence: where the wind goes</h2>
 <table>
   <thead><tr><th>Indicator</th><th>Value</th><th>Status</th><th>Source</th></tr></thead>
@@ -206,6 +216,8 @@ code, .eq { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14
 </table>
 <p class="caption">Table 2. Single Electricity Market network imperfections charges. Sources: SEM Committee (2024, 2025a, 2025b, 2026b).</p>
 
+</section>
+<section class="sec">
 <h2><span class="n">6</span>Six-lens assessment</h2>
 <table>
   <thead><tr><th>Lens</th><th>Question asked</th><th>Reading</th></tr></thead>
@@ -220,6 +232,8 @@ code, .eq { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14
 </table>
 <p class="caption">Table 3. Six-lens reading of the case.</p>
 
+</section>
+<section class="sec">
 <h2><span class="n">7</span>Illustrative model: the value of wind dispatched down</h2>
 <div class="model">
   <div class="head">Interactive calculation</div>
@@ -241,11 +255,15 @@ code, .eq { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14
 </div>
 <p>At the defaults, about 2.1 TWh of wind is dispatched down each year, worth roughly €127 million at €60/MWh, an order of magnitude below the network imperfections charge. The gap is the point: the charge measures the system-wide cost of operating within the current limits, while the energy itself, valued at plausible prices, is a smaller sum. Both matter, but they answer different questions.</p>
 
+</section>
+<section class="sec">
 <h2><span class="n">8</span>Findings: the broken link</h2>
 <p>The symptom is a rising share of wind dispatched down. Following it back, the reported data separate two problems. Network constraints are a grid-capacity problem in particular areas, and are addressed by transmission investment. Curtailment is a system-wide problem, and its dominant recorded cause is the requirement to keep a minimum number of conventional units online, rather than the SNSP ceiling itself.</p>
 <div class="box"><b class="t">The broken link</b>An operating rule designed to keep a small island system stable, the minimum number of large conventional units, now binds more often than the resource, the wires or the SNSP limit. It stays in place because the alternative sources of stability that would let it be relaxed are still being procured and proven. The value is discarded not by accident but by design.</div>
 <p>This finding refines the first version of the paper, which presented “the SNSP cap” as the binding constraint. SNSP and minimum units are linked parts of the same stability envelope, but the data point to minimum units as the larger lever.</p>
 
+</section>
+<section class="sec">
 <h2><span class="n">9</span>Implications</h2>
 <h3>9.1 Levers that already exist</h3>
 <ul>
@@ -264,12 +282,18 @@ code, .eq { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14
   <li><b>Distribution of cost.</b> Compensating generators for dispatch-down would move costs to consumers; not compensating them raises the cost of future renewable auctions.</li>
 </ul>
 
+</section>
+<section class="sec">
 <h2><span class="n">10</span>Limitations and further research</h2>
 <p>This is a desk-based case study. The cause shares in Table 1 are approximate readings of the operators' figures, not separately published statistics. The model values energy at a single assumed price, while dispatch-down occurs disproportionately in low-price hours; an hourly analysis with Single Electricity Market price and dispatch data would give a defensible value. The emissions figure is an upper bound. The paper does not model system stability and cannot say how fast the operating rules can safely be relaxed; that requires the system operators' engineering studies. A stronger case study would add interviews with the system operators and regulators and an hourly decomposition of dispatch-down by cause.</p>
 
+</section>
+<section class="sec">
 <h2><span class="n">11</span>Conclusion</h2>
 <p>Ireland does not lack wind, and in most hours it does not lack wires. It discards a growing share of the wind it has because the rules that keep a small synchronous system stable bind before the resource does. The most important of those rules today is the minimum number of conventional units online. The way out is already on the system operators' roadmap; the question is pace, and the discipline to manage the second-order effects that a faster pace would bring.</p>
 
+</section>
+<section class="sec">
 <h2>References</h2>
 <div class="refs">
 <p>Bird, L., Lew, D., Milligan, M., Carlini, E. M., Estanqueiro, A., Flynn, D., Gomez-Lazaro, E., Holttinen, H., Menemenlis, N., Orths, A., Eriksen, P. B., Smith, J. C., Soder, L., Sorensen, P., Altiparmakis, A., Yasuda, Y., &amp; Miller, J. (2016). Wind and solar energy curtailment: A review of international experience. <em>Renewable and Sustainable Energy Reviews, 65</em>, 577–586. https://doi.org/10.1016/j.rser.2016.06.082</p>
@@ -294,6 +318,8 @@ code, .eq { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14
 <p>SEMO. (2026). <em>2029/2030 T-4 capacity auction: Provisional capacity auction results</em>. https://www.sem-o.com</p>
 </div>
 
+</section>
+<section class="sec">
 <h2>Appendix A. Model equations</h2>
 <div class="appendix">
 <span class="eq">E_dd [TWh] = E_available × r_dd</span>
@@ -301,12 +327,15 @@ code, .eq { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14
 <span class="eq">Households = E_dd × 10⁹ / 3,246 kWh &nbsp;&nbsp; CO₂_max [kt] = E_dd × 10⁶ × 0.37 / 10³</span>
 <p>Scenario paths: E_available grows linearly from the chosen value to 30 TWh in 2030. Rules unchanged: r_dd rises linearly to 20% by 2030. Rules relaxed: r_dd falls linearly to 5% by 2028 and stays there. Both paths are illustrative.</p>
 </div>
+</section>
+<section class="sec">
 <h2>Appendix B. Revision note</h2>
 <div class="appendix">
 <p>Version 2.0 (26 December 2026) replaces the May 2026 paper “The €700M Paradox” and its December 2026 correction note. Main changes: new title and research question; the €700M figure identified as the operators' forecast of total network imperfections costs and no longer used as the value of wind lost; the binding constraint located in minimum units rather than the SNSP limit; dated history of the operating rules; corrected figures from primary sources; precise exergetic language; a model that values only the energy dispatched down, with the unsupported capital-cost “payback” removed; levers separated from proposals; second-order effects added; the lens previously called Ecological is now named Environmental, with ecosystem effects read inside it. Earlier versions are kept in the repository archive. The full change record is in <a href="https://github.com/Ahmet-Selahaddin-Topbas/leargas-si/blob/main/research/AUDIT.md">AUDIT.md</a>.</p>
 </div>
 
-<div class="foot"><span>Léargas SI · Working Paper 003 · v2.0, December 2026</span><span>TOPBASCH Systems Lab · TB-R01</span></div>
+</section>
+<div class="foot"><span>Léargas SI · Working Paper 003 · v2.0, December 2026</span><span>© 2026 Ahmet Selahaddin Topbaş · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · TOPBASCH Systems Lab · TB-R01</span></div>
 </div>
 <script>// Minimal SVG line chart (no external libraries). lineChart(el, {x, series:[{name, values, dash}], xlabel, ylabel, fmt})
 function lineChart(el, o) {

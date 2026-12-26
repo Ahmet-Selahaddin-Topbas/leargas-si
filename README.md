@@ -57,6 +57,7 @@ Earlier experiments under the Léargas name (a DEA + Malmquist pilot, a live-dat
 | `src/` | Paper sources (`src/papers/00X.html`), shared style and chart code, and the build script |
 | `docs/pdf/` | PDF versions for download and citation |
 | `tools/` | `make_pdfs.py` (PDF export) and `check_models.py` (tests every calculation against an independent implementation) |
+| `LICENSE`, `CITATION.cff`, `.zenodo.json` | Licence (CC BY 4.0) and citation metadata, also used by Zenodo for the DOI |
 | `research/AUDIT.md` | Claim register, model audit, change log and readiness assessment |
 | `METHOD.md` | Approach note: steps, lenses, history, open questions |
 | `archive/` | May 2026 versions, December correction notes and earlier experiments |
@@ -74,7 +75,7 @@ To rebuild: `python3 src/build_papers.py && python3 tools/check_models.py && pyt
 
 The questions, cases and judgement are the author's; the papers were produced and revised with substantial help from an AI assistant. See [AI_USE.md](AI_USE.md).
 
-**Licence not yet decided.** Until one is chosen, no licence is granted; please cite as above.
+**Licence:** [CC BY 4.0](LICENSE). You may share and adapt the papers, figures and code with attribution; cite as above or use [`CITATION.cff`](CITATION.cff). The fonts in `assets/fonts/` are under the SIL Open Font License 1.1.
 
 ---
 

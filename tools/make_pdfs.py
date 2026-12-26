@@ -13,7 +13,7 @@ def header(no):
             f'<span style="font-family:Arial,sans-serif;font-size:7px;letter-spacing:1.5px;color:#5F615C;border-left:1px solid #bbb;padding-left:5px">WORKING PAPER {no}</span></span>'
             f'<span style="font-family:Arial,sans-serif;font-size:7px;letter-spacing:1.5px;color:#5F615C">ENERGY TRANSITION VALUE CHAIN RESEARCH SERIES</span></div>')
 FOOTER = ('<div style="width:100%;font-family:Arial,sans-serif;font-size:7.5px;color:#5F615C;padding:0 18mm;display:flex;justify-content:space-between">'
-          '<span>Topbaş, A. S. (2026). TOPBASCH Systems Lab · Working paper, not peer reviewed</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>')
+          '<span>Topbaş, A. S. (2026). TOPBASCH Systems Lab · Working paper, not peer reviewed · CC BY 4.0</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>')
 async def main():
     out = ROOT/'docs/pdf'; out.mkdir(parents=True, exist_ok=True)
     async with async_playwright() as p:

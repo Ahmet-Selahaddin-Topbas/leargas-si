@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Léargas SI: Energy Transition Value Chain Research Series (Working Papers 001–003)"
+abstract: "Three working papers applying the Léargas SI approach to energy systems analysis (read a case through six lenses, find the broken link, fix it without breaking something else) to three cases in Ireland and Great Britain: data-centre waste heat that is not captured (001), an offshore wind farm whose grid connection is late (002), and renewable dispatch-down caused by system operating rules (003). Desk-based case analyses from public sources; not peer reviewed."
+type: report
+authors:
+  - family-names: "Topbaş"
+    given-names: "Ahmet Selahaddin"
+    affiliation: "TOPBASCH Systems Lab; Management Information Systems, Adana Alparslan Türkeş Science and Technology University"
+version: "2.0"
+date-released: "2026-12-26"
+license: CC-BY-4.0
+url: "https://ahmet-selahaddin-topbas.github.io/leargas-si/"
+repository-code: "https://github.com/Ahmet-Selahaddin-Topbas/leargas-si"
+keywords:
+  - energy systems analysis
+  - energy transition
+  - waste heat recovery
+  - district heating
+  - offshore wind
+  - grid connection
+  - curtailment
+  - Ireland
+  - Great Britain

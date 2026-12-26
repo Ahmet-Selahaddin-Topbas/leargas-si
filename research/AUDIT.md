@@ -235,6 +235,8 @@ Two facts in the interim December correction notes were themselves wrong and are
 
 **Repository**
 - `tools/check_models.py` added (Section 4.4); `tools/make_pdfs.py` added.
+- Print layout: each top-level section is kept whole on a page where it fits, so short sections are no longer split by a page break.
+- Licence CC BY 4.0 added (LICENSE), with CITATION.cff and .zenodo.json.
 - The Ecological lens renamed Environmental in all papers and documents (ecosystem effects read inside it). The claim register in Section 3 keeps the old name, because it describes the papers as they were.
 - Landing page, README, METHOD.md (positioning paragraph and references) and AI_USE.md updated; `archive/2026-12-corrected/` added.
 
@@ -258,8 +260,8 @@ Two facts in the interim December correction notes were themselves wrong and are
 1. A second, independent reader (supervisor or peer) for each paper.
 2. Site-level data for 001 (hourly heat profiles, network routing, costs) and contract data for 002.
 3. Interviews with operators and regulators, which all three papers name as the stronger design.
-4. A licence for the repository and papers (for example CC BY 4.0), so ResearchGate readers know how they may reuse them.
-5. A DOI (for example via Zenodo), if a persistent identifier is wanted.
+4. ~~A licence~~ Done: CC BY 4.0 (LICENSE, 26 December 2026).
+5. A DOI via Zenodo: metadata prepared (`.zenodo.json`, `CITATION.cff`); issued when the GitHub release is archived by Zenodo.
 
 ## Sources used in this audit
 
