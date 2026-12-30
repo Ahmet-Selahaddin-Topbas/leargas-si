@@ -72,6 +72,8 @@ The series: Topbaş, A. S. (2026). *Léargas SI: Energy transition value chain r
 
 DOI for all versions (resolves to the latest): [https://doi.org/10.5281/zenodo.25661516](https://doi.org/10.5281/zenodo.25661516). Version 2.3: [https://doi.org/10.5281/zenodo.25786027](https://doi.org/10.5281/zenodo.25786027).
 
+The three papers are also on [ResearchGate](https://www.researchgate.net/profile/Ahmet-Topbas-3/research).
+
 Each paper has its own suggested citation on its first page.
 
 To rebuild: `python3 tools/figures.py && python3 src/build_papers.py && python3 tools/check_models.py && python3 tools/make_pdfs.py` (needs Playwright and Chrome).
