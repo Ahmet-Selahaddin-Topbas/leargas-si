@@ -1,0 +1,35 @@
+name: Report an error in a paper
+description: A factual, numerical or citation error in one of the working papers
+title: "[Correction] "
+labels: ["correction"]
+body:
+  - type: dropdown
+    id: paper
+    attributes:
+      label: Paper
+      options:
+        - "001 · Thermal Infrastructure as Settlement Policy"
+        - "002 · Stranded Watts"
+        - "003 · Switched Off by Design"
+        - "Series page / more than one paper"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Shown on the paper's first page, e.g. 2.3
+  - type: textarea
+    id: claim
+    attributes:
+      label: The claim
+      description: Quote the sentence, figure or number, and say where it is (section or page).
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: What is wrong, and the source
+      description: What it should say, with a link to the primary source if you have one.
+    validations:
+      required: true
