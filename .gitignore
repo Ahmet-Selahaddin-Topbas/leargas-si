@@ -1,4 +1,5 @@
 __pycache__/
 *.pyc
 .banner.tmp.html
+.logo.tmp.html
 .DS_Store
