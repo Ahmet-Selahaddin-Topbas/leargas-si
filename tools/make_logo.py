@@ -1,6 +1,6 @@
 """Render the Léargas SI logo (shamrock mark + wordmark) as transparent PNGs
-in assets/brand/: a dark-text version for light backgrounds and a light-text
-version for dark backgrounds.  Usage: python3 tools/make_logo.py"""
+in assets/brand/: a dark-text version for light backgrounds, a light-text
+version for dark backgrounds (both transparent) and white text on the dark brand background.  Usage: python3 tools/make_logo.py"""
 import pathlib
 from playwright.sync_api import sync_playwright
 
@@ -10,6 +10,7 @@ MARK = (ROOT / 'assets' / 'brand' / 'leargas-si-mark.svg').read_text(encoding='u
 VARIANTS = {
     'leargas-si-logo-dark.png':  dict(text='#0B100E', sub='#5C615B', rule='#C9CCC5', mark='#3F7A5C'),
     'leargas-si-logo-light.png': dict(text='#F4F0E6', sub='#A9ADA6', rule='#3A3D39', mark='#6FA98A'),
+    'leargas-si-logo-on-dark.png': dict(text='#FFFFFF', sub='#B4B8B1', rule='#3A3D39', mark='#6FA98A', bg='#0B100E'),
 }
 
 def page(c):
@@ -17,7 +18,7 @@ def page(c):
 @font-face {{ font-family:'Source Serif 4'; font-style:italic; font-weight:200 900; src:url({FONTS}/source-serif-4-latin-opsz-italic.woff2); }}
 @font-face {{ font-family:'Manrope'; font-weight:200 800; src:url({FONTS}/manrope-latin-wght-normal.woff2); }}
 html,body{{margin:0;background:transparent}}
-.lock{{display:inline-flex;align-items:center;gap:26px;padding:28px 36px}}
+.lock{{display:inline-flex;align-items:center;gap:26px;padding:{'72px 96px' if c.get('bg') else '28px 36px'};background:{c.get('bg','transparent')}}}
 .lock svg{{width:84px;height:84px;color:{c['mark']}}}
 .name{{font-family:'Source Serif 4';font-style:italic;font-size:82px;font-weight:400;letter-spacing:-.6px;color:{c['text']};line-height:1}}
 .rule{{width:1.5px;height:72px;background:{c['rule']}}}
@@ -35,7 +36,7 @@ def main():
             tmp.write_text(page(c), encoding='utf-8')
             try:
                 pg.goto(tmp.as_uri()); pg.evaluate('document.fonts.ready'); pg.wait_for_timeout(400)
-                pg.locator('.lock').screenshot(path=str(ROOT / 'assets' / 'brand' / name), omit_background=True)
+                pg.locator('.lock').screenshot(path=str(ROOT / 'assets' / 'brand' / name), omit_background='bg' not in c)
             finally:
                 tmp.unlink()
             pg.close()
