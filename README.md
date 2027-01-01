@@ -67,7 +67,7 @@ Earlier experiments under the Léargas name (a DEA + Malmquist pilot, a live-dat
 | `src/` | Paper sources (`src/papers/00X.html`), shared style and chart code, and the build script |
 | `docs/pdf/` | PDF versions for download and citation |
 | `assets/figures/` | System maps as SVG (inlined into the papers) and PNG; drawn by `tools/figures.py` |
-| `tools/` | `check_models.py` (tests every calculation against an independent implementation), `make_pdfs.py` (PDF export), `figures.py` and `figkit.py` (system maps), `make_banner.py` (this banner and the social preview card), `make_logo.py` (the logo PNGs) |
+| `tools/` | `check_models.py` (tests every calculation against an independent implementation), `make_pdfs.py` (PDF export), `figures.py` and `figkit.py` (system maps), `make_banner.py` (this banner and the social preview card), `make_logo.py` and `make_logo_compact.py` (the logo PNGs) |
 | `LICENSE`, `NOTICE` | Licence text (CC BY 4.0) and the copyright and exceptions notice |
 | `CITATION.cff`, `.zenodo.json` | Citation metadata, also used by Zenodo for the DOI |
 | `research/AUDIT.md` | Claim register, model audit, change log and readiness assessment |
